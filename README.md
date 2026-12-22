@@ -21,7 +21,7 @@
 | **Iterative Cascading Trips** | `while (true)` fixed-point convergence loop propagating multi-wave breaker overloads and secondary failover transfers |
 | **Breaker Ambient Derating** | Hydraulic-magnetic (UL 489) stays $1.0\times$ across hot-aisle temperatures; legacy thermal-magnetic derates to $0.85\times$ at 55°C (13.6A) |
 | **Wye Neutral + 3rd Harmonics** | Vector fundamental neutral $I_F = \sqrt{I_A^2+I_B^2+I_C^2-I_AI_B-I_BI_C-I_CI_A}$ combined with additive zero-sequence triplen harmonics $I_{3N} = I_{3A}+I_{3B}+I_{3C}$ |
-| **208V 3-Phase Delta Phasors** | Exact line-to-line phasor sums ($|\vec{I}_{L1}| = \sqrt{I_{AB}^2 + I_{CA}^2 + I_{AB}I_{CA}}$, etc.) with forced $I_N = 0.0\text{A}$ and $I_{3N} = 0.0\text{A}$ |
+| **208V 3-Phase Delta Phasors** | Exact line-to-line phasor sums ($\lvert\vec{I}_{L1}\rvert = \sqrt{I_{AB}^2 + I_{CA}^2 + I_{AB}I_{CA}}$, etc.) with forced $I_N = 0.0\text{A}$ and $I_{3N} = 0.0\text{A}$ |
 | **NEMA MG-1 vs. PDU Unbalance** | Separate 1.0% facility voltage unbalance gate (NEMA MG-1) and 15% warn / 20% critical PDU current unbalance thresholds |
 | **Server Failover State Machine** | Models NVIDIA DGX H100 hard shutdown (<4 PSUs), Dell XE9680 GPU Power Brake (35% draw), OCP Cold Redundancy (0.0A standby), and physical 3-Feed N+1 (PDUs A, B, C in 2+2+2 wiring) |
 
