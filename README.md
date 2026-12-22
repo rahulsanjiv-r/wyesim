@@ -8,7 +8,9 @@
 [![NEMA MG-1](https://img.shields.io/badge/NEMA-MG--1_1%25_V--Unbal-333333.svg)](#electrical-standards-enforced)
 [![Pure Monochrome HMI](https://img.shields.io/badge/UI-Pure_Monochrome-111111.svg)](./DESIGN.md)
 
-`wyesim` replaces error-prone rack power spreadsheets with a physical 42U commissioning bay, keyed IEC C13/C15/C19/C21 drag-to-plug patching, iterative multi-wave N-1 cascading breaker trip simulation, exact 208V Delta phasor math, real 3-Feed N+1 (`2+2+2` PDU C) modeling, and a sub-50 ms Constraint Satisfaction Problem (CSP) phase auto-balancer.
+**[Try the live demo](https://rahulsanjiv-r.github.io/wyesim/)** - runs entirely in your browser, nothing to install.
+
+Planning a high-density AI rack and not sure it survives losing a feed? `wyesim` replaces error-prone rack power spreadsheets with a physical 42U commissioning bay, keyed IEC C13/C15/C19/C21 drag-to-plug patching, iterative multi-wave N-1 cascading breaker trip simulation, exact 208V Delta phasor math, real 3-Feed N+1 (`2+2+2` PDU C) modeling, and a sub-50 ms Constraint Satisfaction Problem (CSP) phase auto-balancer.
 
 ---
 
