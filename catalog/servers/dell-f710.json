@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "server",
+  "id": "dell-f710",
+  "model": "Dell PowerScale F710",
+  "vendor": "Dell",
+  "category": "storage",
+  "uHeight": 1,
+  "maxWatts": 887,
+  "typicalWatts": 600,
+  "powerFactor": 0.94,
+  "psuCount": 2,
+  "psusPerFeed": 1,
+  "minPsusRequired": 1,
+  "plug": "C13",
+  "failoverBehavior": "seamless",
+  "failoverLoadFactor": 1.0,
+  "defaultThirdHarmonicRatio": 0.18,
+  "datasheet_url": "https://www.delltechnologies.com/asset/en-us/products/storage/technical-support/h18730-dell-powerscale-all-flash-spec-sheet.pdf",
+  "notes": "1U all-flash storage node with 1+1 active-active PSUs and seamless failover."
+}

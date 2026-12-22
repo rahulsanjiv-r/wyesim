@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "pdu",
+  "id": "apc-apdu11450me",
+  "model": "APC APDU11450ME",
+  "vendor": "APC / Schneider",
+  "capacityKva": 34.6,
+  "ratedAmps": 60,
+  "neutralRatedAmps": 60,
+  "phaseLayout": "alternating",
+  "breakerTech": "hydraulic-magnetic",
+  "inputPlug": "IEC 60309 560P6 (3P+N+PE)",
+  "outletSummary": "21x Hybrid (C13/C15/C19/C21) + 21x C13/C15",
+  "datasheet_url": "https://www.apc.com/us/en/product/APDU11450ME/apc-netshelter-rack-pdu-advanced/",
+  "branches": [
+    { "id": "B1", "label": "Branch 1", "phase": "L1", "ratedAmps": 20, "outletCount": 7, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21"] },
+    { "id": "B2", "label": "Branch 2", "phase": "L2", "ratedAmps": 20, "outletCount": 7, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21"] },
+    { "id": "B3", "label": "Branch 3", "phase": "L3", "ratedAmps": 20, "outletCount": 7, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21"] },
+    { "id": "B4", "label": "Branch 4", "phase": "L1", "ratedAmps": 20, "outletCount": 7, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21"] },
+    { "id": "B5", "label": "Branch 5", "phase": "L2", "ratedAmps": 20, "outletCount": 7, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21"] },
+    { "id": "B6", "label": "Branch 6", "phase": "L3", "ratedAmps": 20, "outletCount": 7, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21"] }
+  ]
+}

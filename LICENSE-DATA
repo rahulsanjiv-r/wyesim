@@ -1,0 +1,32 @@
+Community Data License Agreement – Permissive – Version 2.0 (CDLA-Permissive-2.0)
+
+Hardware catalog specifications under /catalog/ (server and PDU JSON definitions
+and datasheet citations) are licensed under the Community Data License Agreement –
+Permissive, Version 2.0 (SPDX: CDLA-Permissive-2.0).
+
+This is the Community Data License Agreement – Permissive, Version 2.0 (“Agreement”).
+Data is provided to you under this Agreement by each of the Data Providers. Your
+exercise of any of the rights and permissions granted below constitutes your
+acceptance and agreement to be bound by the terms and conditions of this Agreement.
+
+The benefits that each Data Provider receives from making Data available and that you
+receive from Data or otherwise under these terms and conditions shall be deemed
+sufficient consideration for the formation of this Agreement. Accordingly, Data
+Provider(s) and you (the “Parties”) agree as follows:
+
+1. Provision of the Data
+1.1 You may use, modify, and distribute the Data made available to you under this
+Agreement for any purpose, without restriction, subject to the conditions set forth
+in this Agreement.
+
+2. Conditions
+2.1 If you distribute the Data (or modified Data), you must include a copy of this
+Agreement (or its SPDX identifier CDLA-Permissive-2.0 and URL) with any copy of the
+Data you distribute.
+2.2 You may not imply that any Data Provider endorses you or your use of the Data.
+
+3. No Warranty; Limitation of Liability
+THE DATA IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, EITHER EXPRESS OR IMPLIED.
+
+Full license text: https://cdla.dev/permissive-2-0/

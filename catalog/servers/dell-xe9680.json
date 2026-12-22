@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "server",
+  "id": "dell-xe9680",
+  "model": "Dell PowerEdge XE9680",
+  "vendor": "Dell",
+  "category": "compute",
+  "uHeight": 6,
+  "maxWatts": 11500,
+  "typicalWatts": 9200,
+  "powerFactor": 0.96,
+  "psuCount": 6,
+  "psusPerFeed": 3,
+  "minPsusRequired": 3,
+  "plug": "C21",
+  "failoverBehavior": "gpu-power-brake",
+  "failoverLoadFactor": 0.35,
+  "defaultThirdHarmonicRatio": 0.14,
+  "datasheet_url": "https://www.delltechnologies.com/asset/en-us/products/servers/technical-support/poweredge-xe9680-spec-sheet.pdf",
+  "notes": "C22 inlets require C21-to-C20 jumper cords (C19 will not fit). On 3+3 feed loss, GPU Power Brake throttles clocks to 25% (~20% perf)."
+}

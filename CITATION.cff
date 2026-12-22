@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "wyesim: Deterministic 3-Phase PDU Cascading Trip Failover & CSP Auto-Balance Simulator"
+message: "If you use wyesim in data center commissioning studies, research, or documentation, please cite it as below."
+type: software
+authors:
+  - family-names: Sanjiv
+    given-names: Rahul
+version: 1.0.0
+date-released: "2026-12-22"
+license: Apache-2.0
+keywords:
+  - data center
+  - 3-phase power
+  - PDU failover
+  - cascading breaker trip
+  - triplen harmonics
+  - constraint satisfaction
+  - ISA-101

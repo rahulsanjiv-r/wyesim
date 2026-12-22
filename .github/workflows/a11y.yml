@@ -1,0 +1,66 @@
+name: UI Craft, WCAG 2.2 AA & Visual Regression
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions: read-all
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.52.0-noble
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies via Bun
+        run: bun install
+
+
+      - name: Build production bundle
+        run: bun run build
+
+      - name: Run headless Playwright visual capture & axe-core WCAG 2.2 AA gate
+        run: |
+          bun add --no-save @axe-core/playwright playwright
+          mkdir -p artifacts/visual
+          bunx vite preview --port 4173 --strictPort &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          sleep 2
+          node --input-type=module -e "
+            import { chromium } from 'playwright';
+            import AxeBuilder from '@axe-core/playwright';
+            const browser = await chromium.launch();
+            const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+            await page.goto('http://127.0.0.1:4173/?autostart=1', { waitUntil: 'networkidle' });
+            await page.screenshot({ path: 'artifacts/visual/desktop-light.png', fullPage: false });
+            const results = await new AxeBuilder({ page })
+              .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+              .analyze();
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.waitForTimeout(250);
+            await page.screenshot({ path: 'artifacts/visual/mobile-light.png', fullPage: false });
+            await browser.close();
+            const critical = results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
+            if (critical.length > 0) {
+              console.error(JSON.stringify(critical, null, 2));
+              process.exit(1);
+            }
+            console.log('WCAG 2.2 AA check passed across all 5 tags with 0 serious/critical violations.');
+          "
+
+      - name: Upload visual regression captures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: visual-regression-captures
+          path: artifacts/visual/*.png
+          retention-days: 14

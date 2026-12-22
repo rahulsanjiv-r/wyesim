@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "server",
+  "id": "sm-8125gs",
+  "model": "Supermicro AS-8125GS-TNHR",
+  "vendor": "Supermicro",
+  "category": "compute",
+  "uHeight": 8,
+  "maxWatts": 12000,
+  "typicalWatts": 9500,
+  "powerFactor": 0.96,
+  "psuCount": 6,
+  "psusPerFeed": 3,
+  "minPsusRequired": 3,
+  "plug": "C19",
+  "failoverBehavior": "cold-redundancy",
+  "failoverLoadFactor": 1.0,
+  "defaultThirdHarmonicRatio": 0.15,
+  "datasheet_url": "https://www.supermicro.com/en/Aplus/system/GPU/8U/AS-8125GS-TNHR",
+  "notes": "OCP DC-MHS Cold Redundancy: Feed A carries 100% in Normal mode while Feed B sleeps at 0A (<100 µs wake on feed loss)."
+}

@@ -1,0 +1,18 @@
+name: Electrical Physics Bug
+description: Report a discrepancy against NEC 210.20(A), NEMA MG-1, Wye neutral harmonics, or server failover behavior
+labels: ["physics", "bug"]
+body:
+  - type: input
+    id: standard
+    attributes:
+      label: Standard or Hardware Reference
+      placeholder: e.g. NEC 210.20(A), UL 489, Dell XE9680 Technical Guide
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Expected vs. Simulated Calculation
+      description: Provide input Watts, V_L-N, Power Factor, breaker type, ambient temp, and expected vs. observed Amps.
+    validations:
+      required: true

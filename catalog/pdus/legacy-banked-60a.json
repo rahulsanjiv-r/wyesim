@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "pdu",
+  "id": "legacy-banked-60a",
+  "model": "Reference Bank-Phased 60A Wye",
+  "vendor": "Legacy Reference",
+  "capacityKva": 34.5,
+  "ratedAmps": 60,
+  "neutralRatedAmps": 60,
+  "phaseLayout": "banked",
+  "breakerTech": "thermal-magnetic",
+  "inputPlug": "IEC 60309 60A (3P+N+E)",
+  "outletSummary": "18x C13 + 18x C19/C21 (bank-phased)",
+  "datasheet_url": "https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70",
+  "branches": [
+    { "id": "B1", "label": "Branch 1", "phase": "L1", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13", "C13", "C13", "C19/C21", "C19/C21", "C19/C21"] },
+    { "id": "B2", "label": "Branch 2", "phase": "L1", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13", "C13", "C13", "C19/C21", "C19/C21", "C19/C21"] },
+    { "id": "B3", "label": "Branch 3", "phase": "L2", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13", "C13", "C13", "C19/C21", "C19/C21", "C19/C21"] },
+    { "id": "B4", "label": "Branch 4", "phase": "L2", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13", "C13", "C13", "C19/C21", "C19/C21", "C19/C21"] },
+    { "id": "B5", "label": "Branch 5", "phase": "L3", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13", "C13", "C13", "C19/C21", "C19/C21", "C19/C21"] },
+    { "id": "B6", "label": "Branch 6", "phase": "L3", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13", "C13", "C13", "C19/C21", "C19/C21", "C19/C21"] }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "pdu",
+  "id": "raritan-px4",
+  "model": "Raritan PX4-55A7I2-C8E7V2",
+  "vendor": "Raritan",
+  "capacityKva": 34.5,
+  "ratedAmps": 60,
+  "neutralRatedAmps": 60,
+  "phaseLayout": "alternating",
+  "breakerTech": "hydraulic-magnetic",
+  "inputPlug": "IEC 60309 60A (3P+N+E)",
+  "outletSummary": "18x C13 + 18x Cx hybrid (C13/C15/C19; C21 not supported)",
+  "datasheet_url": "https://www.raritan.com/products/power/rack-pdus/px4",
+  "branches": [
+    { "id": "B1", "label": "Branch 1", "phase": "L1", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13", "C13", "C13", "C13/C15/C19", "C13/C15/C19", "C13/C15/C19"] },
+    { "id": "B2", "label": "Branch 2", "phase": "L2", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13", "C13", "C13", "C13/C15/C19", "C13/C15/C19", "C13/C15/C19"] },
+    { "id": "B3", "label": "Branch 3", "phase": "L3", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13", "C13", "C13", "C13/C15/C19", "C13/C15/C19", "C13/C15/C19"] },
+    { "id": "B4", "label": "Branch 4", "phase": "L1", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13", "C13", "C13", "C13/C15/C19", "C13/C15/C19", "C13/C15/C19"] },
+    { "id": "B5", "label": "Branch 5", "phase": "L2", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13", "C13", "C13", "C13/C15/C19", "C13/C15/C19", "C13/C15/C19"] },
+    { "id": "B6", "label": "Branch 6", "phase": "L3", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13", "C13", "C13", "C13/C15/C19", "C13/C15/C19", "C13/C15/C19"] }
+  ]
+}

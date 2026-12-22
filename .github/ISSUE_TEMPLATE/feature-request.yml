@@ -1,0 +1,27 @@
+name: Feature / Integration Request
+description: Propose a new simulation capability, telemetry adapter, DCIM integration (e.g., NetBox), or CLI flag.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Commissioning or Workflow Problem
+      description: Describe the real-world data center or GitOps workflow this solves.
+      placeholder: e.g., We export rack elevations from NetBox and want to run `wyesim check` directly in CI...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Outline the expected behavior, data format, or UI/CLI interface.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Standards, Datasheets, or Examples
+      description: Link any relevant NEC/IEC/NEMA standards, OEM docs, or sample schemas.
+    validations:
+      required: false

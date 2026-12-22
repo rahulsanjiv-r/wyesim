@@ -1,0 +1,25 @@
+name: Hardware Catalog Request
+description: Propose a new server, switch, or 3-phase PDU for /catalog (requires manufacturer datasheet)
+labels: ["catalog", "hardware-request"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Hardware Model
+      placeholder: e.g. NVIDIA DGX B200 or Eaton G4 60A Wye PDU
+    validations:
+      required: true
+  - type: input
+    id: datasheet
+    attributes:
+      label: Official Manufacturer Datasheet URL (Mandatory)
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: specs
+    attributes:
+      label: Electrical & Physical Specifications
+      description: Include U-height, Max/Typical Watts, Power Factor, PSU count & failover behavior, and IEC plug/socket type.
+    validations:
+      required: true

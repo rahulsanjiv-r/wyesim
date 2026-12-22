@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "server",
+  "id": "dgx-h100",
+  "model": "NVIDIA DGX H100",
+  "vendor": "NVIDIA",
+  "category": "compute",
+  "uHeight": 8,
+  "maxWatts": 10200,
+  "typicalWatts": 8500,
+  "powerFactor": 0.97,
+  "psuCount": 6,
+  "psusPerFeed": 3,
+  "minPsusRequired": 4,
+  "plug": "C19",
+  "failoverBehavior": "hard-shutdown",
+  "failoverLoadFactor": 0,
+  "defaultThirdHarmonicRatio": 0.12,
+  "datasheet_url": "https://resources.nvidia.com/en-us-dgx-systems/ai-enterprise-dgx",
+  "notes": "Requires at least 4 energized PSUs. Standard 2N (3+3) causes hard shutdown on feed loss; NVIDIA recommends 3-feed N+1 (2+2+2)."
+}

@@ -1,0 +1,28 @@
+name: Hardware Catalog Validation
+
+on:
+  pull_request:
+    paths:
+      - "catalog/**"
+      - "src/data/catalogSchema.ts"
+      - "scripts/validate-catalog.ts"
+
+permissions: read-all
+
+jobs:
+  validate-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies via Bun
+        run: bun install --frozen-lockfile
+
+      - name: Enforce Zod catalog schema, schemaVersion, and https:// datasheet_url
+        run: bun run catalog:validate

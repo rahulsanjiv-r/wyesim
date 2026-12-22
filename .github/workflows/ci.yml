@@ -1,0 +1,45 @@
+name: CI (Physics, Interop, Lint, Build)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: read-all
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+        with:
+          bun-version: latest
+
+      - name: Setup Node.js (for node:test & tsx verification)
+        uses: actions/setup-node@39370e3970a6d050c480ffad7ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 22
+
+      - name: Install dependencies via Bun
+        run: bun install
+
+      - name: TypeScript typecheck
+        run: bun run lint
+
+      - name: Run deterministic physics, CSP & interoperability unit tests
+        run: bun run test
+
+      - name: Validate hardware catalog via Zod schema
+        run: bun run catalog:validate
+
+      - name: Verify headless wyesim CLI auto-balance audit (3-Feed N+1)
+        run: bun run wyesim:check -- --balance --3-feed
+
+
+      - name: Production Vite build
+        run: bun run build

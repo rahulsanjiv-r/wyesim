@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "server",
+  "id": "dell-r760xa",
+  "model": "Dell PowerEdge R760xa",
+  "vendor": "Dell",
+  "category": "compute",
+  "uHeight": 2,
+  "maxWatts": 3200,
+  "typicalWatts": 2200,
+  "powerFactor": 0.96,
+  "psuCount": 2,
+  "psusPerFeed": 1,
+  "minPsusRequired": 1,
+  "plug": "C21",
+  "failoverBehavior": "cold-redundancy",
+  "failoverLoadFactor": 1.0,
+  "defaultThirdHarmonicRatio": 0.15,
+  "datasheet_url": "https://www.delltechnologies.com/asset/en-us/products/servers/technical-support/poweredge-r760xa-spec-sheet.pdf",
+  "notes": "M-CRPS Cold Redundancy (<100 µs wake). Requires C21 cord on 2800W/3200W Titanium PSU configs."
+}

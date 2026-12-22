@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "server",
+  "id": "nv-qm9700",
+  "model": "NVIDIA QM9700 (InfiniBand)",
+  "vendor": "NVIDIA",
+  "category": "network",
+  "uHeight": 1,
+  "maxWatts": 1720,
+  "typicalWatts": 747,
+  "powerFactor": 0.95,
+  "psuCount": 2,
+  "psusPerFeed": 1,
+  "minPsusRequired": 1,
+  "plug": "C15",
+  "failoverBehavior": "seamless",
+  "failoverLoadFactor": 1.0,
+  "defaultThirdHarmonicRatio": 0.16,
+  "datasheet_url": "https://docs.nvidia.com/networking/display/qm97xxpub/specifications",
+  "notes": "Max 1,720 W with active optical transceivers; 747 W typical passive copper."
+}
