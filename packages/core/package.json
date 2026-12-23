@@ -1,6 +1,6 @@
 {
   "name": "@wyesim/core",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Pure TypeScript 3-phase power failover, compliance, Intermediate Schema v1.0, and CSP auto-balance engine.",
   "license": "Apache-2.0",
   "type": "module",
