@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "pdu",
+  "id": "servertech-pro4x",
+  "model": "Server Technology PRO4X 3P 60A",
+  "vendor": "Server Technology",
+  "capacityKva": 34.6,
+  "ratedAmps": 60,
+  "neutralRatedAmps": 60,
+  "phaseLayout": "alternating",
+  "breakerTech": "hydraulic-magnetic",
+  "inputPlug": "IEC 60309 60A (3P+N+E)",
+  "outletSummary": "18x C13/C15 + 18x Cx hybrid (C13/C15/C19/C21)",
+  "datasheet_url": "https://www.servertech.com/products/pro4x-rack-pdus",
+  "branches": [
+    { "id": "B1", "label": "Branch 1", "phase": "L1", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21"] },
+    { "id": "B2", "label": "Branch 2", "phase": "L2", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21"] },
+    { "id": "B3", "label": "Branch 3", "phase": "L3", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21"] },
+    { "id": "B4", "label": "Branch 4", "phase": "L1", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21"] },
+    { "id": "B5", "label": "Branch 5", "phase": "L2", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21"] },
+    { "id": "B6", "label": "Branch 6", "phase": "L3", "ratedAmps": 20, "outletCount": 6, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19/C21", "C13/C15/C19/C21", "C13/C15/C19/C21"] }
+  ]
+}

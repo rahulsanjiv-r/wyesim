@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "pdu",
+  "id": "eaton-emab23",
+  "model": "Eaton ePDU G3 Managed EMAB23",
+  "vendor": "Eaton",
+  "capacityKva": 22.1,
+  "ratedAmps": 32,
+  "neutralRatedAmps": 32,
+  "phaseLayout": "alternating",
+  "breakerTech": "hydraulic-magnetic",
+  "inputPlug": "IEC 60309 32A (3P+N+E)",
+  "outletSummary": "18x C13 + 6x C19 (alternating L1/L2/L3, 6x 16A branches)",
+  "datasheet_url": "https://www.eaton.com/us/en-us/catalog/server-rack-power-distribution-units/eaton-epdu-g3.html",
+  "branches": [
+    { "id": "B1", "label": "Branch 1", "phase": "L1", "ratedAmps": 16, "outletCount": 4, "outletTypes": ["C13", "C13", "C13", "C19"] },
+    { "id": "B2", "label": "Branch 2", "phase": "L2", "ratedAmps": 16, "outletCount": 4, "outletTypes": ["C13", "C13", "C13", "C19"] },
+    { "id": "B3", "label": "Branch 3", "phase": "L3", "ratedAmps": 16, "outletCount": 4, "outletTypes": ["C13", "C13", "C13", "C19"] },
+    { "id": "B4", "label": "Branch 4", "phase": "L1", "ratedAmps": 16, "outletCount": 4, "outletTypes": ["C13", "C13", "C13", "C19"] },
+    { "id": "B5", "label": "Branch 5", "phase": "L2", "ratedAmps": 16, "outletCount": 4, "outletTypes": ["C13", "C13", "C13", "C19"] },
+    { "id": "B6", "label": "Branch 6", "phase": "L3", "ratedAmps": 16, "outletCount": 4, "outletTypes": ["C13", "C13", "C13", "C19"] }
+  ]
+}

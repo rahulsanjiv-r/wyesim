@@ -1,10 +1,13 @@
 {
   "name": "wyesim",
   "version": "1.0.0",
-  "description": "Deterministic 3-phase PDU cascading trip failover, multi-rack row/busway, and CSP auto-balance simulator for high-density AI data center racks (15\u201350 kW).",
+  "description": "Deterministic 3-phase PDU cascading trip failover, multi-rack row/busway, and CSP auto-balance simulator for high-density AI data center racks (15–50 kW).",
   "license": "Apache-2.0",
   "type": "module",
   "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
   "keywords": [
     "datacenter",
     "dcim",
@@ -29,12 +32,14 @@
     "build": "vite build",
     "start": "vite preview",
     "preview": "vite preview",
-    "test": "tsx --test src/engine/powerEngine.test.ts src/engine/interop.test.ts src/engine/rowEngine.test.ts",
+    "test": "tsx --test src/engine/powerEngine.test.ts src/engine/interop.test.ts src/engine/rowEngine.test.ts packages/core/src/__tests__/pbt.test.ts packages/core/src/__tests__/goldenVectors.test.ts packages/core/src/__tests__/intermediateEngine.test.ts",
     "catalog:validate": "tsx scripts/validate-catalog.ts",
     "catalog:schema": "tsx scripts/validate-catalog.ts --emit-schema",
+    "profiles:export": "tsx scripts/export-pdu-profiles.ts",
     "wyesim:check": "tsx scripts/wyesim-cli.ts",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "lint": "tsc --noEmit"
+    "lint:core": "tsc -p packages/core/tsconfig.json --noEmit",
+    "lint": "tsc --noEmit && npm run lint:core"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
@@ -56,6 +61,7 @@
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.28.0",
+    "fast-check": "^5.0.1",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^5.8.2"

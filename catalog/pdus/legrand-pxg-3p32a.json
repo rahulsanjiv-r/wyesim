@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "pdu",
+  "id": "legrand-pxg-3p32a",
+  "model": "Legrand Xerus PXG 3P 32A",
+  "vendor": "Legrand",
+  "capacityKva": 22.1,
+  "ratedAmps": 32,
+  "neutralRatedAmps": 32,
+  "phaseLayout": "alternating",
+  "breakerTech": "hydraulic-magnetic",
+  "inputPlug": "IEC 60309 32A (3P+N+E)",
+  "outletSummary": "18x C13/C15 + 6x C13/C15/C19 (alternating L1/L2/L3, 6x 16A branches)",
+  "datasheet_url": "https://www.legrand.com/ecatalogue/rack-power-distribution",
+  "branches": [
+    { "id": "B1", "label": "Branch 1", "phase": "L1", "ratedAmps": 16, "outletCount": 4, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19"] },
+    { "id": "B2", "label": "Branch 2", "phase": "L2", "ratedAmps": 16, "outletCount": 4, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19"] },
+    { "id": "B3", "label": "Branch 3", "phase": "L3", "ratedAmps": 16, "outletCount": 4, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19"] },
+    { "id": "B4", "label": "Branch 4", "phase": "L1", "ratedAmps": 16, "outletCount": 4, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19"] },
+    { "id": "B5", "label": "Branch 5", "phase": "L2", "ratedAmps": 16, "outletCount": 4, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19"] },
+    { "id": "B6", "label": "Branch 6", "phase": "L3", "ratedAmps": 16, "outletCount": 4, "outletTypes": ["C13/C15", "C13/C15", "C13/C15", "C13/C15/C19"] }
+  ]
+}

@@ -14,6 +14,7 @@ export default defineConfig(() => {
       dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(__dirname, '.'),
+        '@wyesim/core': path.resolve(__dirname, 'packages/core/src/index.ts'),
       },
     },
     server: {

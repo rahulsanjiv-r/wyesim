@@ -19,6 +19,9 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@wyesim/core": [
+        "./packages/core/src/index.ts"
       ]
     },
     "allowImportingTsExtensions": true,
