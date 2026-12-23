@@ -1,7 +1,8 @@
-# wyesim
+# wyesim — [Try the Live Demo →](https://rahulsanjiv-r.github.io/wyesim/)
 
 **A deterministic 3-phase PDU cascading trip failover and CSP auto-balance simulator for high-density AI data center commissioning (15–50 kW).**
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-rahulsanjiv--r.github.io%2Fwyesim-111111.svg)](https://rahulsanjiv-r.github.io/wyesim/)
 [![License: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-111111.svg)](./LICENSE)
 [![Data License: CDLA-Permissive-2.0](https://img.shields.io/badge/Catalog-CDLA--Permissive--2.0-333333.svg)](./LICENSE-DATA)
 [![NEC 210.20(A)](https://img.shields.io/badge/NEC-210.20(A)_80%25-111111.svg)](#electrical-standards-enforced)
@@ -10,11 +11,9 @@
 
 **[Try the live demo](https://rahulsanjiv-r.github.io/wyesim/)** - runs entirely in your browser, nothing to install.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/wyesim-workbench-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/images/wyesim-workbench-light.png">
-  <img alt="wyesim deterministic 3-phase 42U rack power failover and CSP phase-balance workbench" src="docs/images/wyesim-workbench-dark.png">
-</picture>
+![wyesim demo: clicking Feed A Loss trips a 3-phase PDU branch breaker red, then sub-50ms CSP Auto-Balance reroutes patch cords to 0 trips](docs/images/wyesim-demo.gif)
+
+<sub>Static screenshots: [Dark](docs/images/wyesim-workbench-dark.png) · [Light](docs/images/wyesim-workbench-light.png)</sub>
 
 Planning a high-density AI rack and not sure it survives losing a feed? `wyesim` replaces error-prone rack power spreadsheets with a physical 42U commissioning bay, keyed IEC C13/C15/C19/C21 drag-to-plug patching, iterative multi-wave N-1 cascading breaker trip simulation, exact 208V Delta phasor math, real 3-Feed N+1 (`2+2+2` PDU C) modeling, and a sub-50 ms Constraint Satisfaction Problem (CSP) phase auto-balancer.
 
