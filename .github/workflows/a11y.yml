@@ -23,7 +23,7 @@ jobs:
 
       - name: Run headless Playwright visual capture & axe-core WCAG 2.2 AA gate
         run: |
-          npm install --no-save @axe-core/playwright playwright
+          npm install --no-save @axe-core/playwright playwright@1.52.0
           mkdir -p artifacts/visual
           npx vite preview --port 4173 --strictPort &
           SERVER_PID=$!
