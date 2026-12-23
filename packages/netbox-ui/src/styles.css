@@ -1,0 +1,346 @@
+/* Strictly scoped under #wyesim-root — ZERO Tailwind Preflight, ZERO html/body/:root rules */
+#wyesim-root {
+  --ws-bg: var(--tblr-bg-surface, #ffffff);
+  --ws-bg-alt: var(--tblr-bg-surface-secondary, #f6f8fb);
+  --ws-border: var(--tblr-border-color, #dbe3ee);
+  --ws-ink: var(--tblr-body-color, #1e293b);
+  --ws-muted: var(--tblr-secondary-color, #64748b);
+  --ws-accent: #111827;
+  --ws-accent-ink: #ffffff;
+  --ws-pass-bg: #ecfdf5;
+  --ws-pass-border: #10b981;
+  --ws-pass-ink: #065f46;
+  --ws-warn-bg: #fffbeb;
+  --ws-warn-border: #d97706;
+  --ws-warn-ink: #92400e;
+  --ws-fail-bg: #fef2f2;
+  --ws-fail-border: #b91c1c;
+  --ws-fail-ink: #991b1b;
+  --ws-l1: #111827;
+  --ws-l2: #4b5563;
+  --ws-l3: #6b7280;
+  --ws-neutral: #2563eb;
+  --ws-bar-track: #e5e7eb;
+
+  font-family: var(--tblr-font-sans-serif, system-ui, -apple-system, sans-serif);
+  color: var(--ws-ink);
+  font-size: 13px;
+  line-height: 1.45;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#wyesim-root *,
+#wyesim-root *::before,
+#wyesim-root *::after {
+  box-sizing: border-box;
+}
+
+#wyesim-root.ws-dark {
+  --ws-bg: var(--tblr-bg-surface, #182433);
+  --ws-bg-alt: var(--tblr-bg-surface-secondary, #1f2e40);
+  --ws-border: var(--tblr-border-color, #2c3e52);
+  --ws-ink: var(--tblr-body-color, #f1f5f9);
+  --ws-muted: var(--tblr-secondary-color, #94a3b8);
+  --ws-accent: #f1f5f9;
+  --ws-accent-ink: #0f172a;
+  --ws-pass-bg: #052e16;
+  --ws-pass-border: #22c55e;
+  --ws-pass-ink: #86efac;
+  --ws-warn-bg: #451a03;
+  --ws-warn-border: #f59e0b;
+  --ws-warn-ink: #fcd34d;
+  --ws-fail-bg: #450a0a;
+  --ws-fail-border: #ef4444;
+  --ws-fail-ink: #fca5a5;
+  --ws-l1: #f8fafc;
+  --ws-l2: #cbd5e1;
+  --ws-l3: #94a3b8;
+  --ws-neutral: #60a5fa;
+  --ws-bar-track: #334155;
+}
+
+#wyesim-root .ws-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#wyesim-root .ws-banner {
+  border: 1px solid var(--ws-border);
+  border-left-width: 4px;
+  border-radius: 6px;
+  padding: 12px 14px;
+  background: var(--ws-bg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+#wyesim-root .ws-banner-pass {
+  background: var(--ws-pass-bg);
+  border-color: var(--ws-pass-border);
+  color: var(--ws-pass-ink);
+}
+
+#wyesim-root .ws-banner-warning {
+  background: var(--ws-warn-bg);
+  border-color: var(--ws-warn-border);
+  color: var(--ws-warn-ink);
+}
+
+#wyesim-root .ws-banner-fail {
+  background: var(--ws-fail-bg);
+  border-color: var(--ws-fail-border);
+  color: var(--ws-fail-ink);
+}
+
+#wyesim-root .ws-badge {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  text-transform: uppercase;
+}
+
+#wyesim-root .ws-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+#wyesim-root .ws-kpi-label {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+#wyesim-root .ws-kpi-val {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#wyesim-root .ws-card {
+  border: 1px solid var(--ws-border);
+  border-radius: 6px;
+  background: var(--ws-bg);
+  overflow: hidden;
+}
+
+#wyesim-root .ws-card-header {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--ws-border);
+  background: var(--ws-bg-alt);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#wyesim-root .ws-card-body {
+  padding: 12px;
+}
+
+#wyesim-root .ws-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+#wyesim-root .ws-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#wyesim-root .ws-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ws-muted);
+}
+
+#wyesim-root .ws-input,
+#wyesim-root .ws-select {
+  border: 1px solid var(--ws-border);
+  background: var(--ws-bg);
+  color: var(--ws-ink);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 12px;
+  width: 100%;
+}
+
+#wyesim-root .ws-btn {
+  border: 1px solid var(--ws-border);
+  background: var(--ws-bg);
+  color: var(--ws-ink);
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#wyesim-root .ws-btn:hover {
+  background: var(--ws-bg-alt);
+}
+
+#wyesim-root .ws-btn-primary {
+  background: var(--ws-accent);
+  color: var(--ws-accent-ink);
+  border-color: var(--ws-accent);
+}
+
+#wyesim-root .ws-btn-danger {
+  border-color: var(--ws-fail-border);
+  color: var(--ws-fail-ink);
+  background: var(--ws-fail-bg);
+}
+
+#wyesim-root .ws-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+#wyesim-root .ws-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  #wyesim-root .ws-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#wyesim-root .ws-pdu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#wyesim-root .ws-pdu-box {
+  border: 1px solid var(--ws-border);
+  border-radius: 5px;
+  padding: 10px;
+  background: var(--ws-bg-alt);
+}
+
+#wyesim-root .ws-pdu-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+#wyesim-root .ws-phase-row {
+  display: grid;
+  grid-template-columns: 62px 1fr 90px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+#wyesim-root .ws-breakers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+#wyesim-root .ws-breaker-pill {
+  border: 1px solid var(--ws-border);
+  background: var(--ws-bg);
+  color: var(--ws-ink);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+#wyesim-root .ws-breaker-pill-trip {
+  background: var(--ws-fail-bg);
+  border-color: var(--ws-fail-border);
+  color: var(--ws-fail-ink);
+  font-weight: 700;
+}
+
+#wyesim-root .ws-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+
+#wyesim-root .ws-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#wyesim-root .ws-table th,
+#wyesim-root .ws-table td {
+  border-bottom: 1px solid var(--ws-border);
+  padding: 6px 8px;
+  text-align: left;
+}
+
+#wyesim-root .ws-disclaimer {
+  border: 1px solid var(--ws-border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: var(--ws-bg-alt);
+  color: var(--ws-muted);
+  font-size: 11px;
+}
+
+#wyesim-root .ws-muted {
+  color: var(--ws-muted);
+}
+
+#wyesim-root .ws-drawer {
+  border: 1px dashed var(--ws-border);
+  border-radius: 5px;
+  padding: 10px;
+  background: var(--ws-bg-alt);
+  margin-top: 10px;
+}
+
+#wyesim-root .ws-error {
+  border: 1px solid var(--ws-fail-border);
+  background: var(--ws-fail-bg);
+  color: var(--ws-fail-ink);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+#wyesim-root .ws-svg-bar {
+  display: block;
+  width: 100%;
+  height: 12px;
+}
+
+#wyesim-root .ws-elevation-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

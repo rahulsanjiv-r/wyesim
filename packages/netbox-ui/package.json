@@ -1,0 +1,11 @@
+{
+  "name": "@wyesim/netbox-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Embeddable zero-Preflight, HTMX 2.0-safe, CSP-hardened Vite UI bundle for netbox-wyesim.",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@wyesim/core": "*"
+  }
+}
