@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   autoBalanceIntermediateTopology,
+  buildChangeTicketPdfBytes,
   buildJsonAuditLog,
+  buildRollupSummary,
   buildTechnicianCsvDiffPlan,
   ComplianceProfile,
   evaluateIntermediateTopology,
@@ -12,7 +14,7 @@ import {
   IntermediateTopology,
   PE_ENGINEERING_DISCLAIMER,
 } from '@wyesim/core';
-import { fetchRackTopology } from './apiClient';
+import { fetchRackTopology, isRollupResponse, RollupTopologyResponse } from './apiClient';
 
 interface Props {
   apiUrl: string;
@@ -23,8 +25,9 @@ interface Props {
 
 type FeedTopoChoice = 'auto' | '3P_WYE' | '3P_DELTA' | '1P_AC';
 
-function triggerDownload(filename: string, content: string, mime: string): void {
-  const blob = new Blob([content], { type: mime });
+function triggerDownload(filename: string, content: string | Uint8Array, mime: string): void {
+  const part = typeof content === 'string' ? content : (content as BlobPart);
+  const blob = new Blob([part], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -58,13 +61,13 @@ function SvgLoadBar({
       role="img"
       aria-label={`${amps.toFixed(1)}A of ${ratedAmps.toFixed(0)}A (limit ${limitAmps.toFixed(1)}A)`}
     >
-      <rect x="0" y="1" width="100" height="8" rx="1.5" fill="var(--ws-bar-track)" />
+      <rect x="0" y="1" width="100" height="8" rx="3.5" fill="var(--ws-bar-track)" />
       <rect
         x="0"
         y="1"
         width={fillW}
         height="8"
-        rx="1.5"
+        rx="3.5"
         fill={isOver ? 'var(--ws-fail-border)' : color}
       />
       <line
@@ -100,7 +103,7 @@ function RackElevationHeatmap({
       role="img"
       aria-label="42U rack elevation power and failover heatmap"
     >
-      <rect x="24" y="4" width="150" height={maxU * rowH} fill="var(--ws-bg-alt)" stroke="var(--ws-border)" strokeWidth="1" />
+      <rect x="24" y="4" width="150" height={maxU * rowH} rx="5" fill="var(--ws-bg-alt)" stroke="var(--ws-border)" strokeWidth="1" />
       {Array.from({ length: maxU }).map((_, idx) => {
         const uNum = maxU - idx;
         const y = 4 + idx * rowH;
@@ -132,7 +135,7 @@ function RackElevationHeatmap({
         }
         return (
           <g key={dev.id}>
-            <rect x="26" y={y + 0.5} width="146" height={Math.max(5, h - 1)} rx="1" fill={fill} stroke={stroke} strokeWidth="0.8" />
+            <rect x="26" y={y + 0.5} width="146" height={Math.max(5, h - 1)} rx="2.5" fill={fill} stroke={stroke} strokeWidth="0.8" />
             <text x="30" y={y + Math.min(h - 1.5, 6.2)} fontSize="5.2" fill="var(--ws-ink)">
               {dev.name.slice(0, 26)} ({ev ? `${(ev.activeWatts / 1000).toFixed(1)}kW` : '0kW'})
             </text>
@@ -155,7 +158,7 @@ function RackElevationHeatmap({
         const stroke = pe?.trippedBreakerIds.length ? 'var(--ws-fail-border)' : 'var(--ws-border)';
         return (
           <g key={pdu.id}>
-            <rect x={x} y="14" width="11" height={maxU * rowH - 12} rx="1" fill={fill} stroke={stroke} strokeWidth="0.8" />
+            <rect x={x} y="14" width="11" height={maxU * rowH - 12} rx="3" fill={fill} stroke={stroke} strokeWidth="0.8" />
             <text
               x={x + 5.5}
               y={14 + (maxU * rowH - 12) / 2}
@@ -180,6 +183,7 @@ export function NetboxWyesimApp({
   defaultComplianceProfile,
 }: Props) {
   const [baseTopology, setBaseTopology] = useState<IntermediateTopology | null>(null);
+  const [rollup, setRollup] = useState<RollupTopologyResponse | null>(null);
   const [includePlanned, setIncludePlanned] = useState(initialIncludePlanned);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -192,6 +196,7 @@ export function NetboxWyesimApp({
   const [selectedScenario, setSelectedScenario] = useState<string>('WORST');
   const [failedBreakers, setFailedBreakers] = useState<string[]>([]);
   const [failedFeeds, setFailedFeeds] = useState<string[]>([]);
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
 
   const [whatIfDevices, setWhatIfDevices] = useState<IntermediateDevice[]>([]);
   const [virtualFeedAttached, setVirtualFeedAttached] = useState(false);
@@ -215,10 +220,16 @@ export function NetboxWyesimApp({
       setError(null);
       try {
         const data = await fetchRackTopology(apiUrl, planned, signal);
-        setBaseTopology(data);
-        setAmbientTempC(data.ambient_temp_c);
-        setCableDerating(data.cable_derating_factor);
-        setComplianceProfile(data.compliance_profile);
+        if (isRollupResponse(data)) {
+          setRollup(data);
+          setBaseTopology(null);
+        } else {
+          setRollup(null);
+          setBaseTopology(data);
+          setAmbientTempC(data.ambient_temp_c);
+          setCableDerating(data.cable_derating_factor);
+          setComplianceProfile(data.compliance_profile);
+        }
         setBalanceResult(null);
         setPreviewBalance(false);
       } catch (err) {
@@ -414,19 +425,151 @@ export function NetboxWyesimApp({
     );
   };
 
+  const handleExportPdf = () => {
+    if (!effectiveTopology || !validation) return;
+    const targetTopo = previewBalance && balanceResult ? balanceResult.balancedTopology : effectiveTopology;
+    const targetVal = previewBalance && balanceResult ? balanceResult.afterValidation : validation;
+    const pdfBytes = buildChangeTicketPdfBytes(targetTopo, targetVal, balanceResult?.moves ?? []);
+    triggerDownload(
+      `wyesim-rack-${rackId || effectiveTopology.source.rack_name}-change-ticket.pdf`,
+      pdfBytes,
+      'application/pdf'
+    );
+  };
+
   if (loading) {
-    return <div className="ws-card"><div className="ws-card-body">Loading rack power topology…</div></div>;
+    return <div className="ws-card"><div className="ws-card-body">Loading power topology…</div></div>;
   }
 
-  if (error || !baseTopology || !effectiveTopology || !validation || !activeEval) {
+  if (error) {
     return (
       <div className="ws-error">
-        <strong>wyesim Power Failover error:</strong> {error ?? 'Unable to evaluate rack topology.'}
+        <strong>wyesim Power Failover error:</strong> {error}
+      </div>
+    );
+  }
+
+  if (rollup && !baseTopology) {
+    const summary = buildRollupSummary(rollup.racks, { complianceProfile, ambientTempC, cableDeratingFactor: cableDerating, includePlanned });
+    const badgeClassFor = (v: string) =>
+      v === 'PASS' ? 'ws-badge ws-badge-pass' : v === 'WARNING' ? 'ws-badge ws-badge-warning' : 'ws-badge ws-badge-fail';
+    const rollupBanner =
+      summary.overallVerdict === 'PASS'
+        ? 'ws-banner ws-banner-pass'
+        : summary.overallVerdict === 'WARNING'
+        ? 'ws-banner ws-banner-warning'
+        : 'ws-banner ws-banner-fail';
+    return (
+      <div className="ws-shell">
+        <div className={rollupBanner} role="status" aria-live="polite">
+          <div>
+            <span className={badgeClassFor(summary.overallVerdict)}>{summary.overallVerdict}</span>{' '}
+            <strong>
+              {rollup.scope === 'power_panel' ? 'PowerPanel' : 'Site'} Roll-Up: {rollup.scope_name} ({summary.rackCount} rack(s))
+            </strong>
+            <div className="ws-muted">
+              PASS: {summary.passCount} · WARNING: {summary.warningCount} · FAIL: {summary.failCount}
+            </div>
+          </div>
+          <div className="ws-kpis">
+            <div className="ws-kpi-item">
+              <span className="ws-kpi-label">Total Active</span>
+              <span className="ws-kpi-val">{summary.totalActiveKw.toFixed(2)} kW</span>
+            </div>
+            <div className="ws-kpi-item">
+              <span className="ws-kpi-label">Total Apparent</span>
+              <span className="ws-kpi-val">{summary.totalApparentKva.toFixed(2)} kVA</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="ws-card">
+          <div className="ws-card-header">
+            <span>Rack Validation Roll-Up</span>
+            <label htmlFor="ws-rollup-planned">
+              <input
+                id="ws-rollup-planned"
+                type="checkbox"
+                checked={includePlanned}
+                onChange={(e) => setIncludePlanned(e.target.checked)}
+              />{' '}
+              Include Planned
+            </label>
+          </div>
+          <div className="ws-card-body">
+            <table className="ws-table">
+              <thead>
+                <tr>
+                  <th>Rack</th>
+                  <th>Verdict</th>
+                  <th>Active kW</th>
+                  <th>Apparent kVA</th>
+                  <th>Trips</th>
+                  <th>Shutdowns</th>
+                  <th>SPOFs</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rollup.racks.map((rTopo, idx) => {
+                  const row = summary.racks[idx];
+                  return (
+                    <tr key={row.rackId}>
+                      <td>{row.rackName}</td>
+                      <td><span className={badgeClassFor(row.verdict)}>{row.verdict}</span></td>
+                      <td>{row.activeKw.toFixed(2)}</td>
+                      <td>{row.apparentKva.toFixed(2)}</td>
+                      <td>{row.trippedBreakers}</td>
+                      <td>{row.hardShutdowns}</td>
+                      <td>{row.spofCount}</td>
+                      <td>
+                        <button
+                          type="button"
+                          className="ws-btn"
+                          onClick={() => {
+                            setBaseTopology(rTopo);
+                            setAmbientTempC(rTopo.ambient_temp_c);
+                            setCableDerating(rTopo.cable_derating_factor);
+                            setComplianceProfile(rTopo.compliance_profile);
+                            setBalanceResult(null);
+                            setPreviewBalance(false);
+                          }}
+                        >
+                          Inspect Rack
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+                {summary.racks.length === 0 && (
+                  <tr><td colSpan={8} className="ws-muted">No accessible racks associated with this {rollup.scope}.</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div className="ws-disclaimer">
+          <strong>Engineering Disclaimer:</strong> {PE_ENGINEERING_DISCLAIMER}
+        </div>
+      </div>
+    );
+  }
+
+  if (!baseTopology || !effectiveTopology || !validation || !activeEval) {
+    return (
+      <div className="ws-error">
+        <strong>wyesim Power Failover error:</strong> Unable to evaluate rack topology.
       </div>
     );
   }
 
   const shownValidation = previewBalance && balanceResult ? balanceResult.afterValidation : validation;
+  const verdictBadgeClass =
+    shownValidation.overallVerdict === 'PASS'
+      ? 'ws-badge ws-badge-pass'
+      : shownValidation.overallVerdict === 'WARNING'
+      ? 'ws-badge ws-badge-warning'
+      : 'ws-badge ws-badge-fail';
   const bannerClass =
     shownValidation.overallVerdict === 'PASS'
       ? 'ws-banner ws-banner-pass'
@@ -440,7 +583,7 @@ export function NetboxWyesimApp({
     <div className="ws-shell">
       <div className={bannerClass} role="status" aria-live="polite">
         <div>
-          <span className="ws-badge">{shownValidation.overallVerdict}</span>{' '}
+          <span className={verdictBadgeClass}>{shownValidation.overallVerdict}</span>{' '}
           <strong>{shownValidation.headline}</strong>
           {previewBalance && balanceResult && (
             <div className="ws-muted">
@@ -449,15 +592,15 @@ export function NetboxWyesimApp({
           )}
         </div>
         <div className="ws-kpis">
-          <div>
+          <div className="ws-kpi-item">
             <span className="ws-kpi-label">Active Power</span>
             <span className="ws-kpi-val">{activeEval.totalActiveKw.toFixed(2)} kW</span>
           </div>
-          <div>
+          <div className="ws-kpi-item">
             <span className="ws-kpi-label">Apparent Power</span>
             <span className="ws-kpi-val">{activeEval.totalApparentKva.toFixed(2)} kVA</span>
           </div>
-          <div>
+          <div className="ws-kpi-item">
             <span className="ws-kpi-label">Trips / Shutdowns</span>
             <span className="ws-kpi-val">
               {activeEval.trippedBreakerCount} / {activeEval.hardShutdownCount}
@@ -468,7 +611,22 @@ export function NetboxWyesimApp({
 
       <div className="ws-card">
         <div className="ws-card-header">
-          <span>Pre-Change Validation Controls — {baseTopology.source.rack_name}</span>
+          <span>
+            {rollup && (
+              <button
+                type="button"
+                className="ws-btn"
+                onClick={() => {
+                  setBaseTopology(null);
+                  setBalanceResult(null);
+                  setPreviewBalance(false);
+                }}
+              >
+                ← Back to Roll-Up
+              </button>
+            )}{' '}
+            Pre-Change Validation Controls — {baseTopology.source.rack_name}
+          </span>
           <div className="ws-actions">
             <button type="button" className="ws-btn ws-btn-primary" onClick={handleRunBalance}>
               Auto-Balance Preview
@@ -476,13 +634,19 @@ export function NetboxWyesimApp({
             {balanceResult && (
               <button
                 type="button"
-                className="ws-btn"
+                className={previewBalance ? 'ws-btn ws-active' : 'ws-btn'}
+                aria-pressed={previewBalance}
                 onClick={() => setPreviewBalance((p) => !p)}
               >
                 {previewBalance ? 'Show Original' : 'Show Balanced'}
               </button>
             )}
-            <button type="button" className="ws-btn" onClick={() => setShowWhatIf((v) => !v)}>
+            <button
+              type="button"
+              className={showWhatIf ? 'ws-btn ws-active' : 'ws-btn'}
+              aria-pressed={showWhatIf}
+              onClick={() => setShowWhatIf((v) => !v)}
+            >
               {showWhatIf ? 'Hide What-If' : 'What-If: Add Server'}
             </button>
             <button type="button" className="ws-btn" onClick={handleExportCsv}>
@@ -490,6 +654,9 @@ export function NetboxWyesimApp({
             </button>
             <button type="button" className="ws-btn" onClick={handleExportJson}>
               Export JSON Audit
+            </button>
+            <button type="button" className="ws-btn" onClick={handleExportPdf}>
+              Export PDF Ticket
             </button>
           </div>
         </div>
@@ -672,8 +839,16 @@ export function NetboxWyesimApp({
               <span className="ws-muted">Click feed/breaker pill to inject fault</span>
             </div>
             <div className="ws-card-body ws-pdu-list">
-              {activeEval.feeds.map((feed) => (
-                <div key={feed.id} className="ws-pdu-box">
+              {activeEval.feeds.map((feed) => {
+                const nodeKey = `feed:${feed.id}`;
+                const isSelected = selectedNodeId === nodeKey;
+                return (
+                <div
+                  key={feed.id}
+                  className={isSelected ? 'ws-pdu-box ws-active' : 'ws-pdu-box'}
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedNodeId((prev) => (prev === nodeKey ? null : nodeKey))}
+                >
                   <div className="ws-pdu-title">
                     <span>
                       {feed.name} ({feed.topology}, {feed.voltageV}V {feed.ratedAmps}A)
@@ -681,7 +856,10 @@ export function NetboxWyesimApp({
                     <button
                       type="button"
                       className={feed.online ? 'ws-btn' : 'ws-btn ws-btn-danger'}
-                      onClick={() => handleToggleFeed(feed.id)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleToggleFeed(feed.id);
+                      }}
                     >
                       {feed.online ? 'Online' : 'Offline'}
                     </button>
@@ -713,15 +891,24 @@ export function NetboxWyesimApp({
                     </div>
                   )}
                 </div>
-              ))}
+                );
+              })}
 
-              {activeEval.pdus.map((pdu) => (
-                <div key={pdu.id} className="ws-pdu-box">
+              {activeEval.pdus.map((pdu) => {
+                const nodeKey = `pdu:${pdu.id}`;
+                const isSelected = selectedNodeId === nodeKey;
+                return (
+                <div
+                  key={pdu.id}
+                  className={isSelected ? 'ws-pdu-box ws-active' : 'ws-pdu-box'}
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedNodeId((prev) => (prev === nodeKey ? null : nodeKey))}
+                >
                   <div className="ws-pdu-title">
                     <span>
                       {pdu.name} {pdu.depth > 0 ? `(Cascaded depth ${pdu.depth})` : ''}
                     </span>
-                    <span className="ws-muted">
+                    <span className="ws-muted ws-pdu-metrics">
                       {(pdu.activeWatts / 1000).toFixed(2)} kW / {pdu.apparentKva.toFixed(2)} kVA
                     </span>
                   </div>
@@ -754,12 +941,24 @@ export function NetboxWyesimApp({
                   <div className="ws-breakers">
                     {pdu.breakers.map((b) => {
                       const key = `${pdu.id}:${b.id}`;
+                      const isForcedFault = failedBreakers.includes(key);
+                      const pillClass = [
+                        'ws-breaker-pill',
+                        isForcedFault ? 'ws-active' : '',
+                        b.tripped ? 'ws-breaker-pill-trip' : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ');
                       return (
                         <button
                           key={key}
                           type="button"
-                          className={b.tripped ? 'ws-breaker-pill ws-breaker-pill-trip' : 'ws-breaker-pill'}
-                          onClick={() => handleToggleBreaker(key)}
+                          className={pillClass}
+                          aria-pressed={isForcedFault}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleToggleBreaker(key);
+                          }}
                         >
                           {b.id} ({b.leg}): {b.amps.toFixed(1)}/{b.effectiveLimitAmps.toFixed(1)}A
                           {b.tripped ? ' TRIP' : ''}
@@ -768,7 +967,8 @@ export function NetboxWyesimApp({
                     })}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 

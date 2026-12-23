@@ -7,4 +7,5 @@ export * from './engine/autoBalancer';
 export * from './engine/rootCause';
 export * from './schema/intermediateSchema';
 export * from './engine/intermediateEngine';
+export * from './engine/pdfReport';
 export * from './utils/hash';
