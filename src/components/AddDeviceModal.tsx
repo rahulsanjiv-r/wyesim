@@ -138,12 +138,12 @@ export function AddDeviceModal() {
     >
       <div
         data-testid="hardware-drawer"
-        className="flex max-h-[92dvh] w-full flex-col rounded-t-[2px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] sm:h-full sm:max-h-none sm:max-w-[540px] sm:rounded-none sm:border-y-0 sm:border-r-0 sm:border-l"
+        className="flex max-h-[92dvh] w-full flex-col rounded-t-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] overflow-hidden surface-panel sm:h-full sm:max-h-none sm:max-w-[540px] sm:rounded-none sm:border-y-0 sm:border-r-0 sm:border-l"
         onClick={(e) => e.stopPropagation()}
       >
         <div
           aria-hidden="true"
-          className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-[1px] bg-[var(--border-strong)] sm:hidden"
+          className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-[6px] bg-[var(--border-strong)] sm:hidden"
         />
 
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-4 py-3 sm:px-5">
@@ -159,7 +159,7 @@ export function AddDeviceModal() {
             type="button"
             onClick={() => setAddDeviceOpen(false)}
             aria-label="Close hardware drawer"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[1px] text-[var(--ink-muted)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] text-[var(--ink-muted)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -170,7 +170,7 @@ export function AddDeviceModal() {
             type="button"
             data-testid="tab-hardware-catalog"
             onClick={() => setTab('catalog')}
-            className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[1px] font-mono text-[11px] font-semibold transition-colors ${
+            className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[8px] font-mono text-[11px] font-semibold transition-colors ${
               tab === 'catalog'
                 ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -183,7 +183,7 @@ export function AddDeviceModal() {
             type="button"
             data-testid="tab-hardware-custom"
             onClick={() => setTab('custom')}
-            className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[1px] font-mono text-[11px] font-semibold transition-colors ${
+            className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[8px] font-mono text-[11px] font-semibold transition-colors ${
               tab === 'custom'
                 ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -210,7 +210,7 @@ export function AddDeviceModal() {
                       {spec.uHeight}U · {spec.plug}
                     </span>
                     {spec.isCustom ? (
-                      <span className="rounded-[1px] border border-[var(--border-strong)] px-1 font-mono text-[9px] font-bold text-[var(--ink-primary)]">
+                      <span className="rounded-[6px] border border-[var(--border-strong)] px-1 font-mono text-[9px] font-bold text-[var(--ink-primary)]">
                         CUSTOM
                       </span>
                     ) : (
@@ -248,7 +248,7 @@ export function AddDeviceModal() {
                   <button
                     type="button"
                     onClick={() => addDeviceFromCatalog(spec.id, 'typical')}
-                    className="inline-flex min-h-[36px] flex-1 cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-3 py-1.5 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)] sm:flex-none"
+                    className="inline-flex min-h-[36px] flex-1 cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-3 py-1.5 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)] sm:flex-none"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Typical
@@ -256,7 +256,7 @@ export function AddDeviceModal() {
                   <button
                     type="button"
                     onClick={() => addDeviceFromCatalog(spec.id, 'max')}
-                    className="min-h-[36px] flex-1 cursor-pointer whitespace-nowrap rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 py-1.5 font-mono text-[11px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)] sm:flex-none"
+                    className="min-h-[36px] flex-1 cursor-pointer whitespace-nowrap rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 py-1.5 font-mono text-[11px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)] sm:flex-none"
                   >
                     Add Max
                   </button>
@@ -282,7 +282,7 @@ export function AddDeviceModal() {
                   type="text"
                   value={vendor}
                   onChange={(e) => setVendor(e.target.value)}
-                  className="mt-1 h-9 w-full rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 text-xs text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
+                  className="mt-1 h-9 w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 text-xs text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
                 />
               </div>
               <div>
@@ -298,7 +298,7 @@ export function AddDeviceModal() {
                   required
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
-                  className="mt-1 h-9 w-full rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 text-xs text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
+                  className="mt-1 h-9 w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 text-xs text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
                 />
               </div>
             </div>
@@ -317,7 +317,7 @@ export function AddDeviceModal() {
                   onChange={(e) =>
                     setCategory(e.target.value as HardwareDeviceSpec['category'])
                   }
-                  className="mt-1 h-9 w-full rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 font-mono text-xs text-[var(--ink-primary)]"
+                  className="mt-1 h-9 w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 font-mono text-xs text-[var(--ink-primary)]"
                 >
                   <option value="compute">AI / GPU Compute</option>
                   <option value="storage">Storage</option>
@@ -338,7 +338,7 @@ export function AddDeviceModal() {
                   max={12}
                   value={uHeight}
                   onChange={(e) => setUHeight(Number(e.target.value))}
-                  className="mt-1 h-9 w-full rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 font-mono text-xs tabular-nums text-[var(--ink-primary)]"
+                  className="mt-1 h-9 w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 font-mono text-xs tabular-nums text-[var(--ink-primary)]"
                 />
               </div>
               <div>
@@ -356,7 +356,7 @@ export function AddDeviceModal() {
                   step={0.01}
                   value={powerFactor}
                   onChange={(e) => setPowerFactor(Number(e.target.value))}
-                  className="mt-1 h-9 w-full rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 font-mono text-xs tabular-nums text-[var(--ink-primary)]"
+                  className="mt-1 h-9 w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 font-mono text-xs tabular-nums text-[var(--ink-primary)]"
                 />
               </div>
             </div>
@@ -377,7 +377,7 @@ export function AddDeviceModal() {
                   step={0.1}
                   value={typicalKw}
                   onChange={(e) => setTypicalKw(Number(e.target.value))}
-                  className="mt-1 h-9 w-full rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 font-mono text-xs tabular-nums text-[var(--ink-primary)]"
+                  className="mt-1 h-9 w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 font-mono text-xs tabular-nums text-[var(--ink-primary)]"
                 />
               </div>
               <div>
@@ -395,7 +395,7 @@ export function AddDeviceModal() {
                   step={0.1}
                   value={maxKw}
                   onChange={(e) => setMaxKw(Number(e.target.value))}
-                  className="mt-1 h-9 w-full rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 font-mono text-xs tabular-nums text-[var(--ink-primary)]"
+                  className="mt-1 h-9 w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 font-mono text-xs tabular-nums text-[var(--ink-primary)]"
                 />
               </div>
             </div>
@@ -405,7 +405,7 @@ export function AddDeviceModal() {
                 <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
                   PSU Topology
                 </div>
-                <div className="mt-1 grid grid-cols-3 gap-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
+                <div className="mt-1 grid grid-cols-3 gap-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
                   {([1, 2, 3] as const).map((n) => (
                     <button
                       key={n}
@@ -414,7 +414,7 @@ export function AddDeviceModal() {
                         setPsusPerFeed(n);
                         setMinPsusRequired((prev) => Math.min(n * 2, Math.max(1, prev)));
                       }}
-                      className={`h-8 cursor-pointer rounded-[1px] font-mono text-[11px] font-semibold ${
+                      className={`h-8 cursor-pointer rounded-[8px] font-mono text-[11px] font-semibold ${
                         psusPerFeed === n
                           ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                           : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -430,13 +430,13 @@ export function AddDeviceModal() {
                 <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
                   IEC Cord Plug
                 </div>
-                <div className="mt-1 grid grid-cols-4 gap-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
+                <div className="mt-1 grid grid-cols-4 gap-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
                   {(['C13', 'C15', 'C19', 'C21'] as const).map((p) => (
                     <button
                       key={p}
                       type="button"
                       onClick={() => setPlug(p)}
-                      className={`h-8 cursor-pointer rounded-[1px] font-mono text-[10.5px] font-semibold ${
+                      className={`h-8 cursor-pointer rounded-[8px] font-mono text-[10.5px] font-semibold ${
                         plug === p
                           ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                           : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -469,7 +469,7 @@ export function AddDeviceModal() {
                       setMinPsusRequired(psusPerFeed);
                     }
                   }}
-                  className="mt-1 h-9 w-full rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 font-mono text-xs text-[var(--ink-primary)]"
+                  className="mt-1 h-9 w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 font-mono text-xs text-[var(--ink-primary)]"
                 >
                   <option value="seamless">Seamless 2N Transfer</option>
                   <option value="cold-redundancy">Cold Redundancy (0A Standby)</option>
@@ -491,7 +491,7 @@ export function AddDeviceModal() {
                   max={psusPerFeed * 2}
                   value={minPsusRequired}
                   onChange={(e) => setMinPsusRequired(Number(e.target.value))}
-                  className="mt-1 h-9 w-full rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 font-mono text-xs tabular-nums text-[var(--ink-primary)]"
+                  className="mt-1 h-9 w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 font-mono text-xs tabular-nums text-[var(--ink-primary)]"
                 />
               </div>
             </div>
@@ -517,7 +517,7 @@ export function AddDeviceModal() {
               </div>
             )}
 
-            <div className="rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-3 font-mono text-[11px] tabular-nums">
+            <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-3 font-mono text-[11px] tabular-nums">
               <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
                 Live Cord Telemetry Preview ({vLN}V L-N)
               </div>
@@ -547,7 +547,7 @@ export function AddDeviceModal() {
             </div>
 
             {formError && (
-              <div className="rounded-[1px] border border-[var(--fault-border)] bg-[var(--fault-surface-bg)] px-3 py-2 font-mono text-[11px] font-semibold text-[var(--fault-surface-ink)]">
+              <div className="rounded-[8px] border border-[var(--fault-border)] bg-[var(--fault-surface-bg)] px-3 py-2 font-mono text-[11px] font-semibold text-[var(--fault-surface-ink)]">
                 × {formError}
               </div>
             )}
@@ -556,14 +556,14 @@ export function AddDeviceModal() {
               <button
                 type="button"
                 onClick={() => setAddDeviceOpen(false)}
-                className="min-h-[38px] cursor-pointer rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-3.5 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                className="min-h-[38px] cursor-pointer rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-3.5 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 data-testid="btn-create-custom-hardware"
-                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-4 font-mono text-[11px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)]"
+                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-4 font-mono text-[11px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Save &amp; Mount Chassis

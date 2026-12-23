@@ -70,13 +70,13 @@ export function FaultInjectionBar() {
         <div
           role="group"
           aria-label="Feed fault mode"
-          className="inline-flex rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5"
+          className="inline-flex rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5"
         >
           <button
             type="button"
             onClick={() => setFaultScenario('normal')}
             aria-pressed={activeScenario === 'normal'}
-            className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[1px] px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors lg:px-2.5 lg:text-[11px] ${
+            className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[8px] px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors lg:px-2.5 lg:text-[11px] ${
               activeScenario === 'normal'
                 ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -91,7 +91,7 @@ export function FaultInjectionBar() {
             onClick={() => setFaultScenario('feed-a-loss')}
             aria-pressed={activeScenario === 'feed-a-loss'}
             data-testid="fault-feed-a-loss"
-            className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[1px] px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors lg:px-2.5 lg:text-[11px] ${
+            className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[8px] px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors lg:px-2.5 lg:text-[11px] ${
               activeScenario === 'feed-a-loss'
                 ? 'bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)]'
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -106,7 +106,7 @@ export function FaultInjectionBar() {
             onClick={() => setFaultScenario('feed-b-loss')}
             aria-pressed={activeScenario === 'feed-b-loss'}
             data-testid="fault-feed-b-loss"
-            className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[1px] px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors lg:px-2.5 lg:text-[11px] ${
+            className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[8px] px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors lg:px-2.5 lg:text-[11px] ${
               activeScenario === 'feed-b-loss'
                 ? 'bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)]'
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -122,7 +122,7 @@ export function FaultInjectionBar() {
               onClick={() => setFaultScenario('feed-c-loss')}
               aria-pressed={activeScenario === 'feed-c-loss'}
               data-testid="fault-feed-c-loss"
-              className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[1px] px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors lg:px-2.5 lg:text-[11px] ${
+              className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[8px] px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors lg:px-2.5 lg:text-[11px] ${
                 activeScenario === 'feed-c-loss'
                   ? 'bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)]'
                   : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -140,7 +140,7 @@ export function FaultInjectionBar() {
             type="button"
             onClick={() => setBranchMenuOpen((v) => !v)}
             aria-expanded={branchMenuOpen}
-            className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[1px] border px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors lg:px-2.5 lg:text-[11px] ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[8px] border px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors lg:px-2.5 lg:text-[11px] ${
               manualTrips.length > 0
                 ? 'border-[var(--fault-border)] bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)]'
                 : branchMenuOpen
@@ -157,7 +157,7 @@ export function FaultInjectionBar() {
             <div
               role="dialog"
               aria-label="Single-branch breaker trip selector"
-              className="absolute bottom-full left-0 z-40 mb-2 w-[310px] rounded-[1px] border border-[var(--ink-primary)] bg-[var(--bg-surface)] p-3 text-[var(--ink-primary)]"
+              className="absolute bottom-full left-0 z-40 mb-2 w-[310px] rounded-[8px] border border-[var(--ink-primary)] bg-[var(--bg-surface)] p-3 text-[var(--ink-primary)]"
             >
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-1.5">
                 <span className="font-mono text-[10px] font-bold uppercase tracking-wider">
@@ -194,7 +194,7 @@ export function FaultInjectionBar() {
                               key={`${side}:${br.branchId}`}
                               type="button"
                               onClick={() => toggleManualBranchTrip(side, br.branchId)}
-                              className={`cursor-pointer rounded-[1px] border py-1 font-mono text-[10px] font-semibold transition-colors ${
+                              className={`cursor-pointer rounded-[8px] border py-1 font-mono text-[10px] font-semibold transition-colors ${
                                 br.manuallyTripped
                                   ? 'border-[var(--fault-border)] bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)]'
                                   : br.tripped
@@ -329,13 +329,13 @@ export function FaultInjectionBar() {
         <div
           role="group"
           aria-label="Rack power topology"
-          className="inline-flex rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5"
+          className="inline-flex rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5"
         >
           <button
             type="button"
             onClick={() => setTopologyMode('2N')}
             aria-pressed={topology === '2N'}
-            className={`cursor-pointer whitespace-nowrap rounded-[1px] px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors ${
+            className={`cursor-pointer whitespace-nowrap rounded-[8px] px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors ${
               topology === '2N'
                 ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -349,7 +349,7 @@ export function FaultInjectionBar() {
             aria-pressed={topology === '3-feed-N+1'}
             data-testid="topology-3feed"
             title="3-Feed N+1: 6-PSU GPU servers retain 4/6 energized PSUs during single feed loss"
-            className={`cursor-pointer whitespace-nowrap rounded-[1px] px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors ${
+            className={`cursor-pointer whitespace-nowrap rounded-[8px] px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors ${
               topology === '3-feed-N+1'
                 ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'

@@ -705,7 +705,7 @@ export function RackWorkbench() {
               <div
                 role="group"
                 aria-label="Chassis drag mode"
-                className="inline-flex items-center rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5"
+                className="inline-flex items-center rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5"
               >
                 <button
                   type="button"
@@ -713,7 +713,7 @@ export function RackWorkbench() {
                   onClick={() => setMoveMode('grab')}
                   aria-pressed={moveMode === 'grab'}
                   title="Grab (G): Dragging a chassis keeps all power cables attached"
-                  className={`cursor-pointer rounded-[1px] px-1.5 py-0.5 text-[9.5px] font-semibold transition-colors ${
+                  className={`cursor-pointer rounded-[8px] px-1.5 py-0.5 text-[9.5px] font-semibold transition-colors ${
                     moveMode === 'grab'
                       ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -727,7 +727,7 @@ export function RackWorkbench() {
                   onClick={() => setMoveMode('move')}
                   aria-pressed={moveMode === 'move'}
                   title="Move (M): Detach power cables before moving chassis to a new U-slot"
-                  className={`cursor-pointer rounded-[1px] px-1.5 py-0.5 text-[9.5px] font-semibold transition-colors ${
+                  className={`cursor-pointer rounded-[8px] px-1.5 py-0.5 text-[9.5px] font-semibold transition-colors ${
                     moveMode === 'move'
                       ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -744,7 +744,7 @@ export function RackWorkbench() {
                 disabled={!selectedDeviceId}
                 onClick={() => autoPatchSelectedDevice()}
                 title="One-Key Auto-Patch (O): Route selected server PSUs to nearest compatible, phase-balanced sockets"
-                className="inline-flex cursor-pointer items-center gap-1 rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[9.5px] font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[9.5px] font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Auto-Patch (O)
               </button>
@@ -765,7 +765,7 @@ export function RackWorkbench() {
                 data-testid="btn-toggle-cables"
                 onClick={() => setExpandAllCables(!expandAllCables)}
                 aria-pressed={expandAllCables}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[1px] border px-2 py-0.5 font-mono text-[10px] font-medium transition-colors ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border px-2 py-0.5 font-mono text-[10px] font-medium transition-colors ${
                   expandAllCables
                     ? 'border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                     : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--ink-primary)]'
@@ -780,11 +780,11 @@ export function RackWorkbench() {
           {lastBalanceDiff && (
             <div
               data-testid="autobalance-diff-banner"
-              className="flex flex-wrap items-center justify-between gap-2 rounded-[1px] border border-[var(--ink-primary)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[11px] tabular-nums text-[var(--ink-primary)]"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[var(--ink-primary)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[11px] tabular-nums text-[var(--ink-primary)]"
             >
               <div className="flex items-center gap-2">
                 <PhaseBalanceIcon className="h-3.5 w-3.5 shrink-0" />
-                <span className="rounded-[1px] bg-[var(--btn-solid-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--btn-solid-ink)]">
+                <span className="rounded-[6px] bg-[var(--btn-solid-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--btn-solid-ink)]">
                   AUTO-BALANCE DIFF
                 </span>
                 <span>
@@ -799,7 +799,7 @@ export function RackWorkbench() {
                   <button
                     type="button"
                     onClick={undo}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 py-0.5 text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 py-0.5 text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
                   >
                     <Undo2 className="h-3 w-3" aria-hidden="true" />
                     Undo
@@ -809,7 +809,7 @@ export function RackWorkbench() {
                   type="button"
                   onClick={clearBalanceDiff}
                   aria-label="Dismiss Auto-Balance diff highlight"
-                  className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-[1px] text-[var(--ink-muted)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
+                  className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-[8px] text-[var(--ink-muted)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -821,7 +821,7 @@ export function RackWorkbench() {
             <div
               role="status"
               data-testid="keyboard-patch-banner"
-              className="flex flex-wrap items-center justify-between gap-2 rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 py-1.5 font-mono text-[11px] text-[var(--btn-solid-ink)]"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 py-1.5 font-mono text-[11px] text-[var(--btn-solid-ink)]"
             >
               <div className="flex items-center gap-2">
                 <Keyboard className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -838,7 +838,7 @@ export function RackWorkbench() {
               <button
                 type="button"
                 onClick={() => setKeyboardPatch(null)}
-                className="cursor-pointer rounded-[1px] border border-current/40 px-2 py-0.5 text-[10px] font-semibold hover:opacity-80"
+                className="cursor-pointer rounded-[8px] border border-current/40 px-2 py-0.5 text-[10px] font-semibold hover:opacity-80"
               >
                 Cancel (Esc)
               </button>
@@ -930,7 +930,7 @@ export function RackWorkbench() {
                   left: Math.min(coords.width - 250, Math.max(8, activeDrag.pointerX + 14)),
                   top: Math.max(8, activeDrag.pointerY - 36),
                 }}
-                className={`pointer-events-none absolute z-30 max-w-[280px] rounded-[1px] border px-2.5 py-1 font-mono text-[10px] font-semibold ${
+                className={`pointer-events-none absolute z-30 max-w-[280px] rounded-[8px] border px-2.5 py-1 font-mono text-[10px] font-semibold ${
                   hoverValidation
                     ? hoverValidation.valid
                       ? hoverValidation.willTrip
@@ -951,7 +951,7 @@ export function RackWorkbench() {
         {dragRejectionToast && (
           <div
             role="alert"
-            className="fixed bottom-16 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-[1px] border border-[var(--fault-border)] bg-[var(--fault-badge-bg)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--fault-badge-ink)]"
+            className="fixed bottom-16 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-[8px] border border-[var(--fault-border)] bg-[var(--fault-badge-bg)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--fault-badge-ink)]"
           >
             <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>× {dragRejectionToast}</span>

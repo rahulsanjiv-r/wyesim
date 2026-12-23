@@ -210,7 +210,7 @@ export function CommissioningSheetModal() {
     >
       <div
         data-testid="commissioning-sheet-modal"
-        className="flex max-h-[92dvh] w-full max-w-4xl flex-col rounded-t-[2px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] sm:max-h-[88vh] sm:rounded-[1px]"
+        className="flex max-h-[92dvh] w-full max-w-4xl flex-col rounded-t-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] overflow-hidden surface-panel sm:max-h-[88vh] sm:rounded-[12px]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-5 py-3">
@@ -227,7 +227,7 @@ export function CommissioningSheetModal() {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close commissioning sheet"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[1px] text-[var(--ink-muted)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] text-[var(--ink-muted)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -235,7 +235,7 @@ export function CommissioningSheetModal() {
 
         <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
           <div
-            className={`flex flex-wrap items-center justify-between gap-3 rounded-[1px] border px-3.5 py-2.5 ${
+            className={`flex flex-wrap items-center justify-between gap-3 rounded-[8px] border px-3.5 py-2.5 ${
               n1Pass
                 ? 'border-[var(--ok-border)] bg-[var(--ok-surface-bg)] text-[var(--ok-surface-ink)]'
                 : 'border-[var(--fault-border)] bg-[var(--fault-surface-bg)] text-[var(--fault-surface-ink)]'
@@ -243,7 +243,7 @@ export function CommissioningSheetModal() {
           >
             <div className="flex items-center gap-2">
               <span
-                className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[1px] font-mono text-[11px] font-bold ${
+                className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[6px] font-mono text-[11px] font-bold ${
                   n1Pass
                     ? 'border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)]'
                     : 'bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)]'
@@ -270,7 +270,7 @@ export function CommissioningSheetModal() {
             {pdusToDisplay.map((pdu) => (
               <div
                 key={pdu.side}
-                className="rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-3"
+                className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-3"
               >
                 <div className="flex items-center justify-between font-bold">
                   <span>
@@ -294,7 +294,7 @@ export function CommissioningSheetModal() {
             ))}
           </div>
 
-          <div className="overflow-x-auto rounded-[1px] border border-[var(--border-hairline)]">
+          <div className="overflow-x-auto rounded-[8px] border border-[var(--border-hairline)]">
             <table className="w-full min-w-[640px] text-left text-xs">
               <thead className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] font-mono text-[10px] uppercase text-[var(--ink-muted)]">
                 <tr>
@@ -345,9 +345,9 @@ export function CommissioningSheetModal() {
                           <span
                             className={
                               evFail?.status === 'HARD_SHUTDOWN'
-                                ? 'rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 font-bold text-[var(--fault-badge-ink)]'
+                                ? 'rounded-[8px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 font-bold text-[var(--fault-badge-ink)]'
                                 : evFail?.status === 'THROTTLED'
-                                ? 'rounded-[1px] border border-[var(--warn-border)] px-1.5 py-0.5 font-bold text-[var(--warn-ink)]'
+                                ? 'rounded-[8px] border border-[var(--warn-border)] px-1.5 py-0.5 font-bold text-[var(--warn-ink)]'
                                 : 'text-[var(--ink-primary)]'
                             }
                           >
@@ -383,7 +383,7 @@ export function CommissioningSheetModal() {
               data-testid="btn-download-zip"
               onClick={handleDownloadDiagnosticZip}
               title="Download fflate Diagnostic ZIP bundle (CSV + JSON + NetBox YAML + N-1 Report)"
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 font-mono text-[11px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)]"
+              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 font-mono text-[11px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)]"
             >
               <DiagnosticZipIcon className="h-3.5 w-3.5" />
               Diagnostic ZIP
@@ -392,7 +392,7 @@ export function CommissioningSheetModal() {
               type="button"
               data-testid="btn-copy-netbox-yaml"
               onClick={() => void handleCopyNetboxYaml()}
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
             >
               {copiedNetbox ? (
                 <Check className="h-3.5 w-3.5 text-[var(--ink-primary)]" />
@@ -407,7 +407,7 @@ export function CommissioningSheetModal() {
             <button
               type="button"
               onClick={handleDownloadCsv}
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
             >
               <Download className="h-3.5 w-3.5" />
               CSV
@@ -415,7 +415,7 @@ export function CommissioningSheetModal() {
             <button
               type="button"
               onClick={handleDownloadJson}
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
             >
               <FileJson className="h-3.5 w-3.5" />
               JSON
@@ -423,7 +423,7 @@ export function CommissioningSheetModal() {
             <button
               type="button"
               onClick={handleDownloadNetboxYaml}
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
             >
               <Copy className="h-3.5 w-3.5" />
               .YAML
@@ -431,7 +431,7 @@ export function CommissioningSheetModal() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3.5 font-mono text-[11px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)]"
+              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3.5 font-mono text-[11px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)]"
             >
               <Printer className="h-3.5 w-3.5" />
               Print / PDF

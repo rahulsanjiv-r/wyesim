@@ -73,7 +73,7 @@ export function Cabinet42U({
     <section
       aria-label="42U Server Cabinet"
       data-testid="cabinet-42u"
-      className="relative flex flex-col rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)]"
+      className="relative flex flex-col rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-inset)] overflow-hidden surface-panel"
     >
       {/* Cabinet Top Rail Header */}
       <div className="flex items-center justify-between border-b border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 py-1.5 font-mono text-[9.5px] font-semibold tabular-nums text-[var(--ink-muted)]">
@@ -228,7 +228,7 @@ export function Cabinet42U({
                       }}
                       onClick={(e) => e.stopPropagation()}
                       title={`Feed A Cord ${idx + 1} → PDU A ${c.branchId} #${c.outletIndex + 1} (${ph} · ${PHASE_VISUAL[ph].patternLabel}). Drag or press Enter to re-patch.`}
-                      className={`flex cursor-grab items-center justify-center rounded-[1px] border font-mono text-[7.5px] font-bold leading-none transition-transform active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${
+                      className={`flex cursor-grab items-center justify-center rounded-[6px] border font-mono text-[7.5px] font-bold leading-none transition-transform active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${
                         isCompact1U ? 'h-3 w-4' : 'h-3.5 w-5'
                       } ${
                         isDraggingThis
@@ -269,11 +269,11 @@ export function Cabinet42U({
                       A:{ev.feedAAmps.toFixed(1)} B:{ev.feedBAmps.toFixed(1)}
                     </span>
                     {isShutdown ? (
-                      <span className="rounded-[1px] bg-[var(--fault-badge-bg)] px-1 text-[8px] font-bold text-[var(--fault-badge-ink)]">
+                      <span className="rounded-[6px] bg-[var(--fault-badge-bg)] px-1 text-[8px] font-bold text-[var(--fault-badge-ink)]">
                         × OFF
                       </span>
                     ) : isStandby ? (
-                      <span className="rounded-[1px] border border-current px-1 text-[8px] font-bold">
+                      <span className="rounded-[6px] border border-current px-1 text-[8px] font-bold">
                         STBY
                       </span>
                     ) : null}
@@ -296,7 +296,7 @@ export function Cabinet42U({
                       A:{ev.feedAAmps.toFixed(1)}A · B:{ev.feedBAmps.toFixed(1)}A
                     </span>
                     {isShutdown && (
-                      <span className="rounded-[1px] bg-[var(--fault-badge-bg)] px-1 py-0.5 text-[8.5px] font-bold text-[var(--fault-badge-ink)]">
+                      <span className="rounded-[6px] bg-[var(--fault-badge-bg)] px-1 py-0.5 text-[8.5px] font-bold text-[var(--fault-badge-ink)]">
                         × OFFLINE
                       </span>
                     )}
@@ -358,19 +358,19 @@ export function Cabinet42U({
                     </div>
 
                     {isUnpatched ? (
-                      <span className="inline-flex items-center gap-1 rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--fault-badge-ink)]">
+                      <span className="inline-flex items-center gap-1 rounded-[6px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--fault-badge-ink)]">
                         × UNPATCHED · PRESS O
                       </span>
                     ) : isShutdown ? (
-                      <span className="inline-flex items-center gap-1 rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--fault-badge-ink)]">
+                      <span className="inline-flex items-center gap-1 rounded-[6px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--fault-badge-ink)]">
                         × OFFLINE · PSU
                       </span>
                     ) : hasIssue ? (
-                      <span className="inline-flex items-center gap-1 rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--fault-badge-ink)]">
+                      <span className="inline-flex items-center gap-1 rounded-[6px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--fault-badge-ink)]">
                         × {ev.hasOutletCollision ? 'COLLISION' : 'PLUG ERR'}
                       </span>
                     ) : isThrottled ? (
-                      <span className="inline-flex items-center gap-1 rounded-[1px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--warn-badge-ink)]">
+                      <span className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--warn-badge-ink)]">
                         ! THROTTLED {Math.round(ev.spec.failoverLoadFactor * 100)}%
                       </span>
                     ) : (
@@ -411,7 +411,7 @@ export function Cabinet42U({
                       }}
                       onClick={(e) => e.stopPropagation()}
                       title={`Feed B Cord ${idx + 1} → PDU B ${c.branchId} #${c.outletIndex + 1} (${ph} · ${PHASE_VISUAL[ph].patternLabel}). Drag or press Enter to re-patch.`}
-                      className={`flex cursor-grab items-center justify-center rounded-[1px] border font-mono text-[7.5px] font-bold leading-none transition-transform active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${
+                      className={`flex cursor-grab items-center justify-center rounded-[6px] border font-mono text-[7.5px] font-bold leading-none transition-transform active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${
                         isCompact1U ? 'h-3 w-4' : 'h-3.5 w-5'
                       } ${
                         isDraggingThis

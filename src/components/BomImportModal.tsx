@@ -163,12 +163,12 @@ export function BomImportModal() {
     >
       <div
         data-testid="import-modal"
-        className="flex max-h-[92dvh] w-full max-w-2xl flex-col rounded-t-[2px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] sm:max-h-[88vh] sm:rounded-[1px]"
+        className="flex max-h-[92dvh] w-full max-w-2xl flex-col rounded-t-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] overflow-hidden surface-panel sm:max-h-[88vh] sm:rounded-[12px]"
         onClick={(e) => e.stopPropagation()}
       >
         <div
           aria-hidden="true"
-          className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-[1px] bg-[var(--border-strong)] sm:hidden"
+          className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-[6px] bg-[var(--border-strong)] sm:hidden"
         />
 
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-4 py-3 sm:px-5">
@@ -192,7 +192,7 @@ export function BomImportModal() {
             type="button"
             onClick={() => setBomModalOpen(false)}
             aria-label="Close import modal"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[1px] text-[var(--ink-muted)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] text-[var(--ink-muted)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -209,7 +209,7 @@ export function BomImportModal() {
             aria-selected={bomModalTab === 'bom'}
             data-testid="tab-import-bom"
             onClick={() => openImportModal('bom')}
-            className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[1px] font-mono text-[11px] font-semibold transition-colors ${
+            className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[8px] font-mono text-[11px] font-semibold transition-colors ${
               bomModalTab === 'bom'
                 ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -225,7 +225,7 @@ export function BomImportModal() {
             aria-selected={bomModalTab === 'netbox'}
             data-testid="tab-import-netbox"
             onClick={() => openImportModal('netbox')}
-            className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[1px] font-mono text-[11px] font-semibold transition-colors ${
+            className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[8px] font-mono text-[11px] font-semibold transition-colors ${
               bomModalTab === 'netbox'
                 ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -241,7 +241,7 @@ export function BomImportModal() {
             aria-selected={bomModalTab === 'telemetry'}
             data-testid="tab-import-telemetry"
             onClick={() => openImportModal('telemetry')}
-            className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[1px] font-mono text-[11px] font-semibold transition-colors ${
+            className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[8px] font-mono text-[11px] font-semibold transition-colors ${
               bomModalTab === 'telemetry'
                 ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -265,7 +265,7 @@ export function BomImportModal() {
                     setRawText(SAMPLE_MESSY_BOM);
                     setError(null);
                   }}
-                  className="cursor-pointer whitespace-nowrap rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                  className="cursor-pointer whitespace-nowrap rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
                 >
                   Insert Sample BOM
                 </button>
@@ -277,25 +277,25 @@ export function BomImportModal() {
                 onChange={(e) => setRawText(e.target.value)}
                 rows={6}
                 placeholder="e.g. 1x Dell XE9680 (typical), 2x PowerScale F710, 1 NVIDIA QM9700..."
-                className="w-full rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] p-3 font-mono text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
+                className="w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] p-3 font-mono text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
               />
 
               {error && (
-                <div className="flex items-center gap-2 rounded-[1px] border border-[var(--fault-border)] bg-[var(--fault-surface-bg)] px-3 py-2 font-mono text-xs text-[var(--fault-surface-ink)]">
+                <div className="flex items-center gap-2 rounded-[8px] border border-[var(--fault-border)] bg-[var(--fault-surface-bg)] px-3 py-2 font-mono text-xs text-[var(--fault-surface-ink)]">
                   <span className="font-bold">×</span>
                   <span>{error}</span>
                 </div>
               )}
 
               {notice && (
-                <div className="flex items-center gap-2 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)]">
+                <div className="flex items-center gap-2 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)]">
                   <span className="font-bold">✓</span>
                   <span>{notice}</span>
                 </div>
               )}
 
               {parsedItems && (
-                <div className="rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)]">
+                <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)]">
                   <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-3 py-2 font-mono text-[10.5px] text-[var(--ink-muted)]">
                     <span>
                       Recognized Hardware ({parsedItems.length} line item
@@ -357,7 +357,7 @@ export function BomImportModal() {
               <button
                 type="button"
                 onClick={handleParseBom}
-                className="inline-flex min-h-[38px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)] disabled:opacity-50 sm:flex-none"
+                className="inline-flex min-h-[38px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)] disabled:opacity-50 sm:flex-none"
               >
                 Parse BOM
               </button>
@@ -367,14 +367,14 @@ export function BomImportModal() {
                   <button
                     type="button"
                     onClick={() => importBomItems(parsedItems, false)}
-                    className="min-h-[38px] flex-1 cursor-pointer rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)] sm:flex-none"
+                    className="min-h-[38px] flex-1 cursor-pointer rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)] sm:flex-none"
                   >
                     Append to Rack
                   </button>
                   <button
                     type="button"
                     onClick={() => importBomItems(parsedItems, true)}
-                    className="min-h-[38px] flex-1 cursor-pointer rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3.5 py-1.5 font-mono text-xs font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)] sm:flex-none"
+                    className="min-h-[38px] flex-1 cursor-pointer rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3.5 py-1.5 font-mono text-xs font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)] sm:flex-none"
                   >
                     Replace Rack
                   </button>
@@ -390,7 +390,7 @@ export function BomImportModal() {
                   Import a NetBox DCIM rack YAML/JSON extract with U-positions and custom fields.
                 </span>
                 <div className="flex items-center gap-2">
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]">
                     <Upload className="h-3 w-3" aria-hidden="true" />
                     Upload .yaml
                     <input
@@ -407,7 +407,7 @@ export function BomImportModal() {
                       setNetboxText(SAMPLE_NETBOX_RACK_YAML);
                       handleParseNetbox(SAMPLE_NETBOX_RACK_YAML);
                     }}
-                    className="cursor-pointer whitespace-nowrap rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                    className="cursor-pointer whitespace-nowrap rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
                   >
                     Insert Sample NetBox YAML
                   </button>
@@ -421,11 +421,11 @@ export function BomImportModal() {
                 onChange={(e) => setNetboxText(e.target.value)}
                 rows={8}
                 placeholder="Paste NetBox rack YAML (rack: { name, custom_fields }, devices: [ { name, device_type, position } ])..."
-                className="w-full rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] p-3 font-mono text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
+                className="w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] p-3 font-mono text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
               />
 
               {netboxError && (
-                <div className="flex items-center gap-2 rounded-[1px] border border-[var(--fault-border)] bg-[var(--fault-surface-bg)] px-3 py-2 font-mono text-xs text-[var(--fault-surface-ink)]">
+                <div className="flex items-center gap-2 rounded-[8px] border border-[var(--fault-border)] bg-[var(--fault-surface-bg)] px-3 py-2 font-mono text-xs text-[var(--fault-surface-ink)]">
                   <span className="font-bold">×</span>
                   <span>{netboxError}</span>
                 </div>
@@ -434,7 +434,7 @@ export function BomImportModal() {
               {netboxParsed && netboxParsed.devices.length > 0 && (
                 <div
                   data-testid="netbox-preview"
-                  className="rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)]"
+                  className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-3 py-2 font-mono text-[10.5px]">
                     <span className="font-semibold text-[var(--ink-primary)]">
@@ -491,7 +491,7 @@ export function BomImportModal() {
               <button
                 type="button"
                 onClick={() => handleParseNetbox()}
-                className="min-h-[38px] flex-1 cursor-pointer rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)] sm:flex-none"
+                className="min-h-[38px] flex-1 cursor-pointer rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)] sm:flex-none"
               >
                 Parse NetBox YAML
               </button>
@@ -501,7 +501,7 @@ export function BomImportModal() {
                   type="button"
                   data-testid="btn-apply-netbox"
                   onClick={() => importNetboxRack(netboxParsed, true)}
-                  className="min-h-[38px] flex-1 cursor-pointer rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-4 py-1.5 font-mono text-xs font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)] sm:flex-none"
+                  className="min-h-[38px] flex-1 cursor-pointer rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-4 py-1.5 font-mono text-xs font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)] sm:flex-none"
                 >
                   Apply NetBox Rack
                 </button>
@@ -522,7 +522,7 @@ export function BomImportModal() {
                   {liveStreamStatus !== 'disconnected' && (
                     <span
                       data-testid="ws-stream-status"
-                      className={`inline-flex items-center gap-1.5 rounded-[1px] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                      className={`inline-flex items-center gap-1.5 rounded-[8px] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
                         liveStreamStatus === 'connected'
                           ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                           : liveStreamStatus === 'connecting'
@@ -544,13 +544,13 @@ export function BomImportModal() {
                     value={wsUrlInput}
                     onChange={(e) => setWsUrlInput(e.target.value)}
                     placeholder="wss://dcim.example.com/redfish/v1/stream"
-                    className="min-w-[220px] flex-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 py-1.5 font-mono text-xs text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
+                    className="min-w-[220px] flex-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 py-1.5 font-mono text-xs text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
                   />
                   <button
                     type="button"
                     data-testid="btn-ws-connect"
                     onClick={handleToggleWebSocket}
-                    className={`cursor-pointer whitespace-nowrap rounded-[1px] border px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
+                    className={`cursor-pointer whitespace-nowrap rounded-[8px] border px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                       liveStreamStatus === 'connected' || liveStreamStatus === 'connecting'
                         ? 'border-[var(--fault-border)] bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)]'
                         : 'border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
@@ -573,7 +573,7 @@ export function BomImportModal() {
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
                 <span>Or paste/upload a static telemetry snapshot:</span>
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <label className="inline-flex cursor-pointer items-center gap-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 py-1 font-mono text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]">
+                  <label className="inline-flex cursor-pointer items-center gap-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 py-1 font-mono text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]">
                     <Upload className="h-3 w-3" aria-hidden="true" />
                     File
                     <input
@@ -590,7 +590,7 @@ export function BomImportModal() {
                       setTelemetryText(SAMPLE_RARITAN_TELEMETRY_CSV);
                       handleParseTelemetry(SAMPLE_RARITAN_TELEMETRY_CSV);
                     }}
-                    className="cursor-pointer whitespace-nowrap rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 py-1 font-mono text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                    className="cursor-pointer whitespace-nowrap rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 py-1 font-mono text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
                   >
                     Raritan CSV
                   </button>
@@ -601,7 +601,7 @@ export function BomImportModal() {
                       setTelemetryText(SAMPLE_REDFISH_TELEMETRY_JSON);
                       handleParseTelemetry(SAMPLE_REDFISH_TELEMETRY_JSON);
                     }}
-                    className="cursor-pointer whitespace-nowrap rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 py-1 font-mono text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                    className="cursor-pointer whitespace-nowrap rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 py-1 font-mono text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
                   >
                     Redfish JSON
                   </button>
@@ -612,7 +612,7 @@ export function BomImportModal() {
                       setTelemetryText(SAMPLE_SNMP_WALK_TEXT);
                       handleParseTelemetry(SAMPLE_SNMP_WALK_TEXT);
                     }}
-                    className="cursor-pointer whitespace-nowrap rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 py-1 font-mono text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                    className="cursor-pointer whitespace-nowrap rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 py-1 font-mono text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
                   >
                     SNMP Walk
                   </button>
@@ -625,18 +625,18 @@ export function BomImportModal() {
                 onChange={(e) => setTelemetryText(e.target.value)}
                 rows={7}
                 placeholder="Paste Raritan PX4/APC CSV, DMTF Redfish PowerDistributionMetrics JSON, or PDU2-MIB / PowerNet-MIB SNMP walk..."
-                className="w-full rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] p-3 font-mono text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
+                className="w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] p-3 font-mono text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
               />
 
               {telemetryError && (
-                <div className="flex items-center gap-2 rounded-[1px] border border-[var(--fault-border)] bg-[var(--fault-surface-bg)] px-3 py-2 font-mono text-xs text-[var(--fault-surface-ink)]">
+                <div className="flex items-center gap-2 rounded-[8px] border border-[var(--fault-border)] bg-[var(--fault-surface-bg)] px-3 py-2 font-mono text-xs text-[var(--fault-surface-ink)]">
                   <span className="font-bold">×</span>
                   <span>{telemetryError}</span>
                 </div>
               )}
 
               {snapshot && (
-                <div className="rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)]">
+                <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)]">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-3 py-2 font-mono text-[10.5px]">
                     <span className="font-semibold text-[var(--ink-primary)]">
                       {snapshot.sourceLabel}
@@ -692,7 +692,7 @@ export function BomImportModal() {
               <button
                 type="button"
                 onClick={() => handleParseTelemetry()}
-                className="min-h-[38px] flex-1 cursor-pointer rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)] sm:flex-none"
+                className="min-h-[38px] flex-1 cursor-pointer rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)] sm:flex-none"
               >
                 Parse Snapshot
               </button>
@@ -702,7 +702,7 @@ export function BomImportModal() {
                   type="button"
                   data-testid="btn-apply-telemetry"
                   onClick={() => applyTelemetrySnapshot(snapshot)}
-                  className="min-h-[38px] flex-1 cursor-pointer rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-4 py-1.5 font-mono text-xs font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)] sm:flex-none"
+                  className="min-h-[38px] flex-1 cursor-pointer rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-4 py-1.5 font-mono text-xs font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)] sm:flex-none"
                 >
                   Apply Telemetry Snapshot
                 </button>

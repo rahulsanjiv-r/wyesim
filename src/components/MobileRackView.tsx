@@ -44,7 +44,7 @@ function PduSummaryCard({
     <button
       type="button"
       onClick={onSelect}
-      className={`w-full cursor-pointer rounded-[1px] border p-3.5 text-left transition-colors hover:border-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${borderClass}`}
+      className={`w-full cursor-pointer rounded-[8px] border p-3.5 text-left transition-colors hover:border-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${borderClass}`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
@@ -52,11 +52,11 @@ function PduSummaryCard({
             <span className="font-bold text-[var(--ink-primary)]">PDU {pdu.side}</span>
             <span aria-hidden="true">/</span>
             {isOffline || isTripped ? (
-              <span className="rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--fault-badge-ink)]">
+              <span className="rounded-[6px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--fault-badge-ink)]">
                 {statusText}
               </span>
             ) : pdu.neutralWarning ? (
-              <span className="rounded-[1px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--warn-badge-ink)]">
+              <span className="rounded-[6px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--warn-badge-ink)]">
                 {statusText}
               </span>
             ) : (
@@ -166,7 +166,7 @@ function PduSummaryCard({
             ? 'var(--fault-stroke)'
             : PHASE_VISUAL[br.phase].colorVar;
           return (
-            <div key={br.branchId} className={`rounded-[1px] border px-1 py-1 ${chipColor}`}>
+            <div key={br.branchId} className={`rounded-[8px] border px-1 py-1 ${chipColor}`}>
               <div className="flex items-center justify-between text-[8.5px] opacity-85">
                 <span>{br.branchId}</span>
                 <span>{br.tripped ? '×' : br.phase}</span>
@@ -232,7 +232,7 @@ function DeviceSummaryCard({
     <button
       type="button"
       onClick={onSelect}
-      className={`w-full cursor-pointer rounded-[1px] border p-3.5 text-left transition-colors hover:border-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${borderClass}`}
+      className={`w-full cursor-pointer rounded-[8px] border p-3.5 text-left transition-colors hover:border-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${borderClass}`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
@@ -280,9 +280,9 @@ function DeviceSummaryCard({
         <span
           className={`inline-flex items-center font-mono text-[10px] font-bold ${
             badge.kind === 'fault'
-              ? 'rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[var(--fault-badge-ink)]'
+              ? 'rounded-[8px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[var(--fault-badge-ink)]'
               : badge.kind === 'warn'
-              ? 'rounded-[1px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1.5 py-0.5 text-[var(--warn-badge-ink)]'
+              ? 'rounded-[8px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1.5 py-0.5 text-[var(--warn-badge-ink)]'
               : 'text-[var(--ink-muted)]'
           }`}
         >

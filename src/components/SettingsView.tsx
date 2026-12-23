@@ -127,7 +127,7 @@ export function SettingsView() {
           <button
             type="button"
             onClick={resetSettings}
-            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset Defaults
@@ -136,7 +136,7 @@ export function SettingsView() {
 
         <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
           {/* Column 1: Appearance */}
-          <section className="rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+          <section className="rounded-[12px] surface-panel border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
             <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-4 py-2.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
               Appearance &amp; Schematic Display
             </div>
@@ -147,13 +147,13 @@ export function SettingsView() {
                 <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                   Surface Polarity
                 </div>
-                <div className="mt-2 grid grid-cols-2 gap-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
+                <div className="mt-2 grid grid-cols-2 gap-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
                   <button
                     type="button"
                     data-testid="settings-theme-light"
                     onClick={() => updateSettings({ theme: 'light' })}
                     aria-pressed={settings.theme === 'light'}
-                    className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[1px] font-mono text-[11px] font-semibold transition-colors ${
+                    className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[8px] font-mono text-[11px] font-semibold transition-colors ${
                       settings.theme === 'light'
                         ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                         : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -167,7 +167,7 @@ export function SettingsView() {
                     data-testid="settings-theme-dark"
                     onClick={() => updateSettings({ theme: 'dark' })}
                     aria-pressed={settings.theme === 'dark'}
-                    className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[1px] font-mono text-[11px] font-semibold transition-colors ${
+                    className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-[8px] font-mono text-[11px] font-semibold transition-colors ${
                       settings.theme === 'dark'
                         ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                         : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -197,14 +197,14 @@ export function SettingsView() {
                   onClick={() =>
                     updateSettings({ faultRedAccent: !settings.faultRedAccent })
                   }
-                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-[1px] border transition-colors ${
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-[8px] border transition-colors ${
                     settings.faultRedAccent
                       ? 'border-[var(--fault-border)] bg-[var(--fault-badge-bg)]'
                       : 'border-[var(--border-strong)] bg-[var(--bg-inset)]'
                   }`}
                 >
                   <span
-                    className={`inline-block h-4 w-4 rounded-[1px] transition-transform ${
+                    className={`inline-block h-4 w-4 rounded-[6px] transition-transform ${
                       settings.faultRedAccent
                         ? 'translate-x-5 bg-[var(--fault-badge-ink)]'
                         : 'translate-x-1 bg-[var(--ink-primary)]'
@@ -218,7 +218,7 @@ export function SettingsView() {
                 <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                   Patch Cable Routing Style
                 </div>
-                <div className="mt-2 grid grid-cols-3 gap-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
+                <div className="mt-2 grid grid-cols-3 gap-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
                   {(
                     [
                       { id: 'curved', label: 'Curved' },
@@ -232,7 +232,7 @@ export function SettingsView() {
                       data-testid={`settings-cable-${opt.id}`}
                       onClick={() => updateSettings({ cableStyle: opt.id })}
                       aria-pressed={settings.cableStyle === opt.id}
-                      className={`min-h-[32px] cursor-pointer rounded-[1px] font-mono text-[10.5px] font-semibold transition-colors ${
+                      className={`min-h-[32px] cursor-pointer rounded-[8px] font-mono text-[10.5px] font-semibold transition-colors ${
                         settings.cableStyle === opt.id
                           ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                           : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -250,7 +250,7 @@ export function SettingsView() {
                   <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                     EIA-310 U-Numbering
                   </div>
-                  <div className="mt-2 grid grid-cols-2 gap-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
+                  <div className="mt-2 grid grid-cols-2 gap-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
                     {(
                       [
                         { id: 'bottom-up', label: 'Bottom-Up' },
@@ -263,7 +263,7 @@ export function SettingsView() {
                         data-testid={`settings-u-${opt.id}`}
                         onClick={() => updateSettings({ uNumbering: opt.id })}
                         aria-pressed={settings.uNumbering === opt.id}
-                        className={`min-h-[30px] cursor-pointer rounded-[1px] font-mono text-[10px] font-semibold transition-colors ${
+                        className={`min-h-[30px] cursor-pointer rounded-[8px] font-mono text-[10px] font-semibold transition-colors ${
                           settings.uNumbering === opt.id
                             ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                             : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -279,7 +279,7 @@ export function SettingsView() {
                   <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                     Temperature Units
                   </div>
-                  <div className="mt-2 grid grid-cols-2 gap-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
+                  <div className="mt-2 grid grid-cols-2 gap-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
                     {(
                       [
                         { id: 'C', label: '°C Celsius' },
@@ -292,7 +292,7 @@ export function SettingsView() {
                         data-testid={`settings-temp-${opt.id.toLowerCase()}`}
                         onClick={() => updateSettings({ tempUnit: opt.id })}
                         aria-pressed={settings.tempUnit === opt.id}
-                        className={`min-h-[30px] cursor-pointer rounded-[1px] font-mono text-[10px] font-semibold transition-colors ${
+                        className={`min-h-[30px] cursor-pointer rounded-[8px] font-mono text-[10px] font-semibold transition-colors ${
                           settings.tempUnit === opt.id
                             ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                             : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -309,7 +309,7 @@ export function SettingsView() {
 
           {/* Column 2: Electrical Defaults & Tactile Hotkeys */}
           <div className="space-y-5">
-            <section className="rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+            <section className="rounded-[12px] surface-panel border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
               <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-4 py-2.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                 Facility &amp; Electrical Defaults
               </div>
@@ -320,7 +320,7 @@ export function SettingsView() {
                   <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                     Default Distribution Voltage
                   </div>
-                  <div className="mt-2 grid grid-cols-3 gap-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
+                  <div className="mt-2 grid grid-cols-3 gap-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
                     {(
                       [
                         { id: '415V-NA', label: '415V Wye' },
@@ -335,7 +335,7 @@ export function SettingsView() {
                           updateSettings({ defaultVoltageStandard: opt.id })
                         }
                         aria-pressed={settings.defaultVoltageStandard === opt.id}
-                        className={`min-h-[32px] cursor-pointer rounded-[1px] font-mono text-[10.5px] font-semibold transition-colors ${
+                        className={`min-h-[32px] cursor-pointer rounded-[8px] font-mono text-[10.5px] font-semibold transition-colors ${
                           settings.defaultVoltageStandard === opt.id
                             ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                             : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -352,12 +352,12 @@ export function SettingsView() {
                   <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                     Continuous Load Code Reference
                   </div>
-                  <div className="mt-2 grid grid-cols-2 gap-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
+                  <div className="mt-2 grid grid-cols-2 gap-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
                     <button
                       type="button"
                       onClick={() => updateSettings({ continuousLoadLimitPct: 80 })}
                       aria-pressed={settings.continuousLoadLimitPct === 80}
-                      className={`min-h-[32px] cursor-pointer rounded-[1px] font-mono text-[10.5px] font-semibold ${
+                      className={`min-h-[32px] cursor-pointer rounded-[8px] font-mono text-[10.5px] font-semibold ${
                         settings.continuousLoadLimitPct === 80
                           ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                           : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -369,7 +369,7 @@ export function SettingsView() {
                       type="button"
                       onClick={() => updateSettings({ continuousLoadLimitPct: 100 })}
                       aria-pressed={settings.continuousLoadLimitPct === 100}
-                      className={`min-h-[32px] cursor-pointer rounded-[1px] font-mono text-[10.5px] font-semibold ${
+                      className={`min-h-[32px] cursor-pointer rounded-[8px] font-mono text-[10.5px] font-semibold ${
                         settings.continuousLoadLimitPct === 100
                           ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                           : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -409,7 +409,7 @@ export function SettingsView() {
                     <button
                       type="button"
                       onClick={handleApplyDefaultsToActiveRack}
-                      className="h-7 cursor-pointer rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 font-mono text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                      className="h-7 cursor-pointer rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2.5 font-mono text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
                     >
                       Apply Defaults to Active Rack
                     </button>
@@ -419,32 +419,32 @@ export function SettingsView() {
             </section>
 
             {/* KiCad + Blender Tactile Hotkeys Card */}
-            <section className="rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+            <section className="rounded-[12px] surface-panel border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
               <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-4 py-2 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                 Tactile Rack &amp; Wiring Hotkeys
               </div>
               <dl className="divide-y divide-[var(--border-hairline)] px-4 font-mono text-[11px]">
                 <div className="flex items-center justify-between py-2">
                   <dt className="text-[var(--ink-muted)]">Grab Mode (keep cables attached)</dt>
-                  <dd className="rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-1.5 py-0.5 font-bold">
+                  <dd className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-1.5 py-0.5 font-bold">
                     G
                   </dd>
                 </div>
                 <div className="flex items-center justify-between py-2">
                   <dt className="text-[var(--ink-muted)]">Move Mode (detach cables on move)</dt>
-                  <dd className="rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-1.5 py-0.5 font-bold">
+                  <dd className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-1.5 py-0.5 font-bold">
                     M
                   </dd>
                 </div>
                 <div className="flex items-center justify-between py-2">
                   <dt className="text-[var(--ink-muted)]">One-Key Auto-Patch selected server</dt>
-                  <dd className="rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-1.5 py-0.5 font-bold">
+                  <dd className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-1.5 py-0.5 font-bold">
                     O
                   </dd>
                 </div>
                 <div className="flex items-center justify-between py-2">
                   <dt className="text-[var(--ink-muted)]">Command Palette / Undo</dt>
-                  <dd className="rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-1.5 py-0.5 font-bold">
+                  <dd className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-1.5 py-0.5 font-bold">
                     ⌘K · ⌘Z
                   </dd>
                 </div>
@@ -454,7 +454,7 @@ export function SettingsView() {
         </div>
 
         {/* Full-Width Plaintext wyesim-workspace.json Export / Import */}
-        <section className="mt-5 rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+        <section className="mt-5 rounded-[12px] surface-panel border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-4 py-2.5">
             <div>
               <div className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--ink-primary)]">
@@ -469,7 +469,7 @@ export function SettingsView() {
                 type="button"
                 data-testid="btn-export-workspace-json"
                 onClick={handleDownloadWorkspace}
-                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 font-mono text-[10.5px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)]"
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 font-mono text-[10.5px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)]"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 Export wyesim-workspace.json
@@ -477,7 +477,7 @@ export function SettingsView() {
               <button
                 type="button"
                 onClick={() => void handleCopyWorkspace()}
-                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
               >
                 {copiedJson ? (
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -486,7 +486,7 @@ export function SettingsView() {
                 )}
                 {copiedJson ? 'Copied' : 'Copy JSON'}
               </button>
-              <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]">
+              <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]">
                 <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                 Load .json File
                 <input
@@ -507,7 +507,7 @@ export function SettingsView() {
               onChange={(e) => setJsonInput(e.target.value)}
               rows={6}
               placeholder='Paste plaintext wyesim-workspace.json here (or click "Load .json File" above)...'
-              className="w-full rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] p-3 font-mono text-[11px] text-[var(--ink-primary)] placeholder:text-[var(--ink-subtle)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ink-primary)]"
+              className="w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] p-3 font-mono text-[11px] text-[var(--ink-primary)] placeholder:text-[var(--ink-subtle)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ink-primary)]"
             />
 
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -533,7 +533,7 @@ export function SettingsView() {
                 type="button"
                 data-testid="btn-import-workspace-json"
                 onClick={handleApplyPastedJson}
-                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-3 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-3 font-mono text-[11px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
               >
                 Apply Workspace JSON
               </button>

@@ -179,7 +179,7 @@ export default function App() {
               <span className="flex min-w-0 items-center gap-2 leading-snug text-pretty">
                 <span
                   aria-hidden="true"
-                  className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[1px] font-bold ${
+                  className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[6px] font-bold ${
                     statusBanner.tone === 'error'
                       ? 'bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)]'
                       : statusBanner.tone === 'warning'
@@ -195,7 +195,7 @@ export default function App() {
                 type="button"
                 onClick={clearBanner}
                 aria-label="Dismiss notification"
-                className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[1px] opacity-80 hover:bg-[var(--bg-inset)] hover:opacity-100"
+                className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[8px] opacity-80 hover:bg-[var(--bg-inset)] hover:opacity-100"
               >
                 <X className="h-3.5 w-3.5" />
               </button>

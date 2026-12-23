@@ -90,14 +90,14 @@ export function TopControlBar({
           {/* Mobile-only compact 3-way view switcher (hidden on md+ where Left Activity Rail is active) */}
           <nav
             aria-label="Mobile workspace views"
-            className="inline-flex h-8 shrink-0 items-center rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5 font-mono text-[10px] md:hidden"
+            className="inline-flex h-8 shrink-0 items-center rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5 font-mono text-[10px] md:hidden"
           >
             <button
               type="button"
               data-testid="mobile-nav-view-row"
               onClick={() => handleSwitchView('row')}
               aria-current={workspaceView === 'row' ? 'page' : undefined}
-              className={`h-full cursor-pointer whitespace-nowrap rounded-[1px] px-1.5 font-semibold transition-colors ${
+              className={`h-full cursor-pointer whitespace-nowrap rounded-[8px] px-1.5 font-semibold transition-colors ${
                 workspaceView === 'row'
                   ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                   : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -110,7 +110,7 @@ export function TopControlBar({
               data-testid="mobile-nav-view-rack"
               onClick={() => handleSwitchView('rack')}
               aria-current={workspaceView === 'rack' ? 'page' : undefined}
-              className={`h-full cursor-pointer whitespace-nowrap rounded-[1px] px-1.5 font-semibold transition-colors ${
+              className={`h-full cursor-pointer whitespace-nowrap rounded-[8px] px-1.5 font-semibold transition-colors ${
                 workspaceView === 'rack'
                   ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                   : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -123,7 +123,7 @@ export function TopControlBar({
               data-testid="mobile-nav-view-settings"
               onClick={() => handleSwitchView('settings')}
               aria-current={workspaceView === 'settings' ? 'page' : undefined}
-              className={`h-full cursor-pointer whitespace-nowrap rounded-[1px] px-1.5 font-semibold transition-colors ${
+              className={`h-full cursor-pointer whitespace-nowrap rounded-[8px] px-1.5 font-semibold transition-colors ${
                 workspaceView === 'settings'
                   ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                   : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -152,7 +152,7 @@ export function TopControlBar({
                 data-testid="select-active-rack"
                 value={activeRackId}
                 onChange={(e) => startTransition(() => setActiveRack(e.target.value, false))}
-                className="h-8 max-w-[180px] cursor-pointer truncate rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-2 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                className="h-8 max-w-[180px] cursor-pointer truncate rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-2 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
               >
                 {racks.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -183,7 +183,7 @@ export function TopControlBar({
               <span
                 className={`whitespace-nowrap ${
                   rowEvaluation.totalTrippedBranches > 0 || rowEvaluation.totalHardShutdowns > 0
-                    ? 'rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 font-bold text-[var(--fault-badge-ink)]'
+                    ? 'rounded-[8px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 font-bold text-[var(--fault-badge-ink)]'
                     : 'text-[var(--ink-primary)]'
                 }`}
               >
@@ -206,7 +206,7 @@ export function TopControlBar({
               <span
                 className={`whitespace-nowrap ${
                   maxUnbalance > 20
-                    ? 'rounded-[1px] bg-[var(--btn-solid-bg)] px-1 font-bold text-[var(--btn-solid-ink)]'
+                    ? 'rounded-[8px] bg-[var(--btn-solid-bg)] px-1 font-bold text-[var(--btn-solid-ink)]'
                     : maxUnbalance > 15
                     ? 'font-bold text-[var(--warn-ink)]'
                     : 'text-[var(--ink-primary)]'
@@ -219,9 +219,9 @@ export function TopControlBar({
               <span
                 className={`whitespace-nowrap ${
                   hasFault
-                    ? 'rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 font-bold text-[var(--fault-badge-ink)]'
+                    ? 'rounded-[8px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 font-bold text-[var(--fault-badge-ink)]'
                     : hasThrottle
-                    ? 'rounded-[1px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1 font-bold text-[var(--warn-badge-ink)]'
+                    ? 'rounded-[8px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1 font-bold text-[var(--warn-badge-ink)]'
                     : 'text-[var(--ink-primary)]'
                 }`}
               >
@@ -244,7 +244,7 @@ export function TopControlBar({
               onClick={() => setAddDeviceOpen(true)}
               data-testid="btn-open-hardware"
               title="Mount Verified Catalog or Custom Hardware"
-              className="inline-flex h-8 cursor-pointer items-center gap-1 whitespace-nowrap rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-2.5 text-[11px] font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--ink-primary)]"
+              className="inline-flex h-8 cursor-pointer items-center gap-1 whitespace-nowrap rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-2.5 text-[11px] font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--ink-primary)]"
             >
               <Plus className="h-3 w-3 text-[var(--ink-muted)]" aria-hidden="true" />
               <span>Hardware</span>
@@ -256,7 +256,7 @@ export function TopControlBar({
               data-testid="btn-share-url"
               title="Copy Compressed Shareable URL (?state=z1....)"
               aria-label="Copy Compressed Shareable URL"
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-muted)] transition-colors hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]"
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-muted)] transition-colors hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]"
             >
               <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -265,7 +265,7 @@ export function TopControlBar({
             <div
               role="group"
               aria-label="History undo and redo"
-              className="inline-flex h-8 items-center rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)]"
+              className="inline-flex h-8 items-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)]"
             >
               <button
                 type="button"
@@ -295,12 +295,12 @@ export function TopControlBar({
             <div
               role="group"
               aria-label="Distribution voltage standard"
-              className="inline-flex h-8 items-center rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-0.5"
+              className="inline-flex h-8 items-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-0.5"
             >
               <button
                 type="button"
                 onClick={() => setVoltageStandard('415V-NA')}
-                className={`h-full cursor-pointer whitespace-nowrap rounded-[1px] px-2 font-mono text-[10px] font-semibold transition-colors ${
+                className={`h-full cursor-pointer whitespace-nowrap rounded-[8px] px-2 font-mono text-[10px] font-semibold transition-colors ${
                   config.voltageStandard === '415V-NA'
                     ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -311,7 +311,7 @@ export function TopControlBar({
               <button
                 type="button"
                 onClick={() => setVoltageStandard('400V-IEC')}
-                className={`h-full cursor-pointer whitespace-nowrap rounded-[1px] px-2 font-mono text-[10px] font-semibold transition-colors ${
+                className={`h-full cursor-pointer whitespace-nowrap rounded-[8px] px-2 font-mono text-[10px] font-semibold transition-colors ${
                   config.voltageStandard === '400V-IEC'
                     ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -324,7 +324,7 @@ export function TopControlBar({
                 onClick={() => setVoltageStandard('208V-DELTA')}
                 data-testid="btn-voltage-208"
                 title="208V 3-Phase Delta (208V L-L, No Neutral Conductor)"
-                className={`h-full cursor-pointer whitespace-nowrap rounded-[1px] px-2 font-mono text-[10px] font-semibold transition-colors ${
+                className={`h-full cursor-pointer whitespace-nowrap rounded-[8px] px-2 font-mono text-[10px] font-semibold transition-colors ${
                   config.voltageStandard === '208V-DELTA'
                     ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -342,7 +342,7 @@ export function TopControlBar({
                 )
               }
               data-testid="btn-auto-balance"
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 text-[11px] font-semibold text-[var(--btn-solid-ink)] transition-colors hover:bg-[var(--btn-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--bg-surface)]"
+              className="inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 text-[11px] font-semibold text-[var(--btn-solid-ink)] transition-colors hover:bg-[var(--btn-solid-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--bg-surface)]"
             >
               <PhaseBalanceIcon className="h-3.5 w-3.5" />
               <span>{workspaceView === 'row' ? 'Balance Row' : 'Auto-Balance'}</span>
@@ -358,7 +358,7 @@ export function TopControlBar({
                 ? 'Switch to Monochrome Dark theme'
                 : 'Switch to Monochrome Light theme'
             }
-            className="inline-flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-primary)] md:hidden"
+            className="inline-flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-primary)] md:hidden"
           >
             {theme === 'light' ? (
               <Moon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -370,7 +370,7 @@ export function TopControlBar({
           <button
             type="button"
             onClick={toggleFeedA}
-            className={`inline-flex min-h-[34px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[1px] border px-2.5 py-1 font-mono text-[10.5px] font-semibold transition-colors lg:hidden ${
+            className={`inline-flex min-h-[34px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[8px] border px-2.5 py-1 font-mono text-[10.5px] font-semibold transition-colors lg:hidden ${
               config.feedAOnline
                 ? 'border-[var(--fault-border)] bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)] hover:opacity-90'
                 : 'border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
@@ -419,7 +419,7 @@ export function TopControlBar({
         <span
           className={`whitespace-nowrap ${
             hasFault
-              ? 'rounded-[1px] bg-[var(--fault-badge-bg)] px-1 font-bold text-[var(--fault-badge-ink)]'
+              ? 'rounded-[8px] bg-[var(--fault-badge-bg)] px-1 font-bold text-[var(--fault-badge-ink)]'
               : hasThrottle
               ? 'font-bold text-[var(--warn-ink)]'
               : 'text-[var(--ink-primary)]'
@@ -440,13 +440,13 @@ export function TopControlBar({
             <div
               role="group"
               aria-label="View mode"
-              className="inline-flex rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5"
+              className="inline-flex rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5"
             >
               <button
                 type="button"
                 onClick={() => onChangeViewMode('rack')}
                 aria-pressed={viewMode === 'rack'}
-                className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[1px] px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[8px] px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                   viewMode === 'rack'
                     ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -459,7 +459,7 @@ export function TopControlBar({
                 type="button"
                 onClick={() => onChangeViewMode('map')}
                 aria-pressed={viewMode === 'map'}
-                className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[1px] px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[8px] px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                   viewMode === 'map'
                     ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -473,7 +473,7 @@ export function TopControlBar({
             <button
               type="button"
               onClick={runAutoBalance}
-              className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)]"
+              className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)]"
             >
               <PhaseBalanceIcon className="h-3 w-3" />
               Auto-Balance
@@ -482,7 +482,7 @@ export function TopControlBar({
             <button
               type="button"
               onClick={() => openImportModal('bom')}
-              className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+              className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
             >
               <FileSpreadsheet className="h-3 w-3 text-[var(--ink-muted)]" aria-hidden="true" />
               Import
@@ -491,7 +491,7 @@ export function TopControlBar({
             <button
               type="button"
               onClick={() => setAddDeviceOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+              className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
             >
               <Plus className="h-3 w-3 text-[var(--ink-muted)]" aria-hidden="true" />
               Hardware
@@ -501,7 +501,7 @@ export function TopControlBar({
           <button
             type="button"
             onClick={onOpenTools}
-            className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[1px] border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[8px] border px-2.5 py-1 text-[11px] font-medium transition-colors ${
               hasEnvAlert
                 ? 'border-[var(--warn-border)] bg-[var(--warn-surface-bg)] text-[var(--warn-surface-ink)]'
                 : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--ink-primary)]'

@@ -52,7 +52,7 @@ function RailButton({
       }`}
     >
       <span
-        className={`relative flex h-6 w-6 items-center justify-center rounded-[1px] transition-colors ${
+        className={`relative flex h-6 w-6 items-center justify-center rounded-[8px] transition-colors ${
           active
             ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
             : 'text-current'
@@ -61,7 +61,7 @@ function RailButton({
         {children}
         {badge !== undefined && (
           <span
-            className={`absolute -top-1.5 -right-2 rounded-[1px] border px-1 font-mono text-[8px] font-bold leading-[11px] tabular-nums ${
+            className={`absolute -top-1.5 -right-2 rounded-[6px] border px-1 font-mono text-[8px] font-bold leading-[11px] tabular-nums ${
               active
                 ? 'border-[var(--ink-primary)] bg-[var(--bg-surface)] text-[var(--ink-primary)]'
                 : 'border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--ink-primary)]'

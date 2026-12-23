@@ -81,7 +81,7 @@ const LodRackCard = React.memo(function LodRackCard({
   return (
     <article
       data-testid={`lod-rack-${rack.id}`}
-      className={`group flex flex-col rounded-[1px] border transition-colors ${
+      className={`group flex flex-col rounded-[12px] surface-panel border transition-colors ${
         hasFault
           ? 'border-[var(--fault-border)] bg-[var(--fault-surface-bg)]'
           : isActive
@@ -122,7 +122,7 @@ const LodRackCard = React.memo(function LodRackCard({
             data-testid={`btn-duplicate-${rack.id}`}
             title={`Duplicate ${rack.name}`}
             aria-label={`Duplicate ${rack.name}`}
-            className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-[1px] opacity-70 hover:bg-black/10 hover:opacity-100 dark:hover:bg-white/10"
+            className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-[8px] opacity-70 hover:bg-black/10 hover:opacity-100 dark:hover:bg-white/10"
           >
             <Copy className="h-3 w-3" aria-hidden="true" />
           </button>
@@ -136,7 +136,7 @@ const LodRackCard = React.memo(function LodRackCard({
               data-testid={`btn-delete-${rack.id}`}
               title={`Delete ${rack.name}`}
               aria-label={`Delete ${rack.name}`}
-              className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-[1px] opacity-70 hover:bg-black/10 hover:opacity-100 dark:hover:bg-white/10"
+              className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-[8px] opacity-70 hover:bg-black/10 hover:opacity-100 dark:hover:bg-white/10"
             >
               <Trash2 className="h-3 w-3" aria-hidden="true" />
             </button>
@@ -157,7 +157,7 @@ const LodRackCard = React.memo(function LodRackCard({
         >
           {/* Vertical Busbar A Status Rail */}
           <div
-            className={`w-[3px] rounded-[1px] ${
+            className={`w-[3px] rounded-[8px] ${
               !ev.feedAOnline || ev.pduA.trippedBranches.length > 0
                 ? 'bg-[var(--fault-badge-bg)]'
                 : 'bg-[var(--ink-primary)]'
@@ -165,7 +165,7 @@ const LodRackCard = React.memo(function LodRackCard({
           />
 
           {/* True Vertical 42U Cabinet Frame (~1:2.85 aspect ratio matching 600x2000mm EIA-310) */}
-          <div className="relative h-[168px] w-[58px] overflow-hidden rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)]">
+          <div className="relative h-[168px] w-[58px] overflow-hidden rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)]">
             {/* Subtle U31 / U21 / U11 elevation hairlines */}
             <div className="pointer-events-none absolute inset-x-0 top-1/4 h-px bg-[var(--border-hairline)] opacity-60" />
             <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-[var(--border-hairline)]" />
@@ -204,7 +204,7 @@ const LodRackCard = React.memo(function LodRackCard({
                     top: `${topPct}%`,
                     height: `calc(${heightPct}% - 1px)`,
                   }}
-                  className={`absolute inset-x-[2px] rounded-[1px] ${fillClass}`}
+                  className={`absolute inset-x-[2px] rounded-[8px] ${fillClass}`}
                 />
               );
             })}
@@ -212,7 +212,7 @@ const LodRackCard = React.memo(function LodRackCard({
 
           {/* Vertical Busbar B Status Rail */}
           <div
-            className={`w-[3px] rounded-[1px] ${
+            className={`w-[3px] rounded-[8px] ${
               !ev.feedBOnline || ev.pduB.trippedBranches.length > 0
                 ? 'bg-[var(--fault-badge-bg)]'
                 : 'bg-[var(--ink-secondary)]'
@@ -226,7 +226,7 @@ const LodRackCard = React.memo(function LodRackCard({
           <div className="flex items-center justify-between gap-1 font-mono text-[9.5px] tabular-nums">
             <div className="flex items-center gap-1">
               <span
-                className={`rounded-[1px] border px-1 py-0.5 text-[8.5px] font-bold leading-none ${
+                className={`rounded-[6px] border px-1 py-0.5 text-[8.5px] font-bold leading-none ${
                   ev.feedAOnline
                     ? 'border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-[var(--ink-primary)]'
                     : 'border-[var(--fault-border)] bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)]'
@@ -235,7 +235,7 @@ const LodRackCard = React.memo(function LodRackCard({
                 A{ev.feedAOnline ? '' : '×'}
               </span>
               <span
-                className={`rounded-[1px] border px-1 py-0.5 text-[8.5px] font-bold leading-none ${
+                className={`rounded-[6px] border px-1 py-0.5 text-[8.5px] font-bold leading-none ${
                   ev.feedBOnline
                     ? 'border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-[var(--ink-primary)]'
                     : 'border-[var(--fault-border)] bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)]'
@@ -246,14 +246,14 @@ const LodRackCard = React.memo(function LodRackCard({
             </div>
 
             {hasFault ? (
-              <span className="truncate rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[8.5px] font-bold text-[var(--fault-badge-ink)]">
+              <span className="truncate rounded-[6px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[8.5px] font-bold text-[var(--fault-badge-ink)]">
                 × {ev.trippedBranchCount > 0 ? `${ev.trippedBranchCount} TRIP` : ''}
                 {ev.trippedBranchCount > 0 && ev.hardShutdownCount > 0 ? ' · ' : ''}
                 {ev.hardShutdownCount > 0 ? `${ev.hardShutdownCount} OFF` : ''}
                 {ev.trippedBranchCount === 0 && ev.hardShutdownCount === 0 ? 'FAULT' : ''}
               </span>
             ) : hasWarn ? (
-              <span className="rounded-[1px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1.5 py-0.5 text-[8.5px] font-bold text-[var(--warn-badge-ink)]">
+              <span className="rounded-[6px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1.5 py-0.5 text-[8.5px] font-bold text-[var(--warn-badge-ink)]">
                 ! {ev.throttledCount > 0 ? `${ev.throttledCount} CAP` : 'WARN'}
               </span>
             ) : (
@@ -274,7 +274,7 @@ const LodRackCard = React.memo(function LodRackCard({
                     <span className="inline-flex items-center gap-1.5 text-[var(--ink-muted)]">
                       <span
                         aria-hidden="true"
-                        className="inline-block h-1.5 w-1.5 rounded-[1px]"
+                        className="inline-block h-1.5 w-1.5 rounded-[8px]"
                         style={{ backgroundColor: PHASE_VISUAL[ph].colorVar }}
                       />
                       <span className="font-semibold">{ph}</span>
@@ -429,7 +429,7 @@ export function RowOverview() {
                   data-testid="row-unbalance-readout"
                   className={
                     rowEvaluation.rowUnbalancePct > 20
-                      ? 'rounded-[1px] bg-[var(--btn-solid-bg)] px-1.5 py-0.5 font-bold text-[var(--btn-solid-ink)]'
+                      ? 'rounded-[8px] bg-[var(--btn-solid-bg)] px-1.5 py-0.5 font-bold text-[var(--btn-solid-ink)]'
                       : rowEvaluation.rowUnbalancePct > 15
                       ? 'font-bold text-[var(--warn-ink)]'
                       : 'text-[var(--ink-primary)]'
@@ -454,7 +454,7 @@ export function RowOverview() {
                     <span className="text-[var(--border-strong)]">/</span>
                     <span
                       data-testid="row-fault-badge"
-                      className="rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 font-bold text-[var(--fault-badge-ink)]"
+                      className="rounded-[8px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 font-bold text-[var(--fault-badge-ink)]"
                     >
                       × {rowEvaluation.totalTrippedBranches} tripped ·{' '}
                       {rowEvaluation.totalHardShutdowns} offline ({rowEvaluation.affectedRackCount}{' '}
@@ -472,7 +472,7 @@ export function RowOverview() {
                 data-testid="btn-busway-a-toggle"
                 onClick={() => startTransition(() => toggleBuswayA())}
                 aria-pressed={!buswayAOnline}
-                className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[1px] border px-2.5 font-mono text-[10.5px] font-semibold transition-colors ${
+                className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border px-2.5 font-mono text-[10.5px] font-semibold transition-colors ${
                   !buswayAOnline
                     ? 'border-[var(--fault-border)] bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)]'
                     : 'border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-[var(--ink-primary)] hover:border-[var(--ink-primary)]'
@@ -491,7 +491,7 @@ export function RowOverview() {
                 data-testid="btn-busway-b-toggle"
                 onClick={() => startTransition(() => toggleBuswayB())}
                 aria-pressed={!buswayBOnline}
-                className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[1px] border px-2.5 font-mono text-[10.5px] font-semibold transition-colors ${
+                className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border px-2.5 font-mono text-[10.5px] font-semibold transition-colors ${
                   !buswayBOnline
                     ? 'border-[var(--fault-border)] bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)]'
                     : 'border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-[var(--ink-primary)] hover:border-[var(--ink-primary)]'
@@ -510,7 +510,7 @@ export function RowOverview() {
                 data-testid="btn-row-auto-balance"
                 disabled={isPending}
                 onClick={() => startTransition(() => runRowAutoBalance())}
-                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 font-mono text-[10.5px] font-semibold text-[var(--btn-solid-ink)] transition-colors hover:bg-[var(--btn-solid-hover)] disabled:opacity-60"
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 font-mono text-[10.5px] font-semibold text-[var(--btn-solid-ink)] transition-colors hover:bg-[var(--btn-solid-hover)] disabled:opacity-60"
               >
                 <PhaseBalanceIcon className="h-3.5 w-3.5" />
                 {isPending ? 'Balancing Row…' : 'Row Auto-Balance'}
@@ -524,7 +524,7 @@ export function RowOverview() {
               <div
                 key={bw.side}
                 data-testid={`busway-rail-${bw.side}`}
-                className={`rounded-[1px] border px-3 py-2 font-mono text-[10.5px] tabular-nums ${
+                className={`rounded-[8px] border px-3 py-2 font-mono text-[10.5px] tabular-nums ${
                   !bw.online || bw.overloaded
                     ? 'border-[var(--fault-border)] bg-[var(--fault-surface-bg)] text-[var(--fault-surface-ink)]'
                     : 'border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-primary)]'
@@ -536,11 +536,11 @@ export function RowOverview() {
                       BUSWAY {bw.side} ({bw.ratedAmps}A RPP)
                     </span>
                     {!bw.online ? (
-                      <span className="rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9px] font-bold text-[var(--fault-badge-ink)]">
+                      <span className="rounded-[6px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9px] font-bold text-[var(--fault-badge-ink)]">
                         × DE-ENERGIZED
                       </span>
                     ) : bw.overloaded ? (
-                      <span className="rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9px] font-bold text-[var(--fault-badge-ink)]">
+                      <span className="rounded-[6px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9px] font-bold text-[var(--fault-badge-ink)]">
                         × OVER 80%
                       </span>
                     ) : (
@@ -611,7 +611,7 @@ export function RowOverview() {
             <div
               role="group"
               aria-label="Group racks by"
-              className="inline-flex rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5 font-mono text-[10px]"
+              className="inline-flex rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5 font-mono text-[10px]"
             >
               {(
                 [
@@ -625,7 +625,7 @@ export function RowOverview() {
                   type="button"
                   data-testid={`group-by-${g.id}`}
                   onClick={() => setGroupBy(g.id)}
-                  className={`cursor-pointer rounded-[1px] px-2 py-1 font-semibold transition-colors ${
+                  className={`cursor-pointer rounded-[8px] px-2 py-1 font-semibold transition-colors ${
                     groupBy === g.id
                       ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -641,7 +641,7 @@ export function RowOverview() {
               aria-label="Filter racks by role"
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value as RackRole | 'All')}
-              className="h-7 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 font-mono text-[10.5px] text-[var(--ink-primary)]"
+              className="h-7 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 font-mono text-[10.5px] text-[var(--ink-primary)]"
             >
               <option value="All">All Roles</option>
               {RACK_ROLES.map((r) => (
@@ -663,7 +663,7 @@ export function RowOverview() {
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filter racks…"
                 aria-label="Filter racks by name, role, or location"
-                className="h-7 w-40 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] pl-6 pr-2 font-mono text-[10.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-subtle)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ink-primary)]"
+                className="h-7 w-40 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] pl-6 pr-2 font-mono text-[10.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-subtle)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ink-primary)]"
               />
             </div>
           </div>
@@ -678,7 +678,7 @@ export function RowOverview() {
               data-testid="btn-add-bulk-racks"
               onClick={() => startTransition(() => addBulkRacks(10))}
               title="Add 10 template racks to test multi-rack LOD performance"
-              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 font-mono text-[10.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
             >
               +10 Racks
             </button>
@@ -687,7 +687,7 @@ export function RowOverview() {
               type="button"
               data-testid="btn-open-add-rack"
               onClick={() => setNewRackOpen((v) => !v)}
-              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-2.5 font-mono text-[10.5px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)]"
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-2.5 font-mono text-[10.5px] font-semibold text-[var(--btn-solid-ink)] hover:bg-[var(--btn-solid-hover)]"
             >
               <Plus className="h-3 w-3" aria-hidden="true" />
               Add Rack
@@ -714,7 +714,7 @@ export function RowOverview() {
                 value={newRackName}
                 onChange={(e) => setNewRackName(e.target.value)}
                 placeholder={`R${String(racks.length + 1).padStart(2, '0')} · ${newRackRole}`}
-                className="mt-0.5 h-7 w-44 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 text-[var(--ink-primary)]"
+                className="mt-0.5 h-7 w-44 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 text-[var(--ink-primary)]"
               />
             </div>
 
@@ -729,7 +729,7 @@ export function RowOverview() {
                 id="new-rack-role"
                 value={newRackRole}
                 onChange={(e) => setNewRackRole(e.target.value as RackRole)}
-                className="mt-0.5 h-7 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 text-[var(--ink-primary)]"
+                className="mt-0.5 h-7 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 text-[var(--ink-primary)]"
               >
                 {RACK_ROLES.map((r) => (
                   <option key={r} value={r}>
@@ -751,21 +751,21 @@ export function RowOverview() {
                 type="text"
                 value={newRackLocation}
                 onChange={(e) => setNewRackLocation(e.target.value)}
-                className="mt-0.5 h-7 w-40 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 text-[var(--ink-primary)]"
+                className="mt-0.5 h-7 w-40 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 text-[var(--ink-primary)]"
               />
             </div>
 
             <button
               type="submit"
               data-testid="btn-confirm-add-rack"
-              className="h-7 cursor-pointer rounded-[1px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 font-semibold text-[var(--btn-solid-ink)]"
+              className="h-7 cursor-pointer rounded-[8px] border border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] px-3 font-semibold text-[var(--btn-solid-ink)]"
             >
               Create Rack
             </button>
             <button
               type="button"
               onClick={() => setNewRackOpen(false)}
-              className="h-7 cursor-pointer rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+              className="h-7 cursor-pointer rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
             >
               Cancel
             </button>
@@ -776,7 +776,7 @@ export function RowOverview() {
       {/* Grouped LOD Row Elevation Grid */}
       <div className="mx-auto w-full max-w-[1440px] flex-1 space-y-5 px-4 py-4 lg:px-6">
         {groupedRacks.length === 0 ? (
-          <div className="rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center font-mono text-xs text-[var(--ink-muted)]">
+          <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center font-mono text-xs text-[var(--ink-muted)]">
             No racks match the current filter.
           </div>
         ) : (
@@ -805,7 +805,7 @@ export function RowOverview() {
                       {(groupWatts / 1000).toFixed(1)} kW
                     </span>
                     {groupTrips > 0 && (
-                      <span className="rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--fault-badge-ink)]">
+                      <span className="rounded-[6px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--fault-badge-ink)]">
                         × {groupTrips} trip{groupTrips === 1 ? '' : 's'}
                       </span>
                     )}

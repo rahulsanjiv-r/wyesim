@@ -444,7 +444,7 @@ export function CommandPalette() {
       onClick={() => setOpen(false)}
     >
       <div
-        className="flex max-h-[70vh] w-full max-w-xl flex-col rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)]"
+        className="flex max-h-[70vh] w-full max-w-xl flex-col rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] overflow-hidden surface-panel"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-3.5 py-2.5">
@@ -461,7 +461,7 @@ export function CommandPalette() {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close command palette"
-            className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-[1px] text-[var(--ink-muted)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
+            className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-[8px] text-[var(--ink-muted)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -481,7 +481,7 @@ export function CommandPalette() {
                 className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[var(--bg-surface-alt)]"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
                     {item.icon}
                   </span>
                   <div className="min-w-0">

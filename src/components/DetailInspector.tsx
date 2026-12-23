@@ -55,11 +55,11 @@ export function DetailInspector() {
       <aside
         aria-label="Detail inspector"
         data-testid="detail-inspector"
-        className="fixed inset-x-0 bottom-0 z-40 flex max-h-[86dvh] w-full shrink-0 flex-col rounded-t-[2px] border-t border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] sm:inset-y-0 sm:left-auto sm:right-0 sm:h-full sm:max-h-none sm:w-[380px] sm:max-w-[92vw] sm:rounded-none sm:border-l sm:border-t-0 xl:static xl:z-auto xl:w-[368px] xl:border-[var(--border-hairline)]"
+        className="fixed inset-x-0 bottom-0 z-40 flex max-h-[86dvh] w-full shrink-0 flex-col rounded-t-[12px] border-t border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] surface-panel sm:inset-y-0 sm:left-auto sm:right-0 sm:h-full sm:max-h-none sm:w-[380px] sm:max-w-[92vw] sm:rounded-none sm:border-l sm:border-t-0 xl:static xl:z-auto xl:w-[368px] xl:border-[var(--border-hairline)]"
       >
         <div
           aria-hidden="true"
-          className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-[1px] bg-[var(--border-strong)] sm:hidden"
+          className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-[6px] bg-[var(--border-strong)] sm:hidden"
         />
         {selected.kind === 'pdu'
           ? (() => {
@@ -89,7 +89,7 @@ export function DetailInspector() {
                       type="button"
                       onClick={closeInspector}
                       aria-label="Close inspector"
-                      className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[1px] border border-transparent text-[var(--ink-muted)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
+                      className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-transparent text-[var(--ink-muted)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -163,7 +163,7 @@ export function DetailInspector() {
                           <dd
                             className={`font-mono font-semibold tabular-nums ${
                               pdu.unbalanceSeverity === 'critical'
-                                ? 'rounded-[1px] bg-[var(--fault-badge-bg)] px-1 font-bold text-[var(--fault-badge-ink)]'
+                                ? 'rounded-[8px] bg-[var(--fault-badge-bg)] px-1 font-bold text-[var(--fault-badge-ink)]'
                                 : pdu.unbalanceSeverity === 'warning'
                                 ? 'font-bold text-[var(--warn-ink)]'
                                 : 'text-[var(--ink-primary)]'
@@ -213,7 +213,7 @@ export function DetailInspector() {
                           <span
                             className={`font-mono text-sm font-bold tabular-nums ${
                               pdu.neutralWarning
-                                ? 'rounded-[1px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1.5 py-0.5 text-[var(--warn-badge-ink)]'
+                                ? 'rounded-[8px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1.5 py-0.5 text-[var(--warn-badge-ink)]'
                                 : 'text-[var(--ink-primary)]'
                             }`}
                           >
@@ -238,7 +238,7 @@ export function DetailInspector() {
                         <>
                           <svg
                             viewBox="0 0 300 14"
-                            className="mt-2 h-3.5 w-full overflow-hidden rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-inset)]"
+                            className="mt-2 h-3.5 w-full overflow-hidden rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-inset)]"
                             role="img"
                             aria-label="Wye neutral current composition"
                           >
@@ -335,7 +335,7 @@ export function DetailInspector() {
                               <span
                                 className={
                                   br.tripped
-                                    ? 'rounded-[1px] bg-[var(--fault-badge-bg)] px-1 font-bold text-[var(--fault-badge-ink)]'
+                                    ? 'rounded-[8px] bg-[var(--fault-badge-bg)] px-1 font-bold text-[var(--fault-badge-ink)]'
                                     : br.severity === 'warning'
                                     ? 'font-bold text-[var(--warn-ink)]'
                                     : 'font-semibold'
@@ -404,7 +404,7 @@ export function DetailInspector() {
                       type="button"
                       onClick={closeInspector}
                       aria-label="Close inspector"
-                      className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[1px] border border-transparent text-[var(--ink-muted)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
+                      className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-transparent text-[var(--ink-muted)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -423,12 +423,12 @@ export function DetailInspector() {
                     >
                       <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wide">
                         {devEval.status === 'HARD_SHUTDOWN' && (
-                          <span className="rounded-[1px] bg-[var(--fault-badge-bg)] px-1 text-[10px] text-[var(--fault-badge-ink)]">
+                          <span className="rounded-[8px] bg-[var(--fault-badge-bg)] px-1 text-[10px] text-[var(--fault-badge-ink)]">
                             ×
                           </span>
                         )}
                         {devEval.status === 'THROTTLED' && (
-                          <span className="rounded-[1px] border border-[var(--warn-border)] px-1 text-[10px]">
+                          <span className="rounded-[8px] border border-[var(--warn-border)] px-1 text-[10px]">
                             !
                           </span>
                         )}
@@ -471,11 +471,11 @@ export function DetailInspector() {
                         <div className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                           Power Draw Profile
                         </div>
-                        <div className="grid grid-cols-2 gap-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
+                        <div className="grid grid-cols-2 gap-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-0.5">
                           <button
                             type="button"
                             onClick={() => setDeviceLoadMode(devInst.instanceId, 'typical')}
-                            className={`min-h-[34px] cursor-pointer rounded-[1px] py-1.5 font-mono text-[11px] font-semibold tabular-nums ${
+                            className={`min-h-[34px] cursor-pointer rounded-[8px] py-1.5 font-mono text-[11px] font-semibold tabular-nums ${
                               devInst.loadMode === 'typical'
                                 ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -486,7 +486,7 @@ export function DetailInspector() {
                           <button
                             type="button"
                             onClick={() => setDeviceLoadMode(devInst.instanceId, 'max')}
-                            className={`min-h-[34px] cursor-pointer rounded-[1px] py-1.5 font-mono text-[11px] font-semibold tabular-nums ${
+                            className={`min-h-[34px] cursor-pointer rounded-[8px] py-1.5 font-mono text-[11px] font-semibold tabular-nums ${
                               devInst.loadMode === 'max'
                                 ? 'bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                                 : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -544,7 +544,7 @@ export function DetailInspector() {
                             type="button"
                             data-testid="btn-toggle-move-rack"
                             onClick={() => setShowMoveMenu((v) => !v)}
-                            className="inline-flex h-6 cursor-pointer items-center gap-1 rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 font-mono text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                            className="inline-flex h-6 cursor-pointer items-center gap-1 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 font-mono text-[10px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
                           >
                             <ArrowRightLeft className="h-3 w-3" aria-hidden="true" />
                             {showMoveMenu ? 'Hide Racks' : `Select Rack (${otherRacks.length})`}
@@ -583,14 +583,14 @@ export function DetailInspector() {
                         <button
                           type="button"
                           onClick={() => autoPatchSelectedDevice(devInst.instanceId)}
-                          className="cursor-pointer rounded-[1px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                          className="cursor-pointer rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
                         >
                           Auto-Patch (O)
                         </button>
                       </div>
 
                       {devInst.feedA.length === 0 && devInst.feedB.length === 0 && (
-                        <div className="mb-3 rounded-[1px] border border-[var(--fault-border)] bg-[var(--fault-surface-bg)] px-3 py-2 font-mono text-[10.5px] text-[var(--fault-surface-ink)]">
+                        <div className="mb-3 rounded-[8px] border border-[var(--fault-border)] bg-[var(--fault-surface-bg)] px-3 py-2 font-mono text-[10.5px] text-[var(--fault-surface-ink)]">
                           × Power cords detached (Move mode). Press <strong>O</strong> or click{' '}
                           <strong>Auto-Patch (O)</strong> above to re-route PSUs.
                         </div>
@@ -679,7 +679,7 @@ export function DetailInspector() {
                                                 outletIndex: nextOutlet,
                                               });
                                             }}
-                                            className={`flex cursor-pointer flex-col items-center rounded-[1px] border py-1 font-mono text-[9px] leading-tight transition-colors ${
+                                            className={`flex cursor-pointer flex-col items-center rounded-[8px] border py-1 font-mono text-[9px] leading-tight transition-colors ${
                                               isCurBr
                                                 ? 'border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] font-bold text-[var(--btn-solid-ink)]'
                                                 : brEval?.tripped
@@ -731,7 +731,7 @@ export function DetailInspector() {
                                                 ? `#${oi + 1} ${ot} currently occupied (clicking flags collision)`
                                                 : `Patch to #${oi + 1} ${ot}`
                                             }
-                                            className={`flex flex-col items-center justify-center rounded-[1px] border py-1 font-mono text-[7.5px] leading-none transition-colors ${
+                                            className={`flex flex-col items-center justify-center rounded-[6px] border py-1 font-mono text-[7.5px] leading-none transition-colors ${
                                               isCurrent
                                                 ? compat && !collision
                                                   ? 'cursor-pointer border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] font-bold text-[var(--btn-solid-ink)]'
@@ -793,7 +793,7 @@ export function DetailInspector() {
                       <button
                         type="button"
                         onClick={() => removeDevice(devInst.instanceId)}
-                        className="inline-flex min-h-[36px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-[1px] border border-[var(--fault-border)] bg-[var(--fault-surface-bg)] py-2 font-mono text-[11px] font-semibold text-[var(--fault-surface-ink)] transition-colors hover:bg-[var(--fault-badge-bg)] hover:text-[var(--fault-badge-ink)]"
+                        className="inline-flex min-h-[36px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-[8px] border border-[var(--fault-border)] bg-[var(--fault-surface-bg)] py-2 font-mono text-[11px] font-semibold text-[var(--fault-surface-ink)] transition-colors hover:bg-[var(--fault-badge-bg)] hover:text-[var(--fault-badge-ink)]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         Remove Chassis from Rack

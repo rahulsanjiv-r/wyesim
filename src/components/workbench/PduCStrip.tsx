@@ -23,7 +23,7 @@ export function PduCStrip({ pduC, isSelected, onSelect }: PduCStripProps) {
       onClick={onSelect}
       data-testid="pdu-c-strip"
       aria-label="Inspect PDU C (3-Feed N+1)"
-      className={`flex w-full cursor-pointer flex-wrap items-center justify-between gap-2 rounded-[1px] border px-3 py-1.5 text-left font-mono text-[10.5px] tabular-nums transition-colors ${
+      className={`flex w-full cursor-pointer flex-wrap items-center justify-between gap-2 rounded-[12px] border px-3 py-1.5 surface-panel text-left font-mono text-[10.5px] tabular-nums transition-colors ${
         isOffline || hasTrips
           ? 'border-[var(--fault-border)] bg-[var(--fault-surface-bg)] text-[var(--fault-surface-ink)]'
           : isSelected
@@ -40,7 +40,7 @@ export function PduCStrip({ pduC, isSelected, onSelect }: PduCStripProps) {
         <span className="font-bold">PDU C (3-FEED N+1 · 2+2+2)</span>
         <span className="opacity-70">{pduC.spec.model}</span>
         {isOffline || hasTrips ? (
-          <span className="rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--fault-badge-ink)]">
+          <span className="rounded-[6px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 text-[9.5px] font-bold text-[var(--fault-badge-ink)]">
             × {isOffline ? 'FEED C LOST' : `${pduC.trippedBranches.length} TRIPPED`}
           </span>
         ) : (

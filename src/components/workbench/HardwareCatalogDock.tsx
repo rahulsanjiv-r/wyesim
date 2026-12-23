@@ -69,7 +69,7 @@ export function HardwareCatalogDock({
                   {spec.model.replace('PowerEdge ', '').replace('NVIDIA ', '')}
                 </span>
                 {spec.isCustom && (
-                  <span className="shrink-0 rounded-[1px] border border-[var(--border-strong)] px-1 font-mono text-[8px] font-bold text-[var(--ink-primary)]">
+                  <span className="shrink-0 rounded-[6px] border border-[var(--border-strong)] px-1 font-mono text-[8px] font-bold text-[var(--ink-primary)]">
                     CUSTOM
                   </span>
                 )}
@@ -82,7 +82,7 @@ export function HardwareCatalogDock({
               type="button"
               onClick={() => onQuickAdd(spec.id, 'typical')}
               aria-label={`Mount ${spec.model}`}
-              className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[1px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--ink-primary)] hover:bg-[var(--btn-solid-bg)] hover:text-[var(--btn-solid-ink)]"
+              className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--ink-primary)] hover:bg-[var(--btn-solid-bg)] hover:text-[var(--btn-solid-ink)]"
             >
               <Plus className="h-3 w-3" />
             </button>

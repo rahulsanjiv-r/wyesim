@@ -213,7 +213,7 @@ function BreakerRockerSwitch({
       aria-label={label}
       aria-pressed={tripped}
       title={title}
-      className={`group relative flex h-[18px] w-[34px] shrink-0 cursor-pointer items-center rounded-[1px] border p-[1.5px] font-mono text-[7px] font-bold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${
+      className={`group relative flex h-[18px] w-[34px] shrink-0 cursor-pointer items-center rounded-[8px] border p-[1.5px] font-mono text-[7px] font-bold tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${
         tripped
           ? 'border-[var(--fault-border)] bg-[var(--fault-surface-bg)]'
           : 'border-[var(--border-strong)] bg-[var(--bg-inset)] hover:border-[var(--ink-primary)]'
@@ -236,7 +236,7 @@ function BreakerRockerSwitch({
 
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute top-[1.5px] bottom-[1.5px] flex w-[15px] items-center justify-center rounded-[1px] border transition-transform duration-150 ${
+        className={`pointer-events-none absolute top-[1.5px] bottom-[1.5px] flex w-[15px] items-center justify-center rounded-[8px] border transition-transform duration-150 ${
           tripped
             ? 'translate-x-0 border-[var(--fault-border)] bg-[var(--fault-badge-bg)] text-[var(--fault-badge-ink)]'
             : 'translate-x-[14px] border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
@@ -296,7 +296,7 @@ export function PduColumn({
       ref={colRef}
       aria-label={`PDU ${pdu.side} Vertical Busbar`}
       data-testid={`pdu-column-${pdu.side}`}
-      className={`flex h-full min-h-0 flex-col rounded-[1px] border transition-colors ${borderClass}`}
+      className={`flex h-full min-h-0 flex-col overflow-hidden rounded-[12px] border surface-panel transition-colors ${borderClass}`}
     >
       {/* Top PDU Header (Click to Inspect PDU) */}
       <button
@@ -324,12 +324,12 @@ export function PduColumn({
             </span>
           </div>
           {isOffline || hasTrips ? (
-            <span className="inline-flex items-center gap-1 rounded-[1px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 font-mono text-[9.5px] font-bold tracking-tight text-[var(--fault-badge-ink)]">
+            <span className="inline-flex items-center gap-1 rounded-[6px] bg-[var(--fault-badge-bg)] px-1.5 py-0.5 font-mono text-[9.5px] font-bold tracking-tight text-[var(--fault-badge-ink)]">
               {isOffline && <BreakerOpenIcon className="h-2.5 w-2.5" />}
               {statusText}
             </span>
           ) : pdu.neutralWarning ? (
-            <span className="inline-flex items-center gap-1 rounded-[1px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1.5 py-0.5 font-mono text-[9.5px] font-bold tracking-tight text-[var(--warn-badge-ink)]">
+            <span className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--warn-border)] bg-[var(--warn-badge-bg)] px-1.5 py-0.5 font-mono text-[9.5px] font-bold tracking-tight text-[var(--warn-badge-ink)]">
               {statusText}
             </span>
           ) : (
@@ -405,7 +405,7 @@ export function PduColumn({
           <span
             className={
               pdu.unbalanceSeverity === 'critical'
-                ? 'rounded-[1px] bg-[var(--btn-solid-bg)] px-1 font-bold text-[var(--btn-solid-ink)]'
+                ? 'rounded-[8px] bg-[var(--btn-solid-bg)] px-1 font-bold text-[var(--btn-solid-ink)]'
                 : pdu.unbalanceSeverity === 'warning'
                 ? 'font-bold text-[var(--warn-ink)]'
                 : 'text-[var(--ink-muted)]'
@@ -428,7 +428,7 @@ export function PduColumn({
             <span
               className={`inline-flex items-center gap-1 ${
                 pdu.neutralWarning
-                  ? 'rounded-[1px] border border-[var(--warn-border)] px-1 font-bold text-[var(--warn-ink)]'
+                  ? 'rounded-[8px] border border-[var(--warn-border)] px-1 font-bold text-[var(--warn-ink)]'
                   : 'text-[var(--ink-muted)]'
               }`}
               title={`Fundamental I_F ${pdu.fundamentalNeutralAmps.toFixed(1)}A + 3rd Harmonic I_3N ${pdu.triplenHarmonicNeutralAmps.toFixed(1)}A`}
@@ -490,7 +490,7 @@ export function PduColumn({
                     {br.phase}
                   </span>
                   {br.tripped && (
-                    <span className="rounded-[1px] bg-[var(--fault-badge-bg)] px-1 text-[8px] font-bold text-[var(--fault-badge-ink)]">
+                    <span className="rounded-[6px] bg-[var(--fault-badge-bg)] px-1 text-[8px] font-bold text-[var(--fault-badge-ink)]">
                       ×
                     </span>
                   )}
@@ -710,7 +710,7 @@ export function PduColumn({
                           ? `#${oi + 1} ${socketType} — ${occupant.deviceLabel} (${occupant.plug}, ${occupant.amps.toFixed(1)}A). Drag or press Enter to re-patch.`
                           : `#${oi + 1} ${socketType} — Free keyed receptacle`
                       }
-                      className={`relative flex h-[24px] select-none flex-col items-center justify-center rounded-[1px] border px-0.5 font-mono text-[7px] font-semibold leading-none transition-transform focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${
+                      className={`relative flex h-[24px] select-none flex-col items-center justify-center rounded-[6px] border px-0.5 font-mono text-[7px] font-semibold leading-none transition-transform focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${
                         keyboardPatch
                           ? 'cursor-pointer'
                           : occupant

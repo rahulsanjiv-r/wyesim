@@ -64,7 +64,7 @@ export function FtueScenarioRail() {
             <button
               type="button"
               onClick={step.onClick}
-              className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[1px] border px-2 py-0.5 transition-colors ${
+              className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[8px] border px-2 py-0.5 transition-colors ${
                 step.active
                   ? 'border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
                   : step.done
@@ -91,7 +91,7 @@ export function FtueScenarioRail() {
         ))}
 
         {isCleanlyVerified && (
-          <span className="ml-2 whitespace-nowrap rounded-[1px] border border-[var(--ink-primary)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--ink-primary)]">
+          <span className="ml-2 whitespace-nowrap rounded-[8px] border border-[var(--ink-primary)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--ink-primary)]">
             ✓ N-1 Verified · 0 Trips
           </span>
         )}
@@ -101,7 +101,7 @@ export function FtueScenarioRail() {
         type="button"
         onClick={dismissFtue}
         aria-label="Dismiss workflow guide"
-        className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[1px] text-[var(--ink-muted)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
+        className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[8px] text-[var(--ink-muted)] hover:bg-[var(--bg-inset)] hover:text-[var(--ink-primary)]"
       >
         <X className="h-3.5 w-3.5" />
       </button>
