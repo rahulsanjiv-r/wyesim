@@ -39,6 +39,8 @@ Planning a high-density AI rack and not sure it survives losing a feed? `wyesim`
 
 ### Run the Interactive 42U Workbench
 ```bash
+git clone https://github.com/rahulsanjiv-r/wyesim.git
+cd wyesim
 npm install
 npm run dev
 ```
@@ -52,7 +54,7 @@ npm run wyesim:check
 npm run wyesim:check -- --balance --3-feed
 
 # Audit a custom exported rack JSON snapshot
-npx wyesim check ./wyesim-rack-config.json
+npm run wyesim:check -- ./wyesim-rack-config.json
 ```
 
 ### Run Deterministic Physics & Catalog Tests
