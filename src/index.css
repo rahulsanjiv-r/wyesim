@@ -9,38 +9,38 @@
 :root {
   color-scheme: light;
 
-  /* Clean understated neutral light-grey / off-white palette */
-  --bg-canvas: #f3f4f6;
-  --bg-surface: #fbfbfc;
-  --bg-surface-alt: #f4f5f7;
-  --bg-inset: #eaedf1;
-  --border-hairline: #dce0e7;
-  --border-strong: #c2c8d3;
-  --ink-primary: #14171c;
-  --ink-secondary: #323741;
-  --ink-muted: #5c6470;
-  --ink-subtle: #78808d;
+  /* Strict 0%-saturation monochrome light palette (black / white / neutral greyscale only) */
+  --bg-canvas: #f4f4f4;
+  --bg-surface: #fafafa;
+  --bg-surface-alt: #f0f0f0;
+  --bg-inset: #e6e6e6;
+  --border-hairline: #d6d6d6;
+  --border-strong: #b8b8b8;
+  --ink-primary: #141414;
+  --ink-secondary: #333333;
+  --ink-muted: #595959;
+  --ink-subtle: #737373;
 
-  /* Refined graphite active states & primary controls */
-  --btn-solid-bg: #1c1f26;
-  --btn-solid-hover: #272b34;
+  /* Graphite / black active states & primary controls */
+  --btn-solid-bg: #1a1a1a;
+  --btn-solid-hover: #2c2c2c;
   --btn-solid-ink: #ffffff;
 
-  /* Restrained 1px specular top-rim highlight + soft translucent sheen + subtle shadow */
+  /* Restrained 1px specular top-rim highlight + soft translucent sheen + neutral shadow */
   --shadow-panel:
     inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 2px 6px rgba(15, 23, 42, 0.03);
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 2px 6px rgba(0, 0, 0, 0.03);
   --shadow-nested:
     inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    0 1px 2px rgba(15, 23, 42, 0.03);
+    0 1px 2px rgba(0, 0, 0, 0.03);
   --shadow-gloss-active:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 1px 2px rgba(15, 23, 42, 0.18),
-    0 3px 8px rgba(15, 23, 42, 0.1);
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 3px 8px rgba(0, 0, 0, 0.12);
   --shadow-gloss-fault:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 1px 2px rgba(185, 28, 28, 0.22);
+    0 1px 2px rgba(0, 0, 0, 0.22);
   --sheen-gloss-active: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.12) 0%,
@@ -48,30 +48,30 @@
   );
 
   /* 3-Phase Monochrome Shade Ladder (Paired with Solid / Dashed / Dotted Patterns) */
-  --phase-l1: #181a1f;
-  --phase-l2: #4b525e;
-  --phase-l3: #7b8494;
+  --phase-l1: #141414;
+  --phase-l2: #525252;
+  --phase-l3: #7a7a7a;
 
-  /* Pure Monochrome Semantic States (when Fault Accent is toggled off) */
-  --fault-badge-bg: #1c1f26;
+  /* Strict Monochrome Semantic States (red enabled ONLY for --fault-* under .fault-accent) */
+  --fault-badge-bg: #1a1a1a;
   --fault-badge-ink: #ffffff;
-  --fault-surface-bg: #eceef2;
-  --fault-surface-ink: #14171c;
-  --fault-border: #1c1f26;
-  --fault-ink: #14171c;
-  --fault-stroke: #1c1f26;
+  --fault-surface-bg: #ececec;
+  --fault-surface-ink: #141414;
+  --fault-border: #1a1a1a;
+  --fault-ink: #141414;
+  --fault-stroke: #1a1a1a;
 
   --warn-badge-bg: #ffffff;
-  --warn-badge-ink: #14171c;
-  --warn-surface-bg: #f4f5f7;
-  --warn-surface-ink: #14171c;
-  --warn-border: #5c6470;
-  --warn-ink: #323741;
+  --warn-badge-ink: #141414;
+  --warn-surface-bg: #f0f0f0;
+  --warn-surface-ink: #141414;
+  --warn-border: #595959;
+  --warn-ink: #333333;
 
-  --ok-surface-bg: #f3f4f6;
-  --ok-surface-ink: #14171c;
-  --ok-border: #1c1f26;
-  --ok-ink: #14171c;
+  --ok-surface-bg: #f4f4f4;
+  --ok-surface-ink: #141414;
+  --ok-border: #1a1a1a;
+  --ok-ink: #141414;
 
   /* Proportional 42U row height (all 42U fit cleanly above the fold on 1440×900) */
   --u-row-h: 12px;
@@ -80,22 +80,22 @@
 .dark {
   color-scheme: dark;
 
-  /* Lifted dark-grey / onyx surfaces */
-  --bg-canvas: #0f1115;
-  --bg-surface: #16181d;
-  --bg-surface-alt: #1c1f26;
-  --bg-inset: #12141a;
-  --border-hairline: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.17);
-  --ink-primary: #f1f3f5;
-  --ink-secondary: #cfd5df;
-  --ink-muted: #98a0ad;
-  --ink-subtle: #767e8c;
+  /* Strict 0%-saturation monochrome dark surfaces */
+  --bg-canvas: #0d0d0d;
+  --bg-surface: #151515;
+  --bg-surface-alt: #1c1c1c;
+  --bg-inset: #111111;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --ink-primary: #f2f2f2;
+  --ink-secondary: #d0d0d0;
+  --ink-muted: #999999;
+  --ink-subtle: #757575;
 
-  /* Lifted onyx-graphite active states & primary controls */
-  --btn-solid-bg: #2d323c;
-  --btn-solid-hover: #363c48;
-  --btn-solid-ink: #f8fafc;
+  /* Lifted neutral dark-grey active states & primary controls */
+  --btn-solid-bg: #2a2a2a;
+  --btn-solid-hover: #363636;
+  --btn-solid-ink: #ffffff;
 
   --shadow-panel:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
@@ -110,7 +110,7 @@
     0 4px 12px rgba(0, 0, 0, 0.3);
   --shadow-gloss-fault:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 1px 3px rgba(239, 68, 68, 0.28);
+    0 1px 3px rgba(0, 0, 0, 0.36);
   --sheen-gloss-active: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.12) 0%,
@@ -118,33 +118,33 @@
   );
 
   /* 3-Phase Monochrome Shade Ladder (Paired with Solid / Dashed / Dotted Patterns) */
-  --phase-l1: #f1f5f9;
-  --phase-l2: #b4bcc8;
-  --phase-l3: #7c8594;
+  --phase-l1: #f2f2f2;
+  --phase-l2: #a8a8a8;
+  --phase-l3: #767676;
 
-  /* Pure Monochrome Semantic States (when Fault Accent is toggled off) */
-  --fault-badge-bg: #2d323c;
-  --fault-badge-ink: #f8fafc;
-  --fault-surface-bg: #1c1f26;
-  --fault-surface-ink: #f1f3f5;
+  /* Strict Monochrome Semantic States (red enabled ONLY for --fault-* under .dark.fault-accent) */
+  --fault-badge-bg: #2a2a2a;
+  --fault-badge-ink: #ffffff;
+  --fault-surface-bg: #1c1c1c;
+  --fault-surface-ink: #f2f2f2;
   --fault-border: rgba(255, 255, 255, 0.4);
-  --fault-ink: #f1f3f5;
-  --fault-stroke: #f1f3f5;
+  --fault-ink: #f2f2f2;
+  --fault-stroke: #f2f2f2;
 
-  --warn-badge-bg: #16181d;
-  --warn-badge-ink: #f1f3f5;
-  --warn-surface-bg: #1a1d24;
-  --warn-surface-ink: #f1f3f5;
-  --warn-border: #98a0ad;
-  --warn-ink: #cfd5df;
+  --warn-badge-bg: #151515;
+  --warn-badge-ink: #f2f2f2;
+  --warn-surface-bg: #212121;
+  --warn-surface-ink: #f2f2f2;
+  --warn-border: #999999;
+  --warn-ink: #d0d0d0;
 
-  --ok-surface-bg: #181b21;
-  --ok-surface-ink: #f1f3f5;
-  --ok-border: #cfd5df;
-  --ok-ink: #f1f3f5;
+  --ok-surface-bg: #181818;
+  --ok-surface-ink: #f2f2f2;
+  --ok-border: #d0d0d0;
+  --ok-ink: #f2f2f2;
 }
 
-/* Sharp, high-contrast Red / Amber / Green overload & failover states (Default On) */
+/* Red strictly for error / fault states only — warnings and OK stay monochrome black/white/grey */
 .fault-accent {
   --fault-badge-bg: #dc2626;
   --fault-badge-ink: #ffffff;
@@ -153,36 +153,27 @@
   --fault-border: #dc2626;
   --fault-ink: #b91c1c;
   --fault-stroke: #dc2626;
-
-  --warn-border: #d97706;
-  --warn-surface-bg: #fffbeb;
-  --warn-surface-ink: #78350f;
-  --warn-ink: #b45309;
-
-  --ok-border: #16a34a;
-  --ok-surface-bg: #eefbf3;
-  --ok-surface-ink: #14532d;
-  --ok-ink: #15803d;
+  --shadow-gloss-fault:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(185, 28, 28, 0.22);
 }
 
 .dark.fault-accent {
   --fault-badge-bg: #dc2626;
   --fault-badge-ink: #ffffff;
-  --fault-surface-bg: #2a0f12;
+  --fault-surface-bg: #260e0e;
   --fault-surface-ink: #fca5a5;
   --fault-border: #ef4444;
   --fault-ink: #f87171;
   --fault-stroke: #ef4444;
+  --shadow-gloss-fault:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 1px 3px rgba(239, 68, 68, 0.28);
+}
 
-  --warn-border: #f59e0b;
-  --warn-surface-bg: #261a08;
-  --warn-surface-ink: #fde68a;
-  --warn-ink: #fbbf24;
-
-  --ok-border: #22c55e;
-  --ok-surface-bg: #0b2216;
-  --ok-surface-ink: #86efac;
-  --ok-ink: #4ade80;
+input,
+select {
+  accent-color: var(--ink-primary);
 }
 
 /* Molded surfaces & restrained specular top-rim highlight for active/selected controls */
