@@ -33,7 +33,7 @@
     "build:netbox": "vite build --config packages/netbox-ui/vite.config.ts",
     "start": "vite preview",
     "preview": "vite preview",
-    "test": "tsx --test src/engine/powerEngine.test.ts src/engine/interop.test.ts src/engine/rowEngine.test.ts packages/core/src/__tests__/pbt.test.ts packages/core/src/__tests__/goldenVectors.test.ts packages/core/src/__tests__/intermediateEngine.test.ts packages/core/src/__tests__/pdfReport.test.ts packages/core/src/__tests__/cli.test.ts",
+    "test": "tsx --test src/engine/powerEngine.test.ts src/engine/interop.test.ts src/engine/rowEngine.test.ts packages/core/src/__tests__/pbt.test.ts packages/core/src/__tests__/goldenVectors.test.ts packages/core/src/__tests__/intermediateEngine.test.ts packages/core/src/__tests__/pdfReport.test.ts packages/core/src/__tests__/cli.test.ts packages/core/src/__tests__/phase3.test.ts",
     "catalog:validate": "tsx scripts/validate-catalog.ts",
     "catalog:schema": "tsx scripts/validate-catalog.ts --emit-schema",
     "profiles:export": "tsx scripts/export-pdu-profiles.ts",

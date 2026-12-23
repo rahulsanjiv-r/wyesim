@@ -3,15 +3,24 @@ import fs from 'fs';
 import path from 'path';
 import YAML from 'yaml';
 import {
+  auditTurboBulkStream,
   autoBalanceIntermediateTopology,
   buildChangeTicketPdfBytes,
   buildJsonAuditLog,
   buildRollupSummary,
   buildTechnicianCsvDiffPlan,
   ComplianceProfile,
+  evaluateCoolingCdus,
+  evaluateOrv3Busbars,
   evaluatePreChangeValidation,
+  evaluateTelemetryDrift,
+  INFRAHUB_RACK_GRAPHQL_QUERY,
+  infrahubGraphqlToIntermediate,
   IntermediateTopology,
   IntermediateTopologySchema,
+  NAUTOBOT_RACK_GRAPHQL_QUERY,
+  nautobotGraphqlToIntermediate,
+  parseDiodeTelemetryPayload,
   PatchMove,
 } from '../packages/core/src/index';
 import { evaluateRack } from '../src/engine/powerEngine';
@@ -43,25 +52,26 @@ function getFlagValue(args: string[], name: string): string | undefined {
 }
 
 function printHelp() {
-  console.log(`wyesim v1.0 — 3-Phase PDU Failover, Roll-Up & GitOps Audit CLI
+  console.log(`wyesim v2.0 — 3-Phase PDU Failover, Telemetry Drift, Bulk & Cross-Platform CLI
 
 Usage:
   wyesim check [file.json|file.yaml|-] [options]
   wyesim check --netbox-url <url> (--rack-id <id> | --power-panel-id <id> | --site-id <id>) [options]
-
-Inputs:
-  • Intermediate Schema v1.0 JSON (file or '-' for stdin)
-  • Native wyesim JSON/YAML snapshot ({ config, devices })
-  • NetBox DCIM rack YAML extract ({ rack, devices })
-  • Live netbox-wyesim API (--netbox-url + --token + optional --branch)
+  wyesim check --platform=nautobot --nautobot-url <url> --rack-id <id> [--branch <dolt_branch>]
+  wyesim check --platform=infrahub --infrahub-url <url> --rack-id <rack_name> [--branch <branch>]
+  wyesim audit-bulk <file.jsonl|-> [options]
 
 Options:
+  --platform=<name>        netbox | nautobot | infrahub (default: netbox)
   --netbox-url <url>       Base URL of NetBox (env: NETBOX_URL)
-  --rack-id <id>           Rack ID to audit via /api/plugins/wyesim/racks/<id>/topology/
+  --nautobot-url <url>     Base URL of Nautobot GraphQL API
+  --infrahub-url <url>     Base URL of Infrahub GraphQL API
+  --rack-id <id>           Rack ID / name to audit
   --power-panel-id <id>    PowerPanel roll-up audit
   --site-id <id>           Site roll-up audit
-  --token <token>          NetBox API token (env: NETBOX_TOKEN; supports v2 nbt_ Bearer & v1 Token)
-  --branch <schema_id>     NetBox Branching schema header X-NetBox-Branch (env: NETBOX_BRANCH)
+  --token <token>          API token (env: NETBOX_TOKEN; supports v2 nbt_ Bearer & v1 Token)
+  --branch <name>          Branch header/query (X-NetBox-Branch / Dolt / Infrahub branch)
+  --telemetry <file.json>  Optional Diode/Assurance telemetry JSON for ghost/stranded/leg drift gate
   --include-planned=bool   Include planned devices/cables (default: true)
   --compliance=<profile>   NEC_80 | IEC_100 | BS7671 | IS732
   --ambient=<C>            Override ambient temperature (°C)
@@ -155,11 +165,63 @@ async function fetchFromNetbox(args: string[]): Promise<IntermediateTopology | R
   return (await res.json()) as IntermediateTopology | RollupPayload;
 }
 
+async function fetchFromNautobot(args: string[]): Promise<IntermediateTopology> {
+  const baseUrl = (getFlagValue(args, '--nautobot-url') ?? '').replace(/\/+$/, '');
+  const rackId = getFlagValue(args, '--rack-id');
+  if (!baseUrl || !rackId) {
+    throw new Error('Specify --nautobot-url and --rack-id for --platform=nautobot.');
+  }
+  const token = getFlagValue(args, '--token') ?? process.env.NETBOX_TOKEN;
+  const branch = getFlagValue(args, '--branch');
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', Accept: 'application/json' };
+  if (token) headers.Authorization = `Token ${token}`;
+  const res = await fetch(`${baseUrl}/api/graphql/`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ query: NAUTOBOT_RACK_GRAPHQL_QUERY, variables: { rackId } }),
+  });
+  if (!res.ok) throw new Error(`Nautobot GraphQL returned HTTP ${res.status} ${res.statusText}`);
+  const payload = await res.json();
+  return nautobotGraphqlToIntermediate(payload, {
+    branch,
+    complianceProfile: parseCompliance(getFlagValue(args, '--compliance')),
+    includePlanned: parseBool(getFlagValue(args, '--include-planned'), true),
+  });
+}
+
+async function fetchFromInfrahub(args: string[]): Promise<IntermediateTopology> {
+  const baseUrl = (getFlagValue(args, '--infrahub-url') ?? '').replace(/\/+$/, '');
+  const rackName = getFlagValue(args, '--rack-id');
+  if (!baseUrl || !rackName) {
+    throw new Error('Specify --infrahub-url and --rack-id for --platform=infrahub.');
+  }
+  const token = getFlagValue(args, '--token') ?? process.env.NETBOX_TOKEN;
+  const branch = getFlagValue(args, '--branch') ?? 'main';
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', Accept: 'application/json' };
+  if (token) headers['X-INFRAHUB-KEY'] = token;
+  const res = await fetch(`${baseUrl}/graphql/${encodeURIComponent(branch)}`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ query: INFRAHUB_RACK_GRAPHQL_QUERY, variables: { rackName } }),
+  });
+  if (!res.ok) throw new Error(`Infrahub GraphQL returned HTTP ${res.status} ${res.statusText}`);
+  const payload = await res.json();
+  return infrahubGraphqlToIntermediate(payload, {
+    branch,
+    complianceProfile: parseCompliance(getFlagValue(args, '--compliance')),
+    includePlanned: parseBool(getFlagValue(args, '--include-planned'), true),
+  });
+}
+
 function handleIntermediateTopology(
   rawTopo: IntermediateTopology,
   args: string[]
 ): number {
   const topology = IntermediateTopologySchema.parse(rawTopo);
+  const telemetryArg = getFlagValue(args, '--telemetry');
+  const externalTelemetry = telemetryArg
+    ? parseDiodeTelemetryPayload(JSON.parse(fs.readFileSync(path.resolve(process.cwd(), telemetryArg), 'utf8')))
+    : undefined;
   const complianceOverride = parseCompliance(getFlagValue(args, '--compliance'));
   const ambientArg = getFlagValue(args, '--ambient');
   const thdArg = getFlagValue(args, '--thd');
@@ -192,6 +254,18 @@ function handleIntermediateTopology(
 
   const auditLog = buildJsonAuditLog(topology, validation, moves);
   const csvPlan = buildTechnicianCsvDiffPlan(moves);
+  const driftSummary =
+    (externalTelemetry && externalTelemetry.length > 0) || topology.telemetry.length > 0
+      ? evaluateTelemetryDrift(topology, validation.steadyState, {}, externalTelemetry)
+      : null;
+  const orv3Summary =
+    topology.orv3_busbars.length > 0
+      ? evaluateOrv3Busbars(targetTopology, new Set(), validation.steadyState.complianceProfile)
+      : [];
+  const cduSummary =
+    topology.cooling_cdus.length > 0
+      ? evaluateCoolingCdus(targetTopology, validation.steadyState.totalActiveKw, new Set())
+      : [];
 
   if (csvOut) {
     fs.writeFileSync(path.resolve(process.cwd(), csvOut), `${csvPlan}\n`, 'utf8');
@@ -235,6 +309,18 @@ function handleIntermediateTopology(
           activeKw: Number(validation.steadyState.totalActiveKw.toFixed(2)),
           apparentKva: Number(validation.steadyState.totalApparentKva.toFixed(2)),
           moves: moves.length,
+          ...(driftSummary
+            ? {
+                telemetryDrift: {
+                  ghostLoads: driftSummary.ghostLoadCount,
+                  criticalHeadroomBreaches: driftSummary.criticalHeadroomBreachCount,
+                  strandedPowerKw: Number(driftSummary.totalStrandedRecoverableKw.toFixed(2)),
+                  phaseLegDrifts: driftSummary.phaseLegDriftCount,
+                },
+              }
+            : {}),
+          ...(orv3Summary.length > 0 ? { orv3Busbars: orv3Summary.length } : {}),
+          ...(cduSummary.length > 0 ? { coolingCdus: cduSummary.length } : {}),
           input_topology_sha256: auditLog.input_topology_sha256,
         },
         null,
@@ -244,7 +330,9 @@ function handleIntermediateTopology(
   }
 
   if (validation.overallVerdict === 'FAIL') return 1;
+  if (driftSummary && driftSummary.criticalHeadroomBreachCount > 0) return 1;
   if (strict && validation.overallVerdict === 'WARNING') return 1;
+  if (strict && driftSummary && (driftSummary.ghostLoadCount > 0 || driftSummary.phaseLegDriftCount > 0)) return 1;
   return 0;
 }
 
@@ -374,7 +462,34 @@ async function main() {
     process.exit(0);
   }
 
+  if (rawArgs[0] === 'audit-bulk') {
+    const bulkArgs = rawArgs.slice(1);
+    const bulkFile = bulkArgs.find((a) => a === '-' || !a.startsWith('-'));
+    if (!bulkFile) {
+      throw new Error('Usage: wyesim audit-bulk <file.jsonl|-> [--compliance=...] [--include-planned=bool] [--strict]');
+    }
+    const rawJsonl = bulkFile === '-' ? readStdin() : fs.readFileSync(path.resolve(process.cwd(), bulkFile), 'utf8');
+    const complianceOverride = parseCompliance(getFlagValue(bulkArgs, '--compliance'));
+    const includePlannedArg = getFlagValue(bulkArgs, '--include-planned');
+    const strict = bulkArgs.includes('--strict');
+    const res = auditTurboBulkStream(rawJsonl, {
+      ...(complianceOverride ? { complianceProfile: complianceOverride } : {}),
+      ...(includePlannedArg !== undefined ? { includePlanned: parseBool(includePlannedArg, true) } : {}),
+    });
+    console.log(JSON.stringify({ tool: 'wyesim', mode: 'audit-bulk', ...res }, null, 2));
+    if (res.overallVerdict === 'FAIL') process.exit(1);
+    if (strict && res.overallVerdict === 'WARNING') process.exit(1);
+    process.exit(0);
+  }
+
   const args = rawArgs[0] === 'check' ? rawArgs.slice(1) : rawArgs;
+  const platform = (getFlagValue(args, '--platform') ?? 'netbox').toLowerCase();
+  if (platform === 'nautobot' && getFlagValue(args, '--nautobot-url')) {
+    process.exit(handleIntermediateTopology(await fetchFromNautobot(args), args));
+  }
+  if (platform === 'infrahub' && getFlagValue(args, '--infrahub-url')) {
+    process.exit(handleIntermediateTopology(await fetchFromInfrahub(args), args));
+  }
   const useNetbox = Boolean(getFlagValue(args, '--netbox-url') || process.env.NETBOX_URL);
 
   if (useNetbox) {
@@ -387,12 +502,16 @@ async function main() {
 
   // Find positional file argument (skipping flag values)
   const flagsWithValues = new Set([
+    '--platform',
     '--netbox-url',
+    '--nautobot-url',
+    '--infrahub-url',
     '--rack-id',
     '--power-panel-id',
     '--site-id',
     '--token',
     '--branch',
+    '--telemetry',
     '--export-pdf',
     '--export-csv',
     '--export-audit',

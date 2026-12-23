@@ -22,6 +22,7 @@ import {
   PE_ENGINEERING_DISCLAIMER,
 } from './compliance';
 import { canonicalizeJson, nowMs, sha256Hex } from '../utils/hash';
+import { evaluateCoolingCdus, evaluateOrv3Busbars } from './orv3AndCooling';
 
 const MAX_CASCADE_WAVES = 12;
 const DEFAULT_MAX_PDU_DEPTH = 8;
@@ -888,6 +889,35 @@ export function evaluateIntermediateTopology(
     reasons.push(`${outletCollisionCount} double-plugged outlet collision(s).`);
   }
 
+  const orv3Results = evaluateOrv3Busbars(topology, failedFeedGroups, complianceProfile);
+  const orv3LoadKw = orv3Results.reduce((sum, b) => sum + b.totalItLoadKw, 0);
+  const cduResults = evaluateCoolingCdus(
+    topology,
+    totalActiveWatts / 1000 + orv3LoadKw,
+    failedFeedGroups
+  );
+  for (const bar of orv3Results) {
+    for (const n of bar.notices) {
+      if (n.severity === 'error') warnings.push(n);
+      else advisories.push(n);
+    }
+  }
+  for (const cdu of cduResults) {
+    for (const n of cdu.notices) {
+      if (n.severity === 'error') warnings.push(n);
+      else advisories.push(n);
+    }
+  }
+  const orv3Failed = orv3Results.some((b) => b.overloaded || b.shelfOverloaded);
+  const cduFailed = cduResults.some((c) => c.capacityExceeded);
+  const cduWarn = cduResults.some((c) => c.rideThroughRisk);
+  const orv3Warn = orv3Results.some(
+    (b) => b.redundancyStatus === 'DEGRADED' || (b.bbuCapacityKw > 0 && !b.bbuCoversLoad)
+  );
+
+  if (orv3Failed) reasons.push('OCP ORv3 48V DC busbar or power shelf capacity exceeded.');
+  if (cduFailed) reasons.push('Liquid-cooling CDU rated cooling capacity exceeded.');
+
   let verdict: ValidationVerdict = 'PASS';
   if (
     trippedBreakerCount > 0 ||
@@ -895,19 +925,25 @@ export function evaluateIntermediateTopology(
     hardShutdownCount > 0 ||
     plugMismatchCount > 0 ||
     outletCollisionCount > 0 ||
-    pduEvals.some((p) => p.mainOverloaded)
+    pduEvals.some((p) => p.mainOverloaded) ||
+    orv3Failed ||
+    cduFailed
   ) {
     verdict = 'FAIL';
   } else if (
     throttledCount > 0 ||
     spofDevices.length > 0 ||
-    pduEvals.some((p) => p.neutralWarning || p.unbalancePct > 15)
+    pduEvals.some((p) => p.neutralWarning || p.unbalancePct > 15) ||
+    orv3Warn ||
+    cduWarn
   ) {
     verdict = 'WARNING';
     if (throttledCount > 0) reasons.push(`${throttledCount} device(s) throttled via GPU Power Brake.`);
     if (spofDevices.length > 0) reasons.push(`${spofDevices.length} single-point-of-failure device(s) detected.`);
     if (pduEvals.some((p) => p.neutralWarning)) reasons.push('Neutral conductor thermal warning.');
     if (pduEvals.some((p) => p.unbalancePct > 15)) reasons.push('Phase unbalance exceeds 15%.');
+    if (orv3Warn) reasons.push('OCP ORv3 redundancy degraded or BBU reserve undersized.');
+    if (cduWarn) reasons.push('Liquid-cooling CDU thermal ride-through risk on feed loss.');
   }
 
   return {

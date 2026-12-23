@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "pdu",
+  "id": "ocp-orv3-33kw-shelf",
+  "model": "OCP ORv3 33kW 48V DC Power Shelf (6x 5.5kW Rectifier Input)",
+  "vendor": "OCP ORv3",
+  "capacityKva": 34.4,
+  "ratedAmps": 60,
+  "neutralRatedAmps": 60,
+  "phaseLayout": "alternating",
+  "breakerTech": "hydraulic-magnetic",
+  "inputPlug": "2x Dual-Feed 3-Phase 400/415V Wye (5+1 Redundant 48V DC Output Busbar)",
+  "outletSummary": "6x 5.5kW hot-swap rectifier module bays feeding 48V/50V DC vertical busbar (600A-1400A rack envelope)",
+  "datasheet_url": "https://www.opencompute.org/projects/rack-and-power",
+  "branches": [
+    { "id": "B1", "label": "Rectifier Bay 1 (L1-L2)", "phase": "L1", "ratedAmps": 20, "outletCount": 1, "outletTypes": ["C19/C21"] },
+    { "id": "B2", "label": "Rectifier Bay 2 (L2-L3)", "phase": "L2", "ratedAmps": 20, "outletCount": 1, "outletTypes": ["C19/C21"] },
+    { "id": "B3", "label": "Rectifier Bay 3 (L3-L1)", "phase": "L3", "ratedAmps": 20, "outletCount": 1, "outletTypes": ["C19/C21"] },
+    { "id": "B4", "label": "Rectifier Bay 4 (L1-L2)", "phase": "L1", "ratedAmps": 20, "outletCount": 1, "outletTypes": ["C19/C21"] },
+    { "id": "B5", "label": "Rectifier Bay 5 (L2-L3)", "phase": "L2", "ratedAmps": 20, "outletCount": 1, "outletTypes": ["C19/C21"] },
+    { "id": "B6", "label": "Rectifier Bay 6 (L3-L1)", "phase": "L3", "ratedAmps": 20, "outletCount": 1, "outletTypes": ["C19/C21"] }
+  ]
+}

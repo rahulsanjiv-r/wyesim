@@ -114,6 +114,66 @@ export const IntermediateNoticeSchema = z.object({
   node_id: z.string().optional(),
 });
 
+export const IntermediatePduTelemetrySchema = z.object({
+  pdu_id: z.string().min(1),
+  source: z.enum(['diode', 'assurance', 'snmp', 'redfish', 'prometheus', 'manual']).default('diode'),
+  captured_at: z.string().min(1),
+  phase_amps: z
+    .object({
+      L1: z.number().finite().nonnegative().optional(),
+      L2: z.number().finite().nonnegative().optional(),
+      L3: z.number().finite().nonnegative().optional(),
+      neutral: z.number().finite().nonnegative().optional(),
+      DC: z.number().finite().nonnegative().optional(),
+    })
+    .default({}),
+  total_active_w: z.number().finite().nonnegative().optional(),
+  outlet_watts: z.record(z.string(), z.number().finite().nonnegative()).optional(),
+});
+
+export const IntermediateOrv3PowerShelfSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  feed_group: z.string().min(1).default('A'),
+  rated_kw: z.number().finite().positive(),
+  efficiency: z.number().finite().min(0.5).max(1.0).default(0.96),
+  redundancy: z.enum(['N+1', 'N+N']).default('N+1'),
+  bbu_shelf_kw: z.number().finite().nonnegative().optional(),
+  bbu_runtime_sec: z.number().finite().nonnegative().optional(),
+  status: ObjectStatusSchema.default('active'),
+});
+
+export const IntermediateOrv3BusbarSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  nominal_voltage_v: z.number().finite().positive().default(50),
+  rated_amps: z.number().finite().min(600).max(1400),
+  busbar_zones: z.number().int().min(1).default(1),
+  power_shelves: z.array(IntermediateOrv3PowerShelfSchema).default([]),
+  it_gear_loads: z
+    .array(
+      z.object({
+        device_id: z.string().min(1),
+        name: z.string().min(1),
+        draw_w: z.number().finite().nonnegative(),
+        busbar_zone: z.number().int().min(1).optional(),
+      })
+    )
+    .default([]),
+});
+
+export const IntermediateCoolingCduSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  rated_cooling_kw: z.number().finite().positive(),
+  pump_power_w: z.number().finite().nonnegative().default(0),
+  dual_fed: z.boolean().default(false),
+  feed_groups: z.array(z.string().min(1)).default([]),
+  thermal_ride_through_sec: z.number().finite().nonnegative().default(30),
+  ups_backed: z.boolean().default(false),
+  served_rack_ids: z.array(z.string().min(1)).default([]),
+});
+
 export const IntermediateTopologySchema = z.object({
   schema_version: z.literal('1.0'),
   source: IntermediateSourceMetaSchema,
@@ -126,6 +186,9 @@ export const IntermediateTopologySchema = z.object({
   unmodeled_nodes: z.array(IntermediateUnmodeledNodeSchema).default([]),
   warnings: z.array(IntermediateNoticeSchema).default([]),
   advisories: z.array(IntermediateNoticeSchema).default([]),
+  telemetry: z.array(IntermediatePduTelemetrySchema).default([]),
+  orv3_busbars: z.array(IntermediateOrv3BusbarSchema).default([]),
+  cooling_cdus: z.array(IntermediateCoolingCduSchema).default([]),
 });
 
 export type IntermediateTopology = z.infer<typeof IntermediateTopologySchema>;
@@ -136,6 +199,10 @@ export type IntermediatePsu = z.infer<typeof IntermediatePsuSchema>;
 export type IntermediateLeg = z.infer<typeof IntermediateLegSchema>;
 export type IntermediateNotice = z.infer<typeof IntermediateNoticeSchema>;
 export type IntermediateUnmodeledNode = z.infer<typeof IntermediateUnmodeledNodeSchema>;
+export type IntermediatePduTelemetry = z.infer<typeof IntermediatePduTelemetrySchema>;
+export type IntermediateOrv3PowerShelf = z.infer<typeof IntermediateOrv3PowerShelfSchema>;
+export type IntermediateOrv3Busbar = z.infer<typeof IntermediateOrv3BusbarSchema>;
+export type IntermediateCoolingCdu = z.infer<typeof IntermediateCoolingCduSchema>;
 
 export function parseIntermediateTopology(raw: unknown): IntermediateTopology {
   return IntermediateTopologySchema.parse(raw);

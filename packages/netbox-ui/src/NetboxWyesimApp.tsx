@@ -6,8 +6,11 @@ import {
   buildRollupSummary,
   buildTechnicianCsvDiffPlan,
   ComplianceProfile,
+  evaluateCoolingCdus,
   evaluateIntermediateTopology,
+  evaluateOrv3Busbars,
   evaluatePreChangeValidation,
+  evaluateTelemetryDrift,
   IntermediateBalanceResult,
   IntermediateDevice,
   IntermediateEvaluation,
@@ -1065,6 +1068,138 @@ export function NetboxWyesimApp({
           )}
         </div>
       </div>
+
+      {(baseTopology.telemetry?.length ?? 0) > 0 && (() => {
+        const drift = evaluateTelemetryDrift(effectiveTopology, activeEval);
+        if (drift.reports.length === 0) return null;
+        return (
+          <div className="ws-card">
+            <div className="ws-card-header">
+              <span>Live Telemetry Drift &amp; Stranded Power (Diode / Assurance)</span>
+              <span className="ws-muted ws-pdu-metrics">
+                Ghost: {drift.ghostLoadCount} · Leg Drift: {drift.phaseLegDriftCount} · Stranded: {drift.totalStrandedRecoverableKw.toFixed(2)} kW
+              </span>
+            </div>
+            <div className="ws-card-body">
+              <table className="ws-table">
+                <thead>
+                  <tr>
+                    <th>PDU</th>
+                    <th>Source</th>
+                    <th>Modeled W</th>
+                    <th>Measured W</th>
+                    <th>Delta W</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {drift.reports.map((r) => (
+                    <tr key={r.pduId}>
+                      <td>{r.pduName}</td>
+                      <td>{r.source}</td>
+                      <td>{r.modeledWatts.toFixed(0)}</td>
+                      <td>{r.measuredWatts.toFixed(0)}</td>
+                      <td>{r.deltaWatts >= 0 ? '+' : ''}{r.deltaWatts.toFixed(0)}</td>
+                      <td>
+                        {r.ghostLoadDetected ? (
+                          <span className="ws-badge ws-badge-fail">
+                            {r.ghostLoadBreachesHeadroom ? 'GHOST OVERLOAD' : 'GHOST LOAD'}
+                          </span>
+                        ) : r.phaseLegDriftDetected ? (
+                          <span className="ws-badge ws-badge-warning">LEG DRIFT</span>
+                        ) : r.strandedPowerDetected ? (
+                          <span className="ws-badge ws-badge-warning">
+                            STRANDED {r.strandedRecoverableKw.toFixed(2)} kW
+                          </span>
+                        ) : (
+                          <span className="ws-badge ws-badge-pass">RECONCILED</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+      })()}
+
+      {((baseTopology.orv3_busbars?.length ?? 0) > 0 || (baseTopology.cooling_cdus?.length ?? 0) > 0) && (() => {
+        const failedGroupSet = new Set(
+          activeEval.feeds.filter((f) => !f.online).map((f) => f.feedGroup.toUpperCase())
+        );
+        const bars = evaluateOrv3Busbars(effectiveTopology, failedGroupSet, complianceProfile);
+        const cdus = evaluateCoolingCdus(
+          effectiveTopology,
+          activeEval.totalActiveKw + bars.reduce((s, b) => s + b.totalItLoadKw, 0),
+          failedGroupSet
+        );
+        return (
+          <div className="ws-card">
+            <div className="ws-card-header">
+              <span>OCP ORv3 48V DC Busbars &amp; Liquid-Cooling CDUs</span>
+            </div>
+            <div className="ws-card-body">
+              {bars.length > 0 && (
+                <table className="ws-table">
+                  <thead>
+                    <tr>
+                      <th>Busbar</th>
+                      <th>DC Load</th>
+                      <th>Shelves Online</th>
+                      <th>AC Input</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {bars.map((b) => (
+                      <tr key={b.id}>
+                        <td>{b.name}</td>
+                        <td>{b.busbarCurrentAmps.toFixed(1)}A / {b.ratedAmps}A ({b.nominalVoltageV}V)</td>
+                        <td>{b.onlineShelfCount}/{b.totalShelfCount} ({b.onlineShelfCapacityKw.toFixed(1)} kW)</td>
+                        <td>{b.totalAcInputKw.toFixed(2)} kW</td>
+                        <td>
+                          <span className={b.redundancyStatus === 'OK' && !b.overloaded ? 'ws-badge ws-badge-pass' : b.redundancyStatus === 'DEGRADED' && !b.overloaded ? 'ws-badge ws-badge-warning' : 'ws-badge ws-badge-fail'}>
+                            {b.overloaded ? 'OVERLOAD' : b.redundancyStatus}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+              {cdus.length > 0 && (
+                <table className="ws-table">
+                  <thead>
+                    <tr>
+                      <th>CDU</th>
+                      <th>Thermal Load</th>
+                      <th>Redundancy</th>
+                      <th>Ride-Through</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {cdus.map((c) => (
+                      <tr key={c.id}>
+                        <td>{c.name}</td>
+                        <td>{c.servedRackLoadKw.toFixed(2)} / {c.ratedCoolingKw.toFixed(2)} kW</td>
+                        <td>{c.dualFed ? 'Dual-Fed' : c.upsBacked ? 'UPS-Backed' : 'Single-Fed'}</td>
+                        <td>{c.thermalRideThroughSec}s</td>
+                        <td>
+                          <span className={c.capacityExceeded ? 'ws-badge ws-badge-fail' : c.rideThroughRisk ? 'ws-badge ws-badge-warning' : 'ws-badge ws-badge-pass'}>
+                            {c.capacityExceeded ? 'OVER CAPACITY' : c.rideThroughRisk ? 'RIDE-THROUGH RISK' : 'OK'}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          </div>
+        );
+      })()}
 
       <div className="ws-disclaimer">
         <strong>Engineering Disclaimer:</strong> {PE_ENGINEERING_DISCLAIMER}
