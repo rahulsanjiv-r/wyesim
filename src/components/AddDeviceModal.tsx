@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Cpu, ExternalLink, Plus, Wrench, X } from 'lucide-react';
 import { useRackStore } from '../store/useRackStore';
 import { getAllDeviceSpecs } from '../engine/powerEngine';
+import { getVerifiedDatasheetUrl } from '../data/catalogLoader';
 import {
   FailoverBehavior,
   getLineToNeutralVoltage,
@@ -196,7 +197,9 @@ export function AddDeviceModal() {
 
         {tab === 'catalog' ? (
           <div className="flex-1 overflow-y-auto divide-y divide-[var(--border-hairline)]">
-            {allSpecs.map((spec) => (
+            {allSpecs.map((spec) => {
+              const verifiedDatasheetUrl = getVerifiedDatasheetUrl(spec.id);
+              return (
               <div
                 key={spec.id}
                 className="flex flex-col justify-between gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:px-5"
@@ -231,11 +234,11 @@ export function AddDeviceModal() {
                         {spec.failoverBehavior}
                       </strong>
                     </span>
-                    {spec.datasheetUrl && (
+                    {verifiedDatasheetUrl && (
                       <a
-                        href={spec.datasheetUrl}
+                        href={verifiedDatasheetUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[var(--ink-primary)] underline underline-offset-2 hover:opacity-75"
                       >
                         Datasheet
@@ -262,7 +265,8 @@ export function AddDeviceModal() {
                   </button>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <form

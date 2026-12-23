@@ -11,6 +11,7 @@ import {
   CatalogEntrySchema,
   generateCatalogJsonSchema,
 } from '../data/catalogSchema';
+import { getVerifiedDatasheetUrl } from '../data/catalogLoader';
 import {
   exportToNetboxYaml,
   parseNetboxYaml,
@@ -241,4 +242,11 @@ test('Zustand sliced store executes voltage switch, undo/redo, NetBox import, an
     .getState()
     .devices.find((d) => d.catalogId === 'dgx-h100');
   assert.equal(dgx?.customWatts, 10150);
+});
+
+test('getVerifiedDatasheetUrl only allows compile-time catalog https URLs', () => {
+  const valid = getVerifiedDatasheetUrl('dgx-h100');
+  assert.ok(valid && valid.startsWith('https://'));
+  assert.equal(getVerifiedDatasheetUrl('custom-evil'), null);
+  assert.equal(getVerifiedDatasheetUrl('nonexistent-id'), null);
 });

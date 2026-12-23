@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRightLeft, ExternalLink, Trash2, X } from 'lucide-react';
 import { useRackStore } from '../store/useRackStore';
 import { PDU_CATALOG, getPduSpec } from '../engine/powerEngine';
+import { getVerifiedDatasheetUrl } from '../data/catalogLoader';
 import { formatTemperature } from '../engine/rowEngine';
 import { isPlugCompatible } from '../types/power';
 import { formatDeviceStatusLabel } from '../utils/statusCopy';
@@ -779,17 +780,22 @@ export function DetailInspector() {
                       <p className="text-[11px] leading-relaxed text-[var(--ink-muted)] text-pretty">
                         {devEval.spec.notes}
                       </p>
-                      {devEval.spec.datasheetUrl && (
-                        <a
-                          href={devEval.spec.datasheetUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[var(--ink-primary)] underline underline-offset-2 hover:opacity-75"
-                        >
-                          Manufacturer Datasheet
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      )}
+                      {(() => {
+                        const verifiedDatasheetUrl = getVerifiedDatasheetUrl(devEval.spec.id);
+                        return (
+                          verifiedDatasheetUrl && (
+                            <a
+                              href={verifiedDatasheetUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[var(--ink-primary)] underline underline-offset-2 hover:opacity-75"
+                            >
+                              Manufacturer Datasheet
+                              <ExternalLink className="h-3 w-3" />
+                            </a>
+                          )
+                        );
+                      })()}
                       <button
                         type="button"
                         onClick={() => removeDevice(devInst.instanceId)}

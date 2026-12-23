@@ -10,6 +10,12 @@
 
 **[Try the live demo](https://rahulsanjiv-r.github.io/wyesim/)** - runs entirely in your browser, nothing to install.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/wyesim-workbench-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/wyesim-workbench-light.png">
+  <img alt="wyesim deterministic 3-phase 42U rack power failover and CSP phase-balance workbench" src="docs/images/wyesim-workbench-dark.png">
+</picture>
+
 Planning a high-density AI rack and not sure it survives losing a feed? `wyesim` replaces error-prone rack power spreadsheets with a physical 42U commissioning bay, keyed IEC C13/C15/C19/C21 drag-to-plug patching, iterative multi-wave N-1 cascading breaker trip simulation, exact 208V Delta phasor math, real 3-Feed N+1 (`2+2+2` PDU C) modeling, and a sub-50 ms Constraint Satisfaction Problem (CSP) phase auto-balancer.
 
 ---

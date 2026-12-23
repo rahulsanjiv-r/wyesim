@@ -42,7 +42,7 @@ function RailButton({
       data-testid={testId}
       onClick={onClick}
       title={title}
-      aria-label={title}
+      aria-label={`${badge !== undefined ? `${badge} ` : ''}${label}: ${title}`}
       aria-current={ariaCurrent}
       aria-pressed={ariaPressed}
       className={`group relative flex h-12 w-full cursor-pointer flex-col items-center justify-center gap-0.5 border-l-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ink-primary)] ${
@@ -61,6 +61,7 @@ function RailButton({
         {children}
         {badge !== undefined && (
           <span
+            aria-hidden="true"
             className={`absolute -top-1.5 -right-2 rounded-[6px] border px-1 font-mono text-[8px] font-bold leading-[11px] tabular-nums ${
               active
                 ? 'border-[var(--ink-primary)] bg-[var(--bg-surface)] text-[var(--ink-primary)]'
@@ -70,7 +71,7 @@ function RailButton({
             {badge}
           </span>
         )}
-      </span>
+      </span>{' '}
       <span className="font-mono text-[8.5px] font-semibold uppercase tracking-[0.04em] leading-none">
         {label}
       </span>

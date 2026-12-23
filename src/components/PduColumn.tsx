@@ -220,18 +220,24 @@ function BreakerRockerSwitch({
       }`}
     >
       <span
-        className={`flex-1 text-center leading-none ${
+        aria-hidden="true"
+        className={`flex flex-1 items-center justify-center leading-none ${
           tripped ? 'text-[var(--fault-ink)]' : 'text-[var(--ink-subtle)]'
         }`}
       >
-        O
+        <svg aria-hidden="true" viewBox="0 0 8 8" className="mx-auto h-[6px] w-[6px]">
+          <circle cx="4" cy="4" r="2.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
       </span>
       <span
-        className={`flex-1 text-center leading-none ${
+        aria-hidden="true"
+        className={`flex flex-1 items-center justify-center leading-none ${
           !tripped ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-subtle)]'
         }`}
       >
-        I
+        <svg aria-hidden="true" viewBox="0 0 8 8" className="mx-auto h-[6px] w-[6px]">
+          <line x1="4" y1="1.2" x2="4" y2="6.8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+        </svg>
       </span>
 
       <span
@@ -682,8 +688,8 @@ export function PduColumn({
                       data-socket-id={socketKey}
                       aria-label={
                         occupant
-                          ? `PDU ${pdu.side} ${br.branchId} outlet ${oi + 1} ${socketType}, occupied by ${occupant.deviceLabel}`
-                          : `PDU ${pdu.side} ${br.branchId} outlet ${oi + 1} ${socketType}, free`
+                          ? `PDU ${pdu.side} ${br.branchId} outlet ${oi + 1} ${formatSocketShort(socketType)} (${socketType}), occupied by ${occupant.deviceLabel}`
+                          : `PDU ${pdu.side} ${br.branchId} outlet ${oi + 1} ${formatSocketShort(socketType)} (${socketType}), free`
                       }
                       onKeyDown={handleSocketKeyDown}
                       onClick={(e) => {

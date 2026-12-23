@@ -217,7 +217,7 @@ export function Cabinet42U({
                       key={jackKey}
                       type="button"
                       data-jack-id={jackKey}
-                      aria-label={`${dev.label} Feed A cord ${idx + 1} (${ph}), patched to PDU A ${c.branchId} outlet ${c.outletIndex + 1}. Press Enter to re-patch.`}
+                      aria-label={`A${idx + 1} — ${dev.label} Feed A cord ${idx + 1} (${ph}), patched to PDU A ${c.branchId} outlet ${c.outletIndex + 1}. Press Enter to re-patch.`}
                       onPointerDown={(e) => onStartCableDrag(e, dev.instanceId, 'A', idx)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
@@ -229,7 +229,7 @@ export function Cabinet42U({
                       onClick={(e) => e.stopPropagation()}
                       title={`Feed A Cord ${idx + 1} → PDU A ${c.branchId} #${c.outletIndex + 1} (${ph} · ${PHASE_VISUAL[ph].patternLabel}). Drag or press Enter to re-patch.`}
                       className={`flex cursor-grab items-center justify-center rounded-[6px] border font-mono text-[7.5px] font-bold leading-none transition-transform active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${
-                        isCompact1U ? 'h-3 w-4' : 'h-3.5 w-5'
+                        isCompact1U ? 'h-3 w-4' : 'h-6 w-6'
                       } ${
                         isDraggingThis
                           ? 'scale-110 border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'
@@ -400,7 +400,7 @@ export function Cabinet42U({
                       key={jackKey}
                       type="button"
                       data-jack-id={jackKey}
-                      aria-label={`${dev.label} Feed B cord ${idx + 1} (${ph}), patched to PDU B ${c.branchId} outlet ${c.outletIndex + 1}. Press Enter to re-patch.`}
+                      aria-label={`B${idx + 1} — ${dev.label} Feed B cord ${idx + 1} (${ph}), patched to PDU B ${c.branchId} outlet ${c.outletIndex + 1}. Press Enter to re-patch.`}
                       onPointerDown={(e) => onStartCableDrag(e, dev.instanceId, 'B', idx)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
@@ -412,7 +412,7 @@ export function Cabinet42U({
                       onClick={(e) => e.stopPropagation()}
                       title={`Feed B Cord ${idx + 1} → PDU B ${c.branchId} #${c.outletIndex + 1} (${ph} · ${PHASE_VISUAL[ph].patternLabel}). Drag or press Enter to re-patch.`}
                       className={`flex cursor-grab items-center justify-center rounded-[6px] border font-mono text-[7.5px] font-bold leading-none transition-transform active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)] ${
-                        isCompact1U ? 'h-3 w-4' : 'h-3.5 w-5'
+                        isCompact1U ? 'h-3 w-4' : 'h-6 w-6'
                       } ${
                         isDraggingThis
                           ? 'scale-110 border-[var(--btn-solid-bg)] bg-[var(--btn-solid-bg)] text-[var(--btn-solid-ink)]'

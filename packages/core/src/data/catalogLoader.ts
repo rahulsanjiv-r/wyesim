@@ -88,3 +88,17 @@ export const LOADED_DEVICE_CATALOG: HardwareDeviceSpec[] = RAW_SERVER_INPUTS.map
 export const LOADED_PDU_CATALOG: PduSpec[] = RAW_PDU_INPUTS.map((entry) =>
   normalizePduEntry(PduCatalogSchema.parse(entry))
 );
+
+// Static allowlist derived exclusively from compile-time verified catalog JSONs
+// so untrusted custom specs or URL-hash payloads can never inject href values.
+const VERIFIED_DATASHEET_URLS = new Map<string, string>(
+  LOADED_DEVICE_CATALOG.flatMap((entry) =>
+    entry.datasheetUrl && entry.datasheetUrl.startsWith('https://')
+      ? [[entry.id, entry.datasheetUrl] as const]
+      : []
+  )
+);
+
+export function getVerifiedDatasheetUrl(specId: string): string | null {
+  return VERIFIED_DATASHEET_URLS.get(specId) ?? null;
+}
