@@ -37,6 +37,7 @@ export function mountWyesim(container: HTMLElement): void {
   const rackId = container.dataset.rackId ?? '';
   const initialIncludePlanned = container.dataset.includePlanned !== 'false';
   const defaultProfile = parseProfile(container.dataset.defaultCompliance);
+  const netboxBranch = container.dataset.netboxBranch?.trim() || undefined;
 
   syncTheme(container);
   const observer = new MutationObserver(() => syncTheme(container));
@@ -54,6 +55,7 @@ export function mountWyesim(container: HTMLElement): void {
         rackId={rackId}
         initialIncludePlanned={initialIncludePlanned}
         defaultComplianceProfile={defaultProfile}
+        netboxBranch={netboxBranch}
       />
     </React.StrictMode>
   );

@@ -386,6 +386,10 @@
   align-items: center;
 }
 
+#wyesim-root .ws-mt-12 {
+  margin-top: 12px;
+}
+
 #wyesim-root .ws-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);

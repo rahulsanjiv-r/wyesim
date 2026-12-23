@@ -1,0 +1,13 @@
+WyeSim
+Copyright 2026 Rahul Sanjiv R (rahulsanjiv-r)
+
+This product includes software developed by Rahul Sanjiv R (https://github.com/rahulsanjiv-r/wyesim),
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Hardware catalog profiles under catalog/ are licensed under the
+Community Data License Agreement - Permissive - Version 2.0 (CDLA-Permissive-2.0).
+
+Engineering Notice:
+WyeSim is a pre-commissioning electrical planning and capacity modeling tool for
+informational purposes only. Outputs must be reviewed and validated by a licensed
+Professional Engineer (PE) or Authority Having Jurisdiction (AHJ).

@@ -25,6 +25,7 @@ export const IntermediateLegSchema = z.enum(['L1', 'L2', 'L3', 'L12', 'L23', 'L3
 export const IntermediateSourceMetaSchema = z.object({
   platform: z.string().min(1),
   version: z.string().min(1).optional(),
+  branch: z.string().min(1).optional(),
   rack_id: z.union([z.number().int(), z.string()]).optional(),
   rack_name: z.string().min(1),
   include_planned: z.boolean().default(true),

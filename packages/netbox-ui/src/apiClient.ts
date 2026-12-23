@@ -22,20 +22,45 @@ export function isRollupResponse(data: TopologyApiResponse): data is RollupTopol
   );
 }
 
+/**
+ * Resolves the active netbox-branching schema identifier from explicit prop/dataset
+ * or optional <meta name="netbox-branch"> / <meta name="x-netbox-branch"> tags.
+ */
+export function resolveActiveNetboxBranch(explicitBranch?: string | null): string | null {
+  const trimmed = explicitBranch?.trim();
+  if (trimmed) return trimmed;
+  if (typeof document !== 'undefined') {
+    const meta = document.querySelector<HTMLMetaElement>(
+      'meta[name="netbox-branch"], meta[name="x-netbox-branch"]'
+    );
+    const content = meta?.content?.trim();
+    if (content) return content;
+  }
+  return null;
+}
+
 export async function fetchRackTopology(
   apiUrl: string,
   includePlanned: boolean,
   signal?: AbortSignal,
-  cursor?: number | null
+  cursor?: number | null,
+  netboxBranch?: string | null
 ): Promise<TopologyApiResponse> {
   const sep = apiUrl.includes('?') ? '&' : '?';
-  const cursorParam = cursor !== undefined && cursor !== null ? `&cursor=${encodeURIComponent(String(cursor))}` : '';
+  const cursorParam =
+    cursor !== undefined && cursor !== null ? `&cursor=${encodeURIComponent(String(cursor))}` : '';
   const url = `${apiUrl}${sep}include_planned=${includePlanned ? 'true' : 'false'}${cursorParam}`;
+
+  const headers: Record<string, string> = { Accept: 'application/json' };
+  const activeBranch = resolveActiveNetboxBranch(netboxBranch);
+  if (activeBranch) {
+    headers['X-NetBox-Branch'] = activeBranch;
+  }
 
   const response = await fetch(url, {
     method: 'GET',
     credentials: 'same-origin',
-    headers: { Accept: 'application/json' },
+    headers,
     signal,
   });
 

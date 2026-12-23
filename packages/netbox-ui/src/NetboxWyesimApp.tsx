@@ -24,6 +24,7 @@ interface Props {
   rackId: string;
   initialIncludePlanned: boolean;
   defaultComplianceProfile: ComplianceProfile;
+  netboxBranch?: string;
 }
 
 type FeedTopoChoice = 'auto' | '3P_WYE' | '3P_DELTA' | '1P_AC';
@@ -184,6 +185,7 @@ export function NetboxWyesimApp({
   rackId,
   initialIncludePlanned,
   defaultComplianceProfile,
+  netboxBranch,
 }: Props) {
   const [baseTopology, setBaseTopology] = useState<IntermediateTopology | null>(null);
   const [rollup, setRollup] = useState<RollupTopologyResponse | null>(null);
@@ -223,7 +225,7 @@ export function NetboxWyesimApp({
       setLoading(true);
       setError(null);
       try {
-        const data = await fetchRackTopology(apiUrl, planned, signal);
+        const data = await fetchRackTopology(apiUrl, planned, signal, undefined, netboxBranch);
         if (isRollupResponse(data)) {
           setRollup(data);
           setBaseTopology(null);
@@ -243,14 +245,20 @@ export function NetboxWyesimApp({
         setLoading(false);
       }
     },
-    [apiUrl]
+    [apiUrl, netboxBranch]
   );
 
   const handleLoadMoreRacks = useCallback(async () => {
     if (!rollup || !rollup.has_more || rollup.next_cursor == null || loadingMore) return;
     setLoadingMore(true);
     try {
-      const next = await fetchRackTopology(apiUrl, includePlanned, undefined, rollup.next_cursor);
+      const next = await fetchRackTopology(
+        apiUrl,
+        includePlanned,
+        undefined,
+        rollup.next_cursor,
+        netboxBranch
+      );
       if (isRollupResponse(next)) {
         setRollup((prev) => {
           if (!prev) return next;
@@ -267,7 +275,7 @@ export function NetboxWyesimApp({
     } finally {
       setLoadingMore(false);
     }
-  }, [apiUrl, includePlanned, loadingMore, rollup]);
+  }, [apiUrl, includePlanned, loadingMore, netboxBranch, rollup]);
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -578,7 +586,7 @@ export function NetboxWyesimApp({
               </tbody>
             </table>
             {rollup.has_more && rollup.next_cursor != null && (
-              <div className="ws-actions" style={{ marginTop: 12 }}>
+              <div className="ws-actions ws-mt-12">
                 <button
                   type="button"
                   className="ws-btn"
