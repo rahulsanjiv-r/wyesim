@@ -284,7 +284,7 @@ function handleIntermediateTopology(
     console.log(JSON.stringify(auditLog, null, 2));
   } else if (format === 'table') {
     console.log(
-      `wyesim v1.0 | ${targetTopology.source.rack_name} | ${validation.steadyState.complianceProfile} | ${validation.overallVerdict} | ${validation.steadyState.totalActiveKw.toFixed(2)} kW / ${validation.steadyState.totalApparentKva.toFixed(2)} kVA`
+      `wyesim v2.0 | ${targetTopology.source.rack_name} | ${validation.steadyState.complianceProfile} | ${validation.overallVerdict} | ${validation.steadyState.totalActiveKw.toFixed(2)} kW / ${validation.steadyState.totalApparentKva.toFixed(2)} kVA`
     );
     console.log('Scenario             | Verdict | Trips | Shutdowns | Throttled');
     console.log('---------------------+---------+-------+-----------+----------');
@@ -428,7 +428,7 @@ function handleLegacySnapshot(snapshot: RackSnapshotFile, args: string[]): numbe
 
   if (format === 'table') {
     console.log(
-      `wyesim v1.0 | ${snapshot.config.voltageStandard} | ${snapshot.config.topologyMode ?? '2N'} | ${devices.length} devices | ${output.activeKw} kW`
+      `wyesim v2.0 | ${snapshot.config.voltageStandard} | ${snapshot.config.topologyMode ?? '2N'} | ${devices.length} devices | ${output.activeKw} kW`
     );
     console.log('Scenario      | Tripped | Waves | Offline | Max Unbal | Neutral');
     console.log('--------------+---------+-------+---------+-----------+--------');

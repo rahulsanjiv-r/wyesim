@@ -130,6 +130,7 @@ function encodeAscii(str: string): Uint8Array {
 interface PdfLine {
   text: string;
   bold?: boolean;
+  mono?: boolean;
   size?: number;
   spaceAfter?: number;
 }
@@ -154,6 +155,9 @@ export function buildChangeTicketPdfBytes(
       lines.push({ text: part, bold, size, spaceAfter: 1.5 });
     }
   };
+  const pushPreformatted = (text: string, size = 7.5, bold = false) => {
+    lines.push({ text, bold, mono: true, size, spaceAfter: 1.5 });
+  };
 
   lines.push({ text: 'wyesim ITIL Change Ticket - Power Failover Report', bold: true, size: 15, spaceAfter: 4 });
   lines.push({ text: `Generated: ${generatedAt}${options.ticketRef ? `  |  Ticket: ${options.ticketRef}` : ''}`, size: 8.5, spaceAfter: 2 });
@@ -173,14 +177,14 @@ export function buildChangeTicketPdfBytes(
   lines.push({ text: '', size: 4, spaceAfter: 4 });
 
   pushHeading('2. Scenario Matrix (Steady-State & N-1 Failover)');
-  pushBody('Scenario             Verdict   Trips  Shutdowns  Throttled  Active kW  Apparent kVA', 8, true);
+  pushPreformatted('Scenario             Verdict   Trips  Shutdowns  Throttled  Active kW  Apparent kVA', 7.5, true);
   const scenarios: Array<[string, PreChangeValidationResult['steadyState']]> = [
     ['STEADY_STATE', validation.steadyState],
     ...Object.entries(validation.n1Scenarios),
   ];
   for (const [key, ev] of scenarios) {
     const row = `${key.padEnd(20)} ${ev.verdict.padEnd(9)} ${String(ev.trippedBreakerCount).padEnd(6)} ${String(ev.hardShutdownCount).padEnd(10)} ${String(ev.throttledCount).padEnd(10)} ${ev.totalActiveKw.toFixed(2).padEnd(10)} ${ev.totalApparentKva.toFixed(2)}`;
-    pushBody(row, 8, false);
+    pushPreformatted(row, 7.5, false);
   }
   lines.push({ text: '', size: 4, spaceAfter: 4 });
 
@@ -188,13 +192,13 @@ export function buildChangeTicketPdfBytes(
   if (moves.length === 0) {
     pushBody('No cable moves proposed in this snapshot.', 8.5);
   } else {
-    pushBody('Device               PSU     From (PDU/Outlet/Leg)       To (PDU/Outlet/Leg)         Amps', 7.5, true);
+    pushPreformatted('Device               PSU     From (PDU/Outlet/Leg)       To (PDU/Outlet/Leg)         Amps', 7.0, true);
     for (const m of moves.slice(0, 30)) {
       const fromStr = `${m.current_pdu}/${m.current_outlet}/${m.current_leg}`.slice(0, 26).padEnd(27);
       const toStr = `${m.target_pdu}/${m.target_outlet}/${m.target_leg}`.slice(0, 26).padEnd(27);
       const devStr = m.device.slice(0, 19).padEnd(20);
       const psuStr = m.psu_port.slice(0, 6).padEnd(7);
-      pushBody(`${devStr} ${psuStr} ${fromStr} ${toStr} ${m.delta_amps.toFixed(2)}A`, 7.5);
+      pushPreformatted(`${devStr} ${psuStr} ${fromStr} ${toStr} ${m.delta_amps.toFixed(2)}A`, 7.0);
     }
     if (moves.length > 30) {
       pushBody(`... (${moves.length - 30} additional moves omitted; export CSV for full checklist.)`, 7.5);
@@ -242,7 +246,7 @@ export function buildChangeTicketPdfBytes(
       y = topY;
     }
     if (line.text) {
-      const fontKey = line.bold ? '/F2' : '/F1';
+      const fontKey = line.mono ? (line.bold ? '/F4' : '/F3') : line.bold ? '/F2' : '/F1';
       currentOps.push(`BT ${fontKey} ${size} Tf 40 ${y.toFixed(1)} Td (${pdfEscape(line.text)}) Tj ET`);
     }
     y -= step;
@@ -262,18 +266,20 @@ export function buildChangeTicketPdfBytes(
   const pagesId = addObj(''); // placeholder 2
   const fontRegularId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
   const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
+  const fontMonoId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>');
+  const fontMonoBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>');
 
   const pageIds: number[] = [];
   for (let p = 0; p < pages.length; p++) {
     const ops = [
       ...pages[p],
-      `BT /F1 7 Tf 40 26 Td (wyesim v1.0 Change Ticket Report - Page ${p + 1} of ${pages.length}) Tj ET`,
+      `BT /F1 7 Tf 40 26 Td (wyesim v2.0 Change Ticket Report - Page ${p + 1} of ${pages.length}) Tj ET`,
     ];
     const stream = `${ops.join('\n')}\n`;
     const contentId = addObj(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);
     const pageId = addObj(
       `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 612 ${pageHeight}] ` +
-        `/Resources << /Font << /F1 ${fontRegularId} 0 R /F2 ${fontBoldId} 0 R >> >> ` +
+        `/Resources << /Font << /F1 ${fontRegularId} 0 R /F2 ${fontBoldId} 0 R /F3 ${fontMonoId} 0 R /F4 ${fontMonoBoldId} 0 R >> >> ` +
         `/Contents ${contentId} 0 R >>`
     );
     pageIds.push(pageId);

@@ -118,6 +118,30 @@ function mapLeg(raw: string | null | undefined, topo: IntermediateFeed['topology
   return u === 'B' ? 'L2' : u === 'C' ? 'L3' : 'L1';
 }
 
+function inferFeedGroup(name: string, idx: number): string {
+  const upper = name.toUpperCase();
+  for (const [token, grp] of [
+    ['FEED-C', 'C'],
+    ['FEED C', 'C'],
+    ['PANEL-C', 'C'],
+    ['PANEL C', 'C'],
+    ['FEED-B', 'B'],
+    ['FEED B', 'B'],
+    ['PANEL-B', 'B'],
+    ['PANEL B', 'B'],
+    ['FEED-A', 'A'],
+    ['FEED A', 'A'],
+    ['PANEL-A', 'A'],
+    ['PANEL A', 'A'],
+  ] as const) {
+    if (upper.includes(token)) return grp;
+  }
+  if (upper.endsWith('-C') || upper.endsWith(' C')) return 'C';
+  if (upper.endsWith('-B') || upper.endsWith(' B')) return 'B';
+  if (upper.endsWith('-A') || upper.endsWith(' A')) return 'A';
+  return (['A', 'B', 'C'] as const)[idx % 3];
+}
+
 export function nautobotGraphqlToIntermediate(
   raw: NautobotRawResponse,
   options: { branch?: string; complianceProfile?: ComplianceProfile; includePlanned?: boolean; version?: string } = {}
@@ -140,8 +164,7 @@ export function nautobotGraphqlToIntermediate(
         ? '3P_DELTA'
         : '3P_WYE';
     const fullName = f.power_panel?.name ? `${f.power_panel.name} / ${f.name}` : f.name;
-    const upper = fullName.toUpperCase();
-    const feedGroup = upper.includes('B') ? 'B' : upper.includes('C') ? 'C' : (['A', 'B', 'C'] as const)[idx % 3];
+    const feedGroup = inferFeedGroup(fullName, idx);
     return {
       id: `feed-${f.id}`,
       name: fullName,

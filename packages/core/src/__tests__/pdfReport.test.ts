@@ -80,6 +80,9 @@ test('buildChangeTicketPdfBytes emits valid PDF 1.4 with SHA-256 hash, verdict, 
   assert.ok(text.includes(sha256Hex(canonicalizeJson(topo))));
   assert.ok(text.includes('Executive Verdict: FAIL'));
   assert.ok(text.includes('licensed Professional Engineer'));
+  assert.ok(text.includes('wyesim v2.0 Change Ticket Report'));
+  assert.ok(text.includes('/BaseFont /Courier'));
+  assert.ok(text.includes('STEADY_STATE         '));
 });
 
 test('buildRollupSummary aggregates rack verdicts and power totals cleanly', () => {

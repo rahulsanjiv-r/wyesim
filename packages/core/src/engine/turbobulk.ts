@@ -169,7 +169,8 @@ export function assembleTopologiesFromTurboBulkRecords(
     const rackDevs = devicesByRack.get(rackKey) ?? [];
     const feedTopoMap = new Map<string, IntermediateFeed['topology']>();
 
-    const feeds: IntermediateFeed[] = rackFeeds.map((f, idx) => {
+    const feedIdSet = new Set<string>();
+    const buildFeed = (f: TurboBulkRecord, idx: number): IntermediateFeed => {
       const panel = f.power_panel_id !== undefined ? panels.get(String(f.power_panel_id)) : undefined;
       const supply = asStr(f.supply, 'ac').toUpperCase() === 'DC' ? 'DC' : 'AC';
       const voltageV = Math.abs(asNum(f.voltage, 415));
@@ -184,6 +185,7 @@ export function assembleTopologiesFromTurboBulkRecords(
           : '3P_WYE';
       const feedId = `feed-${f.pk}`;
       feedTopoMap.set(String(f.pk), topology);
+      feedIdSet.add(feedId);
       const panelName = panel ? asStr(panel.name) : '';
       const rawName = asStr(f.name, feedId);
       const fullName = panelName ? `${panelName} / ${rawName}` : rawName;
@@ -200,7 +202,9 @@ export function assembleTopologiesFromTurboBulkRecords(
         feed_group: inferGroup(fullName, idx),
         status: normalizeStatus(f.status),
       };
-    });
+    };
+
+    const feeds: IntermediateFeed[] = rackFeeds.map((f, idx) => buildFeed(f, idx));
 
     const pduIdSet = new Set<string>();
     const pdus: IntermediatePdu[] = [];
@@ -224,10 +228,14 @@ export function assembleTopologiesFromTurboBulkRecords(
         const peer = cablePeer.get(`dcim.powerport:${pp.pk}`);
         if (!peer) continue;
         if (peer.model === 'dcim.powerfeed' && feedsById.has(peer.pk)) {
+          const feedRec = feedsById.get(peer.pk)!;
           upstreamType = 'feed';
           upstreamId = `feed-${peer.pk}`;
+          if (!feedIdSet.has(upstreamId)) {
+            feeds.push(buildFeed(feedRec, feeds.length));
+          }
           feedTopo = feedTopoMap.get(peer.pk) ?? '3P_WYE';
-          ratedAmps = Math.max(1, asNum(feedsById.get(peer.pk)!.amperage, ratedAmps));
+          ratedAmps = Math.max(1, asNum(feedRec.amperage, ratedAmps));
           break;
         }
         if (peer.model === 'dcim.poweroutlet' && outletsById.has(peer.pk)) {

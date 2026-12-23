@@ -432,3 +432,85 @@ test('Nautobot & Infrahub GraphQL adapters normalize cleanly to Intermediate Sch
   const ihVal = evaluatePreChangeValidation(ihTopo);
   assert.equal(ihVal.steadyState.totalActiveKw, 1.0);
 });
+
+test('Regression: pure ORv3/CDU N-1 scenarios, Nautobot feed-group tokens & TurboBulk uncabled rack_id=null feeds', () => {
+  // Bug #2: pure ORv3 rack with empty AC feeds[] still generates LOSS_FEED_A / LOSS_FEED_B
+  const orv3Only: IntermediateTopology = {
+    ...baseAcRack(),
+    feeds: [],
+    pdus: [],
+    devices: [],
+    orv3_busbars: [
+      {
+        id: 'bar-dc',
+        name: 'ORv3 DC Rack',
+        nominal_voltage_v: 50,
+        rated_amps: 800,
+        busbar_zones: 1,
+        power_shelves: [
+          { id: 'sa', name: 'Shelf A', feed_group: 'A', rated_kw: 33, efficiency: 0.96, redundancy: 'N+1', status: 'active' },
+          { id: 'sb', name: 'Shelf B', feed_group: 'B', rated_kw: 33, efficiency: 0.96, redundancy: 'N+1', status: 'active' },
+        ],
+        it_gear_loads: [{ device_id: 'g1', name: 'Tray-1', draw_w: 20000 }],
+      },
+    ],
+    cooling_cdus: [
+      {
+        id: 'cdu-a',
+        name: 'CDU-A',
+        rated_cooling_kw: 80,
+        pump_power_w: 1000,
+        dual_fed: false,
+        feed_groups: ['A'],
+        thermal_ride_through_sec: 20,
+        ups_backed: false,
+        served_rack_ids: ['1'],
+      },
+    ],
+  };
+  const orv3Val = evaluatePreChangeValidation(orv3Only);
+  assert.ok('LOSS_FEED_A' in orv3Val.n1Scenarios);
+  assert.ok('LOSS_FEED_B' in orv3Val.n1Scenarios);
+  assert.equal(orv3Val.n1Scenarios.LOSS_FEED_A.verdict, 'WARNING');
+
+  // Bug #3: Nautobot feed names containing B/C inside words ("Busway", "Cabinet") stay group A
+  const nbTokens = nautobotGraphqlToIntermediate({
+    data: {
+      rack: {
+        id: 'r-tok',
+        name: 'R-TOK',
+        power_feeds: [
+          { id: 'fa1', name: 'Feed-A', supply: 'AC', phase: 'three-phase', voltage: 415, amperage: 60, power_panel: { name: 'Busway-1' } },
+          { id: 'fa2', name: 'Feed-A', supply: 'AC', phase: 'three-phase', voltage: 415, amperage: 60, power_panel: { name: 'Cabinet-DC' } },
+          { id: 'fb1', name: 'Feed-B', supply: 'AC', phase: 'three-phase', voltage: 415, amperage: 60, power_panel: { name: 'Busway-2' } },
+        ],
+        devices: [],
+      },
+    },
+  });
+  assert.equal(nbTokens.feeds[0].feed_group, 'A');
+  assert.equal(nbTokens.feeds[1].feed_group, 'A');
+  assert.equal(nbTokens.feeds[2].feed_group, 'B');
+
+  // Bug #4: TurboBulk cabled feed with rack_id: null is still attached into rack feeds[]
+  const jsonl = [
+    { model: 'dcim.rack', pk: 1, name: 'R-NULL-FEED' },
+    { model: 'dcim.powerpanel', pk: 10, name: 'Panel-A' },
+    { model: 'dcim.powerfeed', pk: 99, name: 'Feed-A', power_panel_id: 10, rack_id: null, supply: 'ac', phase: 'three-phase', voltage: 415, amperage: 60, status: 'active' },
+    { model: 'dcim.device', pk: 50, name: 'PDU-A', rack_id: 1, role_slug: 'pdu', rated_amps: 60, status: 'active' },
+    { model: 'dcim.powerport', pk: 60, name: 'In-A', device_id: 50 },
+    { model: 'dcim.poweroutlet', pk: 70, name: 'O1', device_id: 50, feed_leg: 'A', breaker_id: 'B1', breaker_rating_a: 20 },
+    { model: 'dcim.cable', pk: 80, a_model: 'dcim.powerfeed', a_id: 99, b_model: 'dcim.powerport', b_id: 60 },
+    { model: 'dcim.device', pk: 51, name: 'srv-1', rack_id: 1, role_slug: 'server', status: 'active' },
+    { model: 'dcim.powerport', pk: 61, name: 'PS1', device_id: 51, allocated_draw: 600 },
+    { model: 'dcim.cable', pk: 81, a_model: 'dcim.poweroutlet', a_id: 70, b_model: 'dcim.powerport', b_id: 61 },
+  ]
+    .map((r) => JSON.stringify(r))
+    .join('\n');
+  const bulkNullFeed = auditTurboBulkStream(jsonl);
+  assert.equal(bulkNullFeed.rackCount, 1);
+  assert.equal(bulkNullFeed.deviceCount, 1);
+  // Because feed-99 WAS attached, LOSS_FEED_A scenario runs and fails the single-corded server
+  assert.equal(bulkNullFeed.failCount, 1);
+  assert.ok(bulkNullFeed.worstRacks[0].headline.includes('LOSS_FEED_A'));
+});

@@ -211,6 +211,7 @@ export function NetboxWyesimApp({
 
   const [previewBalance, setPreviewBalance] = useState(false);
   const [balanceResult, setBalanceResult] = useState<IntermediateBalanceResult | null>(null);
+  const [loadingMore, setLoadingMore] = useState(false);
 
   const loadData = useCallback(
     async (planned: boolean, signal?: AbortSignal) => {
@@ -244,6 +245,29 @@ export function NetboxWyesimApp({
     },
     [apiUrl]
   );
+
+  const handleLoadMoreRacks = useCallback(async () => {
+    if (!rollup || !rollup.has_more || rollup.next_cursor == null || loadingMore) return;
+    setLoadingMore(true);
+    try {
+      const next = await fetchRackTopology(apiUrl, includePlanned, undefined, rollup.next_cursor);
+      if (isRollupResponse(next)) {
+        setRollup((prev) => {
+          if (!prev) return next;
+          const existingIds = new Set(prev.racks.map((r) => String(r.source.rack_id ?? r.source.rack_name)));
+          const added = next.racks.filter((r) => !existingIds.has(String(r.source.rack_id ?? r.source.rack_name)));
+          return {
+            ...next,
+            racks: [...prev.racks, ...added],
+          };
+        });
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [apiUrl, includePlanned, loadingMore, rollup]);
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -468,7 +492,11 @@ export function NetboxWyesimApp({
           <div>
             <span className={badgeClassFor(summary.overallVerdict)}>{summary.overallVerdict}</span>{' '}
             <strong>
-              {rollup.scope === 'power_panel' ? 'PowerPanel' : 'Site'} Roll-Up: {rollup.scope_name} ({summary.rackCount} rack(s))
+              {rollup.scope === 'power_panel' ? 'PowerPanel' : 'Site'} Roll-Up: {rollup.scope_name} (
+              {rollup.total_racks && rollup.total_racks > rollup.racks.length
+                ? `showing ${rollup.racks.length} of ${rollup.total_racks} racks`
+                : `${summary.rackCount} rack(s)`}
+              )
             </strong>
             <div className="ws-muted">
               PASS: {summary.passCount} · WARNING: {summary.warningCount} · FAIL: {summary.failCount}
@@ -549,6 +577,18 @@ export function NetboxWyesimApp({
                 )}
               </tbody>
             </table>
+            {rollup.has_more && rollup.next_cursor != null && (
+              <div className="ws-actions" style={{ marginTop: 12 }}>
+                <button
+                  type="button"
+                  className="ws-btn"
+                  disabled={loadingMore}
+                  onClick={() => void handleLoadMoreRacks()}
+                >
+                  {loadingMore ? 'Loading…' : 'Load More Racks'}
+                </button>
+              </div>
+            )}
           </div>
         </div>
         <div className="ws-disclaimer">
@@ -1070,7 +1110,7 @@ export function NetboxWyesimApp({
       </div>
 
       {(baseTopology.telemetry?.length ?? 0) > 0 && (() => {
-        const drift = evaluateTelemetryDrift(effectiveTopology, activeEval);
+        const drift = evaluateTelemetryDrift(effectiveTopology, shownValidation.steadyState);
         if (drift.reports.length === 0) return null;
         return (
           <div className="ws-card">

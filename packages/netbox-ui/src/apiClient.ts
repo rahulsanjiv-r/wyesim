@@ -6,6 +6,9 @@ export interface RollupTopologyResponse {
   scope_name: string;
   include_planned: boolean;
   racks: IntermediateTopology[];
+  total_racks?: number;
+  next_cursor?: number | null;
+  has_more?: boolean;
   warnings: IntermediateNotice[];
 }
 
@@ -22,10 +25,12 @@ export function isRollupResponse(data: TopologyApiResponse): data is RollupTopol
 export async function fetchRackTopology(
   apiUrl: string,
   includePlanned: boolean,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  cursor?: number | null
 ): Promise<TopologyApiResponse> {
   const sep = apiUrl.includes('?') ? '&' : '?';
-  const url = `${apiUrl}${sep}include_planned=${includePlanned ? 'true' : 'false'}`;
+  const cursorParam = cursor !== undefined && cursor !== null ? `&cursor=${encodeURIComponent(String(cursor))}` : '';
+  const url = `${apiUrl}${sep}include_planned=${includePlanned ? 'true' : 'false'}${cursorParam}`;
 
   const response = await fetch(url, {
     method: 'GET',
@@ -46,6 +51,9 @@ export async function fetchRackTopology(
       scope_name: String(json.scope_name ?? json.scope_id ?? 'Roll-Up'),
       include_planned: Boolean(json.include_planned ?? includePlanned),
       racks: json.racks.map((r) => IntermediateTopologySchema.parse(r)),
+      total_racks: typeof json.total_racks === 'number' ? json.total_racks : undefined,
+      next_cursor: typeof json.next_cursor === 'number' ? json.next_cursor : null,
+      has_more: typeof json.has_more === 'boolean' ? json.has_more : false,
       warnings: Array.isArray(json.warnings) ? (json.warnings as IntermediateNotice[]) : [],
     };
   }

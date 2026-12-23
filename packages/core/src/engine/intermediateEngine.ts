@@ -976,9 +976,15 @@ export function evaluatePreChangeValidation(
   options: Omit<IntermediateEvalOptions, 'failedFeedGroups' | 'failedFeedIds'> = {}
 ): PreChangeValidationResult {
   const steadyState = evaluateIntermediateTopology(topology, options);
-  const feedGroups = Array.from(
-    new Set(topology.feeds.map((f) => f.feed_group.toUpperCase()))
-  ).sort();
+  const groupSet = new Set<string>();
+  for (const f of topology.feeds) groupSet.add(f.feed_group.toUpperCase());
+  for (const bar of topology.orv3_busbars ?? []) {
+    for (const shelf of bar.power_shelves) groupSet.add(shelf.feed_group.toUpperCase());
+  }
+  for (const cdu of topology.cooling_cdus ?? []) {
+    for (const g of cdu.feed_groups) groupSet.add(g.toUpperCase());
+  }
+  const feedGroups = Array.from(groupSet).sort();
 
   const n1Scenarios: Record<string, IntermediateEvaluation> = {};
   for (const grp of feedGroups) {
